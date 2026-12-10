@@ -610,6 +610,21 @@ class QuestionServiceTest {
                     .isInstanceOf(AppException.class)
                     .hasMessage(NOT_FOUND);
         }
+
+        @Test
+        @DisplayName("Refuses a foreign teacher from reading another teacher's answer key")
+        void refusesForeignTeacherRead() {
+            when(questionRepository.findById(QUESTION_ID)).thenReturn(Optional.of(existingQuestion()));
+
+            assertThatThrownBy(
+                            () ->
+                                    service.getQuestionForTeacher(
+                                            QUESTION_ID,
+                                            new ActorContext(OTHER_TEACHER_ID, false)))
+                    .isInstanceOf(AppException.class)
+                    .extracting(ex -> ((AppException) ex).getErrorCode())
+                    .isEqualTo(ErrorCode.FORBIDDEN);
+        }
     }
 }
 

@@ -102,17 +102,22 @@ interface SpanStyle {
  * Converts a pdf.js text item into absolute CSS.
  *
  * pdf.js supplies `transform = [scaleX, skewY, skewX, scaleY, x, y]` in unscaled
- * PDF units; `viewport.convertToViewportPoint` does the perspective maths, but
- * for the axis-aligned text these documents use, `x`/`y` scaled by the viewport
- * factor is equivalent and far cheaper per span.
+ * PDF units where Y grows UPWARD from the bottom edge of the page, while CSS
+ * `top` grows DOWNWARD from the top edge. Flipping against `viewportHeight`
+ * keeps the transparent text layer aligned over the rendered canvas glyphs.
  */
-const toSpanStyle = (item: PdfTextItem, scale: number): SpanStyle => {
+const toSpanStyle = (
+  item: PdfTextItem,
+  scale: number,
+  viewportHeight: number,
+): SpanStyle => {
   const transform: number[] = item.transform ?? [1, 0, 0, 1, 0, 0];
   const height: number = item.height ?? 10;
+  const pdfY: number = transform[5] ?? 0;
 
   return {
     left: (transform[4] ?? 0) * scale,
-    top: ((transform[5] ?? 0) - height) * scale,
+    top: Math.max(0, viewportHeight - (pdfY + height) * scale),
     fontSize: height * scale,
     scaleX: transform[0] ?? 1,
   };
@@ -160,7 +165,7 @@ const renderPage = async (
       .map((item: PdfTextItem, index: number) => ({
         key: `${pageNumber}-${index}`,
         text: item.str ?? '',
-        style: toSpanStyle(item, scale),
+        style: toSpanStyle(item, scale, viewport.height),
         breakAfter: item.hasEOL === true,
       })),
   };

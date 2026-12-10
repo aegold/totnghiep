@@ -9,6 +9,7 @@ the indexing cost.
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 import threading
@@ -117,16 +118,68 @@ class RagService:
     def chunk_count(self) -> int:
         return self._store.count()
 
+    @property
+    def _manifest_path(self) -> Path:
+        return self._settings.chroma_dir.parent / ".materials_manifest.json"
+
+    def _current_manifest(self) -> list[dict[str, Any]]:
+        """Stable fingerprint of every PDF in MATERIALS_DIR."""
+        materials_dir: Path = self._settings.materials_dir
+        if not materials_dir.is_dir():
+            return []
+        entries: list[dict[str, Any]] = []
+        for pdf in sorted(materials_dir.glob("*.pdf")):
+            try:
+                stat = pdf.stat()
+            except OSError:
+                continue
+            entries.append(
+                {"name": pdf.name, "size": stat.st_size, "mtime_ns": stat.st_mtime_ns}
+            )
+        return entries
+
+    def _stored_manifest(self) -> list[dict[str, Any]] | None:
+        if not self._manifest_path.exists():
+            return None
+        try:
+            data = json.loads(self._manifest_path.read_text(encoding="utf-8"))
+            return data if isinstance(data, list) else None
+        except (json.JSONDecodeError, OSError):
+            return None
+
+    def _save_manifest(self, manifest: list[dict[str, Any]]) -> None:
+        try:
+            self._manifest_path.parent.mkdir(parents=True, exist_ok=True)
+            self._manifest_path.write_text(
+                json.dumps(manifest, ensure_ascii=False), encoding="utf-8"
+            )
+        except OSError as exc:
+            logger.warning("Could not write materials manifest: %s", exc)
+
     def ensure_indexed(self, force: bool = False) -> int:
-        """Index every PDF in MATERIALS_DIR when the store is empty."""
+        """Index every PDF in MATERIALS_DIR, rebuilding automatically when files change."""
         with self._lock:
-            if self._indexed and not force:
-                return self._store.count()
-            if self._store.count() > 0 and not force:
+            current = self._current_manifest()
+            stored = self._stored_manifest()
+            materials_changed = stored is not None and stored != current
+
+            if (
+                not force
+                and not materials_changed
+                and self._store.count() > 0
+            ):
+                if stored is None:
+                    self._save_manifest(current)
                 self._indexed = True
                 logger.info("Vector store already holds %d chunks", self._store.count())
                 return self._store.count()
+
+            if self._store.count() > 0:
+                logger.info("Materials changed or force rebuild requested; clearing vector store")
+                self._store.clear()
+
             self._rebuild()
+            self._save_manifest(current)
             self._indexed = True
             return self._store.count()
 

@@ -163,13 +163,26 @@ export function AnalyticsDashboard({
   // Server aggregates win when present; fixture-derived buckets stay for the mock path.
   const buckets: ScoreBucket[] = useMemo(
     () => analytics.scoreBuckets ?? buildScoreBuckets(analytics.students),
-    [analytics.students],
+    [analytics.scoreBuckets, analytics.students],
   );
 
   const atRisk: AtRiskStudent[] = useMemo(
     () => analytics.atRisk ?? buildAtRiskStudents(analytics.students),
-    [analytics.students],
+    [analytics.atRisk, analytics.students],
   );
+
+  const difficultQuestionChartData = useMemo(
+    () =>
+      analytics.difficultQuestions.map((question) => ({
+        ...question,
+        // `failureRate` is stored as a 0–1 fraction, while the chart axis runs 0–100%.
+        failurePercent: Number((question.failureRate * 100).toFixed(1)),
+      })),
+    [analytics.difficultQuestions],
+  );
+
+  const isLiveServerSummary: boolean =
+    analytics.atRisk !== undefined && analytics.students.length === 0;
 
   const weakNodes: DifficultNode[] = analytics.difficultNodes;
 
@@ -315,7 +328,7 @@ export function AnalyticsDashboard({
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
-                data={analytics.difficultQuestions}
+                data={difficultQuestionChartData}
                 layout="vertical"
                 margin={{ top: 8, right: 16, bottom: 0, left: 8 }}
               >
@@ -337,7 +350,12 @@ export function AnalyticsDashboard({
                   tickLine={false}
                 />
                 <RechartsTooltip {...tooltipStyle} cursor={{ fill: '#f1f5f9' }} />
-                <Bar dataKey="failureRate" fill="#ef4444" radius={[0, 4, 4, 0]} />
+                <Bar
+                  dataKey="failurePercent"
+                  name="Tỉ lệ sai (%)"
+                  fill="#ef4444"
+                  radius={[0, 4, 4, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -401,10 +419,12 @@ export function AnalyticsDashboard({
                   </td>
 
                   <td className="px-5 py-3 tabular-nums text-slate-700">
-                    {entry.student.weakestNodeMastery}%
+                    {isLiveServerSummary ? '—' : `${entry.student.weakestNodeMastery}%`}
                   </td>
                   <td className="px-5 py-3 tabular-nums text-slate-700">
-                    {Math.round(entry.student.completionRate * 100)}%
+                    {isLiveServerSummary
+                      ? '—'
+                      : `${Math.round(entry.student.completionRate * 100)}%`}
                   </td>
                   <td className="px-5 py-3 tabular-nums text-slate-700">
                     {entry.student.tabSwitchCount}

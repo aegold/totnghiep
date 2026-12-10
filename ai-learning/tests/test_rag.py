@@ -92,3 +92,48 @@ class TestRetrieval:
         first = rag.ensure_indexed()
         second = rag.ensure_indexed()
         assert first == second
+
+    def test_rebuilds_automatically_when_a_new_pdf_is_added(
+        self, tmp_path: pytest.TempPathFactory
+    ) -> None:
+        """Dropping a new PDF into MATERIALS_DIR must invalidate the stale index."""
+        from dataclasses import replace
+        from pypdf import PdfWriter
+        from services.config import get_settings
+
+        materials = tmp_path / "materials"
+        materials.mkdir()
+        chroma_dir = tmp_path / "data" / "chromadb"
+
+        def write_pdf(filename: str, text: str) -> None:
+            from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+            writer = PdfWriter()
+            page = writer.add_blank_page(width=400, height=200)
+            stream = DecodedStreamObject()
+            safe = text.replace("(", "\\(").replace(")", "\\)")
+            stream.set_data(f"BT /F1 12 Tf 20 150 Td ({safe}) Tj ET".encode("latin-1"))
+            font = DictionaryObject(
+                {
+                    NameObject("/Type"): NameObject("/Font"),
+                    NameObject("/Subtype"): NameObject("/Type1"),
+                    NameObject("/BaseFont"): NameObject("/Helvetica"),
+                }
+            )
+            page[NameObject("/Resources")] = DictionaryObject(
+                {NameObject("/Font"): DictionaryObject({NameObject("/F1"): writer._add_object(font)})}
+            )
+            page[NameObject("/Contents")] = writer._add_object(stream)
+            with (materials / filename).open("wb") as handle:
+                writer.write(handle)
+
+        write_pdf("ch1.pdf", "Mo hinh OSI gom bay tang mang co ban")
+        settings = replace(get_settings(), materials_dir=materials, chroma_dir=chroma_dir)
+        service = RagService(settings)
+        assert service.ensure_indexed() == 1
+
+        write_pdf("ch2.pdf", "Giao thuc dinh tuyen OSPF dung thuat toan Dijkstra")
+        rebuilt = RagService(settings)
+        assert rebuilt.ensure_indexed() == 2
+        hits = rebuilt.retrieve("OSPF Dijkstra")
+        assert any(hit.source_file == "ch2.pdf" for hit in hits)

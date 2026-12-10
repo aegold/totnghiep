@@ -186,4 +186,49 @@ class TeacherAnalyticsIntegrationTest extends SeededIntegrationTest {
         final JsonNode data = examAnalytics("admin", "admin123");
         assertThat(data.path("submissionCount").asInt()).isEqualTo(4);
     }
+
+    @Test
+    @DisplayName("teacher can list exams for their own course; foreign teacher is rejected")
+    void courseExamsEnforceOwnership() throws Exception {
+        final String body =
+                mockMvc.perform(
+                                get("/teacher/courses/{id}/exams", courseId)
+                                        .header("Authorization", "Bearer " + tokenFor("teacher1", "123456")))
+                        .andExpect(status().isOk())
+                        .andReturn()
+                        .getResponse()
+                        .getContentAsString();
+        assertThat(json(body).path("data")).hasSize(1);
+        assertThat(json(body).path("data").get(0).path("examId").asLong()).isEqualTo(examId);
+
+        mockMvc.perform(
+                        get("/teacher/courses/{id}/exams", courseId)
+                                .header("Authorization", "Bearer " + tokenFor("teacher2", "123456")))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @DisplayName("a student can list published courses and read a published outline")
+    void studentCanReadPublishedCourses() throws Exception {
+        final String token = tokenFor("student1", "123456");
+
+        final String listBody =
+                mockMvc.perform(get("/student/courses").header("Authorization", "Bearer " + token))
+                        .andExpect(status().isOk())
+                        .andReturn()
+                        .getResponse()
+                        .getContentAsString();
+        assertThat(json(listBody).path("data")).isNotEmpty();
+
+        final String outlineBody =
+                mockMvc.perform(
+                                get("/student/courses/{id}/outline", courseId)
+                                        .header("Authorization", "Bearer " + token))
+                        .andExpect(status().isOk())
+                        .andReturn()
+                        .getResponse()
+                        .getContentAsString();
+        assertThat(json(outlineBody).path("data").path("courseId").asLong()).isEqualTo(courseId);
+        assertThat(json(outlineBody).path("data").path("chapters")).isNotEmpty();
+    }
 }

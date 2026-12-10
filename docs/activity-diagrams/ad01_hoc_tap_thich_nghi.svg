@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="960" viewBox="0 0 1180 960">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-047857" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#047857"/></marker>
+    <marker id="arr-334155" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#334155"/></marker>
+    <marker id="arr-B45309" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#B45309"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="960" fill="#FFFFFF"/>
+  <text x="590.0" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#0F172A">AD01 — Sơ đồ Hoạt động: Học tập Thích nghi theo Đồ thị Kiến thức</text>
+  <text x="590.0" y="48" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Luồng tương tác giữa Sinh viên, Hệ thống LMS và Cơ sở dữ liệu trong mở khóa kỹ năng &amp; cập nhật tiến độ</text>
+  <rect x="30" y="72" width="360" height="864" fill="#EFF6FF" stroke="#94A3B8" stroke-width="1.3"/>
+  <rect x="30" y="72" width="360" height="36" fill="#1D4ED8" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="210.0" y="95" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Sinh viên</text>
+  <rect x="390" y="72" width="440" height="864" fill="#ECFDF5" stroke="#94A3B8" stroke-width="1.3"/>
+  <rect x="390" y="72" width="440" height="36" fill="#047857" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="610.0" y="95" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Hệ thống LMS (Backend)</text>
+  <rect x="830" y="72" width="320" height="864" fill="#F5F3FF" stroke="#94A3B8" stroke-width="1.3"/>
+  <rect x="830" y="72" width="320" height="36" fill="#6D28D9" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="990.0" y="95" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Cơ sở dữ liệu (MySQL)</text>
+  <path d="M 210.0 149.0 L 210.0 183.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 330.0 208.0 L 470.0 208.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 750.0 208.0 L 865.0 208.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 990.0 237.0 L 990.0 314.0 L 760.0 314.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 460.0 314.0 L 330.0 314.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 210.0 340.0 L 210.0 387.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 295.0 424.0 L 465.0 424.0" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-B45309)"/>
+  <path d="M 610.0 397.0 L 610.0 372.0 L 355.0 372.0 L 355.0 314.0 L 330.0 314.0" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-B45309)"/>
+  <path d="M 210.0 461.0 L 210.0 513.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-047857)"/>
+  <path d="M 335.0 540.0 L 470.0 540.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 750.0 540.0 L 867.0 540.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 990.0 566.0 L 990.0 596.0 L 210.0 596.0 L 210.0 624.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 335.0 650.0 L 470.0 650.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 750.0 650.0 L 867.0 650.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 990.0 677.0 L 990.0 766.0 L 702.5 766.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 517.5 766.0 L 335.0 766.0" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-B45309)"/>
+  <path d="M 85.0 766.0 L 56.0 766.0 L 56.0 540.0 L 85.0 540.0" fill="none" stroke="#B45309" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-B45309)"/>
+  <path d="M 610.0 804.0 L 610.0 856.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-047857)"/>
+  <path d="M 760.0 882.0 L 977.0 882.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-047857)"/>
+  <circle cx="210.0" cy="138.0" r="11.0" fill="#0F172A"/>
+  <rect x="90.0" y="183.0" width="240.0" height="50.0" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="210.0" y="204.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Chọn khóa học &amp;</text>
+  <text x="210.0" y="219.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">mở Bản đồ kỹ năng</text>
+  <rect x="470.0" y="181.0" width="280.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="610.0" y="204.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Tiếp nhận yêu cầu tải</text>
+  <text x="610.0" y="219.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">bản đồ kỹ năng cá nhân</text>
+  <rect x="865.0" y="179.0" width="250.0" height="58.0" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="990.0" y="204.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Truy vấn nút kiến thức,</text>
+  <text x="990.0" y="219.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">cạnh tiên quyết &amp; điểm thành thạo</text>
+  <rect x="460.0" y="283.0" width="300.0" height="62.0" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="610.0" y="310.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Đánh giá trạng thái từng nút:</text>
+  <text x="610.0" y="325.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Thành thạo (&gt;=80%) / Mở khóa / Khóa</text>
+  <rect x="90.0" y="288.0" width="240.0" height="52.0" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="210.0" y="310.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Xem bản đồ kỹ năng &amp;</text>
+  <text x="210.0" y="325.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">chọn một nút để học</text>
+  <polygon points="210.0,387.0 295.0,424.0 210.0,461.0 125.0,424.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="210.0" y="420.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Nút đã được</text>
+  <text x="210.0" y="435.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">mở khóa?</text>
+  <rect x="465.0" y="397.0" width="290.0" height="54.0" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="610.0" y="420.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Hiển thị cảnh báo &amp; gợi ý học</text>
+  <text x="610.0" y="435.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">các kiến thức tiên quyết trước</text>
+  <rect x="85.0" y="513.0" width="250.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="210.0" y="536.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Học tài liệu PDF / Video bài giảng</text>
+  <text x="210.0" y="552.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">(có thể hỏi Trợ giảng AI)</text>
+  <rect x="470.0" y="514.0" width="280.0" height="52.0" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="610.0" y="536.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Ghi nhận vị trí xem video /</text>
+  <text x="610.0" y="552.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">đánh dấu hoàn thành bài học</text>
+  <rect x="867.0" y="514.0" width="246.0" height="52.0" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="990.0" y="536.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Lưu tiến độ vào bảng</text>
+  <text x="990.0" y="552.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">learning_progress</text>
+  <rect x="85.0" y="624.0" width="250.0" height="52.0" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="210.0" y="646.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Thực hiện bài kiểm tra</text>
+  <text x="210.0" y="662.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">đánh giá năng lực (AD02)</text>
+  <rect x="470.0" y="623.0" width="280.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="610.0" y="646.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Chấm điểm &amp; tính lại điểm</text>
+  <text x="610.0" y="662.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">thành thạo nút kiến thức</text>
+  <rect x="867.0" y="623.0" width="246.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="990.0" y="646.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Cập nhật mastery_score vào</text>
+  <text x="990.0" y="662.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">knowledge_node_mastery</text>
+  <polygon points="610.0,728.0 702.5,766.0 610.0,804.0 517.5,766.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="610.0" y="762.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Điểm thành thạo</text>
+  <text x="610.0" y="777.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">&gt;= 80%?</text>
+  <rect x="85.0" y="738.0" width="250.0" height="56.0" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="210.0" y="762.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Gợi ý ôn tập lại bài giảng &amp;</text>
+  <text x="210.0" y="778.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">hỏi đáp với Trợ giảng AI</text>
+  <rect x="460.0" y="856.0" width="300.0" height="52.0" rx="12" fill="#D1FAE5" stroke="#047857" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="610.0" y="878.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Đánh dấu Đã thành thạo &amp;</text>
+  <text x="610.0" y="894.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">tự động mở khóa kỹ năng kế tiếp</text>
+  <circle cx="990.0" cy="882.0" r="13.0" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <circle cx="990.0" cy="882.0" r="7.3" fill="#0F172A"/>
+  <rect x="339.4" y="414.5" width="81.3" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="380.0" y="427.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">[Đang khóa]</text>
+  <rect x="166.2" y="476.5" width="87.6" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="210.0" y="489.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">[Đã mở khóa]</text>
+  <rect x="369.6" y="756.5" width="112.8" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="426.0" y="769.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">[Chưa đạt &lt; 80%]</text>
+  <rect x="566.2" y="819.5" width="87.6" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="610.0" y="832.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">[Đạt &gt;= 80%]</text>
+</svg>

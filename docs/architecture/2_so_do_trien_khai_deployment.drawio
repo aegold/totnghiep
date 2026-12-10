@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" pages="1">
+  <diagram id="sys-deploy" name="Sơ đồ Triển khai Hệ thống (UML Deployment Diagram)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t_11" value="&lt;b&gt;Sơ đồ Triển khai Hệ thống (UML Deployment Diagram)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:12px;color:#475569'&gt;Cấu trúc nút triển khai, môi trường thực thi, thành phần cài đặt và giao thức kết nối giữa các máy chủ&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=18;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="12" width="1480" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_client" value="&lt;b&gt;Client Workstation&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«device» Trình duyệt Web&lt;/span&gt;" style="shape=cube;size=14;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;align=center;spacingTop=10;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="42" y="120" width="290" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="a_browser" value="&lt;b&gt;Ứng dụng SPA (fe-learning)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«artifact» React 18 Bundle&lt;/span&gt;&lt;br&gt;HTML5 / CSS3 / TypeScript&lt;br&gt;PDF.js Worker · Recharts&lt;br&gt;LocalStorage (Token + Nháp thi)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="64" y="185" width="246" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="a_users" value="&lt;b&gt;Người dùng cuối&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Sinh viên · Giảng viên · Admin&lt;/span&gt;&lt;br&gt;Truy cập qua Chrome / Edge / Firefox" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="64" y="305" width="246" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n_fe" value="&lt;b&gt;Frontend Web Server&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«executionEnvironment» Node / Nginx&lt;/span&gt;" style="shape=cube;size=14;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;align=center;spacingTop=10;fillColor=#F0F9FF;strokeColor=#0369A1;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="42" y="500" width="290" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="a_vite" value="&lt;b&gt;Vite / Static Asset Server&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«artifact» Port :5173 (HTTP/HTTPS)&lt;/span&gt;&lt;br&gt;Phục vụ tệp tĩnh JS / CSS / Assets&lt;br&gt;Tải tài liệu PDF công khai (/materials)&lt;br&gt;Cấu hình biến môi trường API URLs" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="64" y="565" width="246" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="n_be" value="&lt;b&gt;Application Server (JVM 21)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«executionEnvironment» Spring Boot 3.3.5&lt;/span&gt;" style="shape=cube;size=14;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;align=center;spacingTop=10;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="480" y="120" width="445" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="a_jar" value="&lt;b&gt;adaptive-learning-0.1.0.jar&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«artifact» Embedded Tomcat (:8080/api/v1)&lt;/span&gt;&lt;br&gt;REST Controllers &amp; Spring Security (JWT)&lt;br&gt;6 Modules: Auth, Course, Knowledge, Question, Exam, Analytics&lt;br&gt;HikariCP Connection Pool (max 20) · Flyway Migrator" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#10B981;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="504" y="185" width="397" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cfg" value="&lt;b&gt;application.yml &amp; Env Secrets&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«artifact» Cấu hình vận hành&lt;/span&gt;&lt;br&gt;JWT_SECRET_KEY · DB_USERNAME / DB_PASSWORD&lt;br&gt;CORS Allowed Origins · Actuator (/health)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="504" y="334" width="397" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ai" value="&lt;b&gt;AI Service Server (Python 3.x)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«executionEnvironment» Uvicorn ASGI + FastAPI&lt;/span&gt;" style="shape=cube;size=14;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;align=center;spacingTop=10;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="480" y="520" width="445" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="a_ai_app" value="&lt;b&gt;ai-learning (main:app)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«artifact» FastAPI Service (:8000/api/v1)&lt;/span&gt;&lt;br&gt;RagService · VectorStore Adapter · Prompt Builder&lt;br&gt;SSE Streaming Endpoint (/ai/chat/stream)&lt;br&gt;LocalHeuristicStreamer (Chế độ dự phòng ngoại tuyến)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8B5CF6;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="504" y="585" width="397" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="a_chroma" value="&lt;b&gt;ChromaDB Persistent &amp; PDF Materials&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«artifact» Local Storage Volume&lt;/span&gt;&lt;br&gt;chroma_db/ (Embedding Index) · NumPy fallback&lt;br&gt;materials/*.pdf + .materials_manifest.json" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="504" y="728" width="397" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="n_db" value="&lt;b&gt;Database Server (MySQL 8.0)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«device» Windows Service MYSQL80 (:3306)&lt;/span&gt;" style="shape=cube;size=14;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;align=center;spacingTop=10;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="120" width="405" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="a_mysql" value="&lt;b&gt;adaptive_learning_db&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;InnoDB · utf8mb4_unicode_ci&lt;/span&gt;&lt;br&gt;21 bảng dữ liệu quan hệ + khóa ngoại&lt;br&gt;flyway_schema_history (V2, V3)&lt;br&gt;JSON payloads: content_payload,&lt;br&gt;solution_payload, student_response&lt;br&gt;Index tối ưu truy vấn Analytics &amp; DAG" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="1126" y="194" width="333" height="224" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cloud" value="&lt;b&gt;External Cloud AI Provider&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;«external» Cloud API Infrastructure&lt;/span&gt;" style="shape=cube;size=14;direction=south;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;verticalAlign=top;align=center;spacingTop=10;fillColor=#FEF2F2;strokeColor=#B91C1C;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="540" width="405" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="a_llm" value="&lt;b&gt;LLM Inference API&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Google Gemini / OpenAI HTTPS Endpoint&lt;/span&gt;&lt;br&gt;Xử lý truy vấn RAG có trích dẫn nguồn&lt;br&gt;Xác thực qua API Key (biến môi trường)&lt;br&gt;Giới hạn tốc độ &amp; tự fallback nếu quá tải" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=12;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="1122" y="616" width="341" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" value="HTTP/HTTPS (:5173)&#10;Tải ứng dụng SPA &amp; PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#0369A1;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_client" target="n_fe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" value="HTTPS / REST JSON&#10;Port :8080 (JWT)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#047857;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_client" target="n_be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_14" value="HTTPS / SSE Stream&#10;Port :8000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_client" target="n_ai">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="406" y="366" />
+              <mxPoint x="406" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_15" value="TCP / JDBC&#10;Port :3306" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#B45309;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_be" target="n_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_16" value="HTTPS / TLS 1.3&#10;REST + API Key" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#B91C1C;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="n_ai" target="n_cloud">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

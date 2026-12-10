@@ -10,6 +10,9 @@ public interface ExamRepository extends JpaRepository<Exam, Long> {
     /** Published, non-deleted papers attached to a course. */
     List<Exam> findByCourseCourseIdAndPublishedTrue(Long courseId);
 
+    /** All non-deleted papers attached to a course, newest first (for teacher views). */
+    List<Exam> findByCourseCourseIdOrderByExamIdDesc(Long courseId);
+
     /**
      * Papers a student may sit right now.
      *

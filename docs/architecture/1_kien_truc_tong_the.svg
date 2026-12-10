@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="960" viewBox="0 0 1580 960">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-0369A1" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#0369A1"/></marker>
+    <marker id="arr-047857" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#047857"/></marker>
+    <marker id="arr-6D28D9" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#6D28D9"/></marker>
+    <marker id="arr-B45309" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#B45309"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1580" height="960" fill="#FFFFFF"/>
+  <text x="790.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Sơ đồ Kiến trúc Tổng thể Hệ thống (System Architecture)</text>
+  <text x="790.0" y="50" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Hệ thống Quản lý Học tập Thích nghi &amp; Trợ giảng AI  |  Mô hình Client – Modular Monolith API – AI Microservice</text>
+  <rect x="34" y="80" width="320" height="825" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+  <path d="M 44 80 H 344 Q 354 80 354 90 V 114 H 34 V 90 Q 34 80 44 80 Z" fill="#1D4ED8"/>
+  <text x="48" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">TẦNG CLIENT (SPA)</text>
+  <text x="340" y="102" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#E2E8F0">React 18 · Vite :5173</text>
+  <rect x="470" y="80" width="560" height="445" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <path d="M 480 80 H 1020 Q 1030 80 1030 90 V 114 H 470 V 90 Q 470 80 480 80 Z" fill="#047857"/>
+  <text x="484" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">TẦNG NGHIỆP VỤ CỐT LÕI (be-learning)</text>
+  <text x="1016" y="102" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#E2E8F0">Spring Boot 3.3.5 · Java 21 :8080</text>
+  <rect x="470" y="565" width="560" height="340" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M 480 565 H 1020 Q 1030 565 1030 575 V 599 H 470 V 575 Q 470 565 480 565 Z" fill="#6D28D9"/>
+  <text x="484" y="587" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">DỊCH VỤ TRỢ GIẢNG AI (ai-learning)</text>
+  <text x="1016" y="587" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#E2E8F0">FastAPI · Python 3.x :8000</text>
+  <rect x="1165" y="80" width="382" height="825" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <path d="M 1175 80 H 1537 Q 1547 80 1547 90 V 114 H 1165 V 90 Q 1165 80 1175 80 Z" fill="#334155"/>
+  <text x="1179" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">TẦNG DỮ LIỆU &amp; DỊCH VỤ NGOÀI</text>
+  <text x="1533" y="102" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#E2E8F0">Persistence &amp; Cloud AI</text>
+  <g filter="url(#sh)">
+    <rect x="56" y="134" width="276" height="86" rx="7" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <rect x="56" y="134" width="5" height="86" rx="2" fill="#2563EB"/>
+    <text x="194.0" y="165.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Giao diện Đa vai trò (RBAC)</text>
+    <text x="194.0" y="181.8" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">React Router · ProtectedRoute</text>
+    <text x="194.0" y="197.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Sinh viên · Giảng viên · Quản trị viên</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="56" y="240" width="276" height="94" rx="7" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <rect x="56" y="240" width="5" height="94" rx="2" fill="#2563EB"/>
+    <text x="194.0" y="267.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Không gian Học tập &amp; Bản đồ Kỹ năng</text>
+    <text x="194.0" y="283.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">PDF.js Reader · Skill Tree</text>
+    <text x="194.0" y="299.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Theo dõi mở khóa nút kiến thức (DAG)</text>
+    <text x="194.0" y="315.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Bôi đen đoạn PDF hỏi theo ngữ cảnh</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="56" y="354" width="276" height="94" rx="7" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <rect x="56" y="354" width="5" height="94" rx="2" fill="#2563EB"/>
+    <text x="194.0" y="381.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Phòng thi Trực tuyến &amp; Giám sát</text>
+    <text x="194.0" y="397.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Timer Sync · Proctoring</text>
+    <text x="194.0" y="413.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Lưu tạm LocalStorage chống F5</text>
+    <text x="194.0" y="429.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Cảnh báo rời tab · Tự động nộp bài</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="56" y="468" width="276" height="90" rx="7" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <rect x="56" y="468" width="5" height="90" rx="2" fill="#2563EB"/>
+    <text x="194.0" y="493.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Khung Chat Trợ giảng AI</text>
+    <text x="194.0" y="509.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">EventSource / Fetch SSE</text>
+    <text x="194.0" y="525.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Hiển thị token thời gian thực</text>
+    <text x="194.0" y="541.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Liên kết nguồn trích dẫn trang PDF</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="56" y="578" width="276" height="90" rx="7" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5"/>
+    <rect x="56" y="578" width="5" height="90" rx="2" fill="#2563EB"/>
+    <text x="194.0" y="603.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Bảng điều khiển &amp; Phân tích Lớp học</text>
+    <text x="194.0" y="619.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Recharts Analytics · Authoring</text>
+    <text x="194.0" y="635.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Phổ điểm, tỉ lệ sai, kiến thức yếu</text>
+    <text x="194.0" y="651.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Cảnh báo sinh viên có nguy cơ</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="56" y="690" width="276" height="88" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+    <rect x="56" y="690" width="5" height="88" rx="2" fill="#1E40AF"/>
+    <text x="194.0" y="714.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Lớp Giao tiếp API &amp; Xác thực</text>
+    <text x="194.0" y="730.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Axios Interceptors · AuthContext</text>
+    <text x="194.0" y="746.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Đính kèm Access Token (JWT)</text>
+    <text x="194.0" y="762.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Tự động Silent Refresh khi 401</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="56" y="798" width="276" height="84" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+    <rect x="56" y="798" width="5" height="84" rx="2" fill="#475569"/>
+    <text x="194.0" y="828.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Bộ nhớ đệm Trình duyệt</text>
+    <text x="194.0" y="844.8" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">LocalStorage / Session</text>
+    <text x="194.0" y="860.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Lưu trạng thái phiên &amp; nháp bài thi</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="492" y="130" width="516" height="62" rx="7" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+    <rect x="492" y="130" width="5" height="62" rx="2" fill="#047857"/>
+    <text x="750.0" y="157.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Cổng Bảo mật &amp; Xử lý Ngoại lệ Toàn cục</text>
+    <text x="750.0" y="174.0" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Spring Security · JwtAuthenticationFilter · CORS · GlobalExceptionHandler</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="492" y="210" width="248" height="86" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+    <rect x="492" y="210" width="5" height="86" rx="2" fill="#059669"/>
+    <text x="616.0" y="233.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Module Xác thực &amp; Quản trị</text>
+    <text x="616.0" y="249.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Auth · UserAdmin</text>
+    <text x="616.0" y="265.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">JWT Access (15m) + Refresh (7d)</text>
+    <text x="616.0" y="281.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Phân quyền RBAC · Quản lý tài khoản</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="760" y="210" width="248" height="86" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+    <rect x="760" y="210" width="5" height="86" rx="2" fill="#059669"/>
+    <text x="884.0" y="233.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Module Khóa học &amp; Học liệu</text>
+    <text x="884.0" y="249.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Course · Chapter · Lesson · Material</text>
+    <text x="884.0" y="265.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Kiểm tra quyền sở hữu (Ownership)</text>
+    <text x="884.0" y="281.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Theo dõi tiến độ học tập</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="492" y="314" width="248" height="86" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+    <rect x="492" y="314" width="5" height="86" rx="2" fill="#059669"/>
+    <text x="616.0" y="337.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Module Đồ thị Kiến thức</text>
+    <text x="616.0" y="353.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">PrerequisiteGraphValidator (DAG)</text>
+    <text x="616.0" y="369.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Kiểm tra vòng lặp tiên quyết (DFS)</text>
+    <text x="616.0" y="385.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Tính mở khóa &amp; Mastery (&gt;= 80%)</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="760" y="314" width="248" height="86" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+    <rect x="760" y="314" width="5" height="86" rx="2" fill="#059669"/>
+    <text x="884.0" y="337.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Module Ngân hàng Câu hỏi</text>
+    <text x="884.0" y="353.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Versioning · PayloadLeakageGuard</text>
+    <text x="884.0" y="369.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">6 loại câu hỏi · Lưu phiên bản bất biến</text>
+    <text x="884.0" y="385.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Chống rò rỉ đáp án sang đề thi</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="492" y="418" width="248" height="88" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+    <rect x="492" y="418" width="5" height="88" rx="2" fill="#059669"/>
+    <text x="616.0" y="442.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Module Thi &amp; Chấm điểm</text>
+    <text x="616.0" y="458.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">GradingStrategyFactory · Clock</text>
+    <text x="616.0" y="474.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Đồng hồ máy chủ · Giới hạn lượt</text>
+    <text x="616.0" y="490.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Chấm tự động &amp; cập nhật Mastery</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="760" y="418" width="248" height="88" rx="7" fill="#FFFFFF" stroke="#34D399" stroke-width="1.5"/>
+    <rect x="760" y="418" width="5" height="88" rx="2" fill="#059669"/>
+    <text x="884.0" y="442.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Module Phân tích Học tập</text>
+    <text x="884.0" y="458.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Analytics · AtRiskRule · ScoreBucket</text>
+    <text x="884.0" y="474.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Tổng hợp phổ điểm, câu sai nhiều</text>
+    <text x="884.0" y="490.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Phát hiện nhóm sinh viên nguy cơ</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="492" y="616" width="516" height="62" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+    <rect x="492" y="616" width="5" height="62" rx="2" fill="#6D28D9"/>
+    <text x="750.0" y="643.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Cổng API &amp; Luồng Phản hồi Thời gian thực (SSE)</text>
+    <text x="750.0" y="660.0" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">/api/v1/ai/chat/stream · /api/v1/ai/health · CORS Middleware</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="492" y="696" width="248" height="88" rx="7" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.5"/>
+    <rect x="492" y="696" width="5" height="88" rx="2" fill="#7C3AED"/>
+    <text x="616.0" y="720.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Bộ Nạp &amp; Lập chỉ mục Học liệu</text>
+    <text x="616.0" y="736.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">PDF Parser · Manifest Fingerprinting</text>
+    <text x="616.0" y="752.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Tách đoạn (Chunking) theo trang PDF</text>
+    <text x="616.0" y="768.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Tự động re-index khi thêm tài liệu mới</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="760" y="696" width="248" height="88" rx="7" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.5"/>
+    <rect x="760" y="696" width="5" height="88" rx="2" fill="#7C3AED"/>
+    <text x="884.0" y="720.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Bộ Truy xuất Ngữ cảnh (RAG)</text>
+    <text x="884.0" y="736.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">RagService · Top-K Similarity</text>
+    <text x="884.0" y="752.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Nhúng câu hỏi + đoạn văn bôi đen</text>
+    <text x="884.0" y="768.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Tạo Prompt &amp; gán siêu dữ liệu trích dẫn</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="492" y="802" width="248" height="86" rx="7" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.5"/>
+    <rect x="492" y="802" width="5" height="86" rx="2" fill="#7C3AED"/>
+    <text x="616.0" y="825.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Chuỗi Điều phối LLM Provider</text>
+    <text x="616.0" y="841.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Gemini / OpenAI Adapter Chain</text>
+    <text x="616.0" y="857.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Gọi API mô hình ngôn ngữ lớn</text>
+    <text x="616.0" y="873.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Stream token trả lời theo ngữ cảnh</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="760" y="802" width="248" height="86" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+    <rect x="760" y="802" width="5" height="86" rx="2" fill="#B45309"/>
+    <text x="884.0" y="825.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Bộ Dự phòng Ngoại tuyến</text>
+    <text x="884.0" y="841.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">LocalHeuristicStreamer (Fallback)</text>
+    <text x="884.0" y="857.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Tự động kích hoạt khi AI ngoài lỗi</text>
+    <text x="884.0" y="873.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Tổng hợp câu trả lời trực tiếp từ RAG</text>
+  </g>
+  <g filter="url(#sh)">
+    <path d="M 1196 168 V 317 A 160.0 13 0 0 0 1516 317 V 168 Z" fill="#FFFFFF" stroke="#047857" stroke-width="1.6"/>
+    <ellipse cx="1356.0" cy="168" rx="160.0" ry="13" fill="#047857" fill-opacity="0.18" stroke="#047857" stroke-width="1.6"/>
+    <text x="1356.0" y="199" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#065F46">MySQL 8.0</text>
+    <text x="1356.0" y="217" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">adaptive_learning_db (:3306)</text>
+    <text x="1356.0" y="235" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">21 bảng nghiệp vụ (InnoDB · utf8mb4)</text>
+    <text x="1356.0" y="251" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Quản lý schema qua Flyway Migrations</text>
+    <text x="1356.0" y="267" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Tài khoản, Khóa học, DAG, Câu hỏi, Đề thi</text>
+  </g>
+  <g filter="url(#sh)">
+    <path d="M 1196 403 V 517 A 160.0 13 0 0 0 1516 517 V 403 Z" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.6"/>
+    <ellipse cx="1356.0" cy="403" rx="160.0" ry="13" fill="#6D28D9" fill-opacity="0.18" stroke="#6D28D9" stroke-width="1.6"/>
+    <text x="1356.0" y="434" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#5B21B6">Vector Store</text>
+    <text x="1356.0" y="452" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">ChromaDB / NumPy Fallback</text>
+    <text x="1356.0" y="470" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Lưu vector biểu diễn các đoạn PDF</text>
+    <text x="1356.0" y="486" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Tìm kiếm ngữ nghĩa Top-K nhanh</text>
+  </g>
+  <g filter="url(#sh)">
+    <path d="M 1196 588 V 687 A 160.0 13 0 0 0 1516 687 V 588 Z" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6"/>
+    <ellipse cx="1356.0" cy="588" rx="160.0" ry="13" fill="#0369A1" fill-opacity="0.18" stroke="#0369A1" stroke-width="1.6"/>
+    <text x="1356.0" y="619" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0C4A6E">Kho Tập tin Học liệu</text>
+    <text x="1356.0" y="637" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">materials/ · .materials_manifest.json</text>
+    <text x="1356.0" y="655" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Giáo trình PDF &amp; dấu vân tay đồng bộ</text>
+    <text x="1356.0" y="671" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Tự phát hiện thêm/sửa tài liệu</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="1196" y="755" width="320" height="118" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="1356.0" y="794.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#78350F">Dịch vụ AI Bên ngoài (Cloud LLM)</text>
+    <text x="1356.0" y="810.5" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="10.5" fill="#475569">Google Gemini / OpenAI API</text>
+    <text x="1356.0" y="826.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Sinh câu trả lời học thuật tiếng Việt</text>
+    <text x="1356.0" y="842.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#334155">Kết nối bảo mật qua HTTPS + API Key</text>
+  </g>
+  <path d="M 354.0 311.0 L 470.0 311.4" fill="none" stroke="#047857" stroke-width="1.7" stroke-linejoin="round" marker-start="url(#arr-047857)" marker-end="url(#arr-047857)"/>
+  <path d="M 354.0 674.0 L 470.0 673.8" fill="none" stroke="#6D28D9" stroke-width="1.7" stroke-linejoin="round" marker-start="url(#arr-6D28D9)" marker-end="url(#arr-6D28D9)"/>
+  <path d="M 1030.0 240.2 L 1196.0 242.5" fill="none" stroke="#047857" stroke-width="1.7" stroke-linejoin="round" marker-start="url(#arr-047857)" marker-end="url(#arr-047857)"/>
+  <path d="M 1030.0 605.8 L 1082.0 606.0 L 1082.0 467.0 L 1196.0 467.0" fill="none" stroke="#6D28D9" stroke-width="1.7" stroke-linejoin="round" marker-start="url(#arr-6D28D9)" marker-end="url(#arr-6D28D9)"/>
+  <path d="M 1030.0 653.4 L 1196.0 652.5" fill="none" stroke="#0369A1" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arr-0369A1)"/>
+  <path d="M 1030.0 813.2 L 1196.0 814.0" fill="none" stroke="#B45309" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="6,4" marker-start="url(#arr-B45309)" marker-end="url(#arr-B45309)"/>
+  <rect x="355.2" y="292.0" width="113.5" height="38.0" rx="5" fill="#FFFFFF" stroke="#047857" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="412.0" y="307.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">REST API (JSON)</text>
+  <text x="412.0" y="322.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">JWT + Refresh</text>
+  <rect x="355.2" y="655.0" width="113.5" height="38.0" rx="5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="412.0" y="670.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">SSE Stream</text>
+  <text x="412.0" y="685.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">/ai/chat/stream</text>
+  <rect x="1045.0" y="222.0" width="120.0" height="38.0" rx="5" fill="#FFFFFF" stroke="#047857" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="1105.0" y="237.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">JDBC / JPA</text>
+  <text x="1105.0" y="252.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">HikariCP (:3306)</text>
+  <rect x="1043.2" y="448.0" width="113.5" height="38.0" rx="5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="1100.0" y="463.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Truy vấn Vector</text>
+  <text x="1100.0" y="478.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Top-K</text>
+  <rect x="1067.8" y="634.0" width="74.5" height="38.0" rx="5" fill="#FFFFFF" stroke="#0369A1" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="1105.0" y="649.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Đọc PDF &amp;</text>
+  <text x="1105.0" y="664.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Manifest</text>
+  <rect x="1045.0" y="795.0" width="120.0" height="38.0" rx="5" fill="#FFFFFF" stroke="#B45309" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="1105.0" y="810.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">HTTPS API</text>
+  <text x="1105.0" y="825.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Prompt + Context</text>
+</svg>

@@ -12,6 +12,7 @@ import com.thesis.elearning.modules.course.repository.ChapterRepository;
 import com.thesis.elearning.modules.course.repository.CourseRepository;
 import com.thesis.elearning.modules.course.repository.LessonRepository;
 import com.thesis.elearning.modules.course.repository.MaterialRepository;
+import com.thesis.elearning.modules.question.domain.ActorContext;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,10 +40,20 @@ public class LessonService {
     }
 
     @Transactional
-    public Chapter createChapter(final Long courseId, final String title, final int orderIndex) {
-        // The Course proxy comes from CourseRepository: ChapterRepository
-        // resolves its own type, so borrowing it here would be a type error.
-        final Course course = courseRepository.getReferenceById(courseId);
+    public Chapter createChapter(
+            final Long courseId,
+            final String title,
+            final int orderIndex,
+            final ActorContext actor) {
+        final Course course =
+                courseRepository
+                        .findById(courseId)
+                        .orElseThrow(
+                                () ->
+                                        new AppException(
+                                                ErrorCode.RESOURCE_NOT_FOUND,
+                                                "Không tìm thấy môn học"));
+        CourseService.assertOwned(course, actor);
         return chapterRepository.save(
                 Chapter.builder()
                         .course(course)
@@ -54,7 +65,10 @@ public class LessonService {
 
     @Transactional
     public LessonDto createLesson(
-            final Long chapterId, final String title, final int orderIndex) {
+            final Long chapterId,
+            final String title,
+            final int orderIndex,
+            final ActorContext actor) {
         final Chapter chapter =
                 chapterRepository
                         .findById(chapterId)
@@ -63,6 +77,7 @@ public class LessonService {
                                         new AppException(
                                                 ErrorCode.RESOURCE_NOT_FOUND,
                                                 "Không tìm thấy chương"));
+        CourseService.assertOwned(chapter.getCourse(), actor);
 
         final Lesson lesson =
                 lessonRepository.save(
@@ -82,16 +97,11 @@ public class LessonService {
             final String materialType,
             final String title,
             final String fileUrl,
-            final Integer durationSeconds) {
+            final Integer durationSeconds,
+            final ActorContext actor) {
 
-        final Lesson lesson =
-                lessonRepository
-                        .findById(lessonId)
-                        .orElseThrow(
-                                () ->
-                                        new AppException(
-                                                ErrorCode.RESOURCE_NOT_FOUND,
-                                                "Không tìm thấy bài học"));
+        final Lesson lesson = requireLesson(lessonId);
+        CourseService.assertOwned(lesson.getChapter().getCourse(), actor);
 
         final Material material =
                 materialRepository.save(
@@ -118,8 +128,10 @@ public class LessonService {
      * {@code learning_progress} and any graded answers stay resolvable for audit.
      */
     @Transactional
-    public void softDeleteLesson(final Long lessonId) {
-        lessonRepository.delete(requireLesson(lessonId));
+    public void softDeleteLesson(final Long lessonId, final ActorContext actor) {
+        final Lesson lesson = requireLesson(lessonId);
+        CourseService.assertOwned(lesson.getChapter().getCourse(), actor);
+        lessonRepository.delete(lesson);
     }
 
     /**
@@ -130,8 +142,17 @@ public class LessonService {
      * and destroying lessons would orphan their materials and progress rows.
      */
     @Transactional
-    public void softDeleteChapter(final Long chapterId) {
-        chapterRepository.findById(chapterId).ifPresent(chapterRepository::delete);
+    public void softDeleteChapter(final Long chapterId, final ActorContext actor) {
+        final Chapter chapter =
+                chapterRepository
+                        .findById(chapterId)
+                        .orElseThrow(
+                                () ->
+                                        new AppException(
+                                                ErrorCode.RESOURCE_NOT_FOUND,
+                                                "Không tìm thấy chương"));
+        CourseService.assertOwned(chapter.getCourse(), actor);
+        chapterRepository.delete(chapter);
     }
 
     private Lesson requireLesson(final Long lessonId) {

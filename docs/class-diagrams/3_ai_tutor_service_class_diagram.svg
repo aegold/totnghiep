@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="860" viewBox="0 0 1360 860">
+  <defs>
+    <marker id="m-comp" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="14" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#334155" stroke="#334155" stroke-width="1.2"/>
+    </marker>
+    <marker id="m-aggr" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="14" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    <marker id="m-real" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M 1 1 L 13 7 L 1 13 Z" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5"/>
+    </marker>
+    <marker id="m-dep" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1360" height="860" fill="#FFFFFF"/>
+  <text x="680.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A">Sơ đồ Lớp Microservice Trợ giảng AI (RAG Pipeline &amp; Fallback Chain)</text>
+  <path d="M 30 104 L 30 84 Q 30 80 34 80 L 260.79999999999995 80 L 266.79999999999995 104 Z" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+  <rect x="30" y="104" width="610" height="721" rx="4" fill="#ECFDF5" fill-opacity="0.55" stroke="#6EE7B7" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="40" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">RAG Retrieval &amp; Vector Store</text>
+  <path d="M 675 104 L 675 84 Q 675 80 679 80 L 981.8 80 L 987.8 104 Z" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+  <rect x="675" y="104" width="655" height="721" rx="4" fill="#EFF6FF" fill-opacity="0.55" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="685" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">LLM Streaming &amp; Offline Fallback Chain</text>
+  <path d="M 390.0 209.2 L 410.0 209.2 L 410.0 201.1 L 430.0 201.1" fill="none" stroke="#4338CA" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#m-dep)"/>
+  <path d="M 241.5 306.0 L 241.5 343.0 L 277.8 343.0 L 277.8 380.0" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <path d="M 185.0 600.0 L 185.0 558.0 L 259.5 558.0 L 259.5 516.0" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#m-real)"/>
+  <path d="M 485.0 600.0 L 485.0 558.0 L 405.5 558.0 L 405.5 516.0" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#m-real)"/>
+  <path d="M 760.0 191.0 L 658.0 191.0 L 658.0 58.0 L 225.0 58.0 L 225.0 130.0" fill="none" stroke="#4338CA" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#m-dep)"/>
+  <path d="M 1002.5 252.0 L 1002.5 330.0" fill="none" stroke="#4338CA" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#m-dep)"/>
+  <path d="M 795.0 515.0 L 795.0 471.5 L 866.0 471.5 L 866.0 428.0" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#m-real)"/>
+  <path d="M 1002.0 515.0 L 1002.5 428.0" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#m-real)"/>
+  <path d="M 1212.5 515.0 L 1212.5 471.5 L 1139.0 471.5 L 1139.0 428.0" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#m-real)"/>
+  <path d="M 1212.5 619.0 L 1212.2 685.0" fill="none" stroke="#334155" stroke-width="1.5" marker-start="url(#m-comp)"/>
+  <rect x="60" y="130" width="330" height="176" rx="4" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.6"/>
+  <path d="M 64 130 L 386 130 Q 390 130 390 134 L 390 160 L 60 160 L 60 134 Q 60 130 64 130 Z" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
+  <text x="225.0" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#312E81">RagService</text>
+  <line x1="60" y1="242" x2="390" y2="242" stroke="#4338CA" stroke-width="1.1"/>
+  <text x="70" y="177" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- _settings: Settings</text>
+  <text x="70" y="195" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- _store: VectorStore</text>
+  <text x="70" y="213" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- DENSE_WEIGHT: float = 0.6</text>
+  <text x="70" y="231" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- LEXICAL_WEIGHT: float = 0.4</text>
+  <text x="70" y="259" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ ensure_indexed(force: bool): int</text>
+  <text x="70" y="277" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ retrieve(query, selected_text, top_k): List</text>
+  <text x="70" y="295" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">- _rebuild(): void</text>
+  <rect x="430" y="130" width="190" height="158" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+  <path d="M 434 130 L 616 130 Q 620 130 620 134 L 620 160 L 430 160 L 430 134 Q 430 130 434 130 Z" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="525.0" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#134E4A">RetrievedChunk</text>
+  <line x1="430" y1="260" x2="620" y2="260" stroke="#0F766E" stroke-width="1.1"/>
+  <text x="440" y="177" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ source_id: str</text>
+  <text x="440" y="195" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ text: str</text>
+  <text x="440" y="213" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ source_file: str</text>
+  <text x="440" y="231" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ page_number: int</text>
+  <text x="440" y="249" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ score: float</text>
+  <text x="440" y="277" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ to_citation(): dict</text>
+  <rect x="150" y="380" width="365" height="136" rx="4" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6"/>
+  <path d="M 154 380 L 511 380 Q 515 380 515 384 L 515 422 L 150 422 L 150 384 Q 150 380 154 380 Z" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.6"/>
+  <text x="332.5" y="396" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#0C4A6E">«interface»</text>
+  <text x="332.5" y="413" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" font-style="italic" fill="#0C4A6E">VectorStore</text>
+  <line x1="150" y1="434" x2="515" y2="434" stroke="#0369A1" stroke-width="1.1"/>
+  <text x="160" y="451" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ count(): int</text>
+  <text x="160" y="469" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ add(ids, embeddings, docs, metas): None</text>
+  <text x="160" y="487" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ query(embedding, top_k): List</text>
+  <text x="160" y="505" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ clear(): None</text>
+  <rect x="60" y="600" width="250" height="140" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+  <path d="M 64 600 L 306 600 Q 310 600 310 604 L 310 630 L 60 630 L 60 604 Q 60 600 64 600 Z" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="185.0" y="620" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#134E4A">ChromaStore</text>
+  <line x1="60" y1="676" x2="310" y2="676" stroke="#0F766E" stroke-width="1.1"/>
+  <text x="70" y="647" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- _client: PersistentClient</text>
+  <text x="70" y="665" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- _collection: Collection</text>
+  <text x="70" y="693" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ query(embedding, top_k)</text>
+  <text x="70" y="711" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ add(...)</text>
+  <text x="70" y="729" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ clear()</text>
+  <rect x="360" y="600" width="250" height="158" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+  <path d="M 364 600 L 606 600 Q 610 600 610 604 L 610 630 L 360 630 L 360 604 Q 360 600 364 600 Z" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="485.0" y="620" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#134E4A">NumpyStore</text>
+  <line x1="360" y1="694" x2="610" y2="694" stroke="#0F766E" stroke-width="1.1"/>
+  <text x="370" y="647" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- _path: Path</text>
+  <text x="370" y="665" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- _index: dict</text>
+  <text x="370" y="683" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- _embeddings: dict</text>
+  <text x="370" y="711" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ query(embedding, top_k)</text>
+  <text x="370" y="729" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ add(...)</text>
+  <text x="370" y="747" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ clear()</text>
+  <rect x="760" y="130" width="485" height="122" rx="4" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.6"/>
+  <path d="M 764 130 L 1241 130 Q 1245 130 1245 134 L 1245 160 L 760 160 L 760 134 Q 760 130 764 130 Z" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
+  <text x="1002.5" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#312E81">FastAPI ChatController (main.py)</text>
+  <line x1="760" y1="206" x2="1245" y2="206" stroke="#4338CA" stroke-width="1.1"/>
+  <text x="770" y="177" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- _rag: RagService</text>
+  <text x="770" y="195" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- KEEPALIVE_INTERVAL_SECONDS: float = 15.0</text>
+  <text x="770" y="223" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ health(): dict</text>
+  <text x="770" y="241" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ chat_stream(req: ChatRequest): StreamingResponse</text>
+  <rect x="775" y="330" width="455" height="98" rx="4" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6"/>
+  <path d="M 779 330 L 1226 330 Q 1230 330 1230 334 L 1230 372 L 775 372 L 775 334 Q 775 330 779 330 Z" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.6"/>
+  <text x="1002.5" y="346" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#0C4A6E">«interface»</text>
+  <text x="1002.5" y="363" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" font-style="italic" fill="#0C4A6E">Provider</text>
+  <line x1="775" y1="400" x2="1230" y2="400" stroke="#0369A1" stroke-width="1.1"/>
+  <text x="785" y="389" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ name: str</text>
+  <text x="785" y="417" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ stream(question, chunks, selected, history): AsyncIterator</text>
+  <rect x="705" y="515" width="180" height="86" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <path d="M 709 515 L 881 515 Q 885 515 885 519 L 885 545 L 705 545 L 705 519 Q 705 515 709 515 Z" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="795.0" y="535" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">GeminiProvider</text>
+  <line x1="705" y1="573" x2="885" y2="573" stroke="#1D4ED8" stroke-width="1.1"/>
+  <text x="715" y="562" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ name = &#x27;gemini&#x27;</text>
+  <text x="715" y="590" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ stream(...): AsyncIter</text>
+  <rect x="912" y="515" width="180" height="86" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <path d="M 916 515 L 1088 515 Q 1092 515 1092 519 L 1092 545 L 912 545 L 912 519 Q 912 515 916 515 Z" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="1002.0" y="535" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E3A8A">OpenAIProvider</text>
+  <line x1="912" y1="573" x2="1092" y2="573" stroke="#1D4ED8" stroke-width="1.1"/>
+  <text x="922" y="562" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ name = &#x27;openai&#x27;</text>
+  <text x="922" y="590" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ stream(...): AsyncIter</text>
+  <rect x="1120" y="515" width="185" height="104" rx="4" fill="#FFFFFF" stroke="#A16207" stroke-width="1.6"/>
+  <path d="M 1124 515 L 1301 515 Q 1305 515 1305 519 L 1305 545 L 1120 545 L 1120 519 Q 1120 515 1124 515 Z" fill="#FEFCE8" stroke="#A16207" stroke-width="1.6"/>
+  <text x="1212.5" y="535" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#713F12">LocalProvider</text>
+  <line x1="1120" y1="591" x2="1305" y2="591" stroke="#A16207" stroke-width="1.1"/>
+  <text x="1130" y="562" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ name = &#x27;local&#x27;</text>
+  <text x="1130" y="580" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">- _streamer: Heuristic</text>
+  <text x="1130" y="608" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ stream(...): AsyncIter</text>
+  <rect x="985" y="685" width="320" height="104" rx="4" fill="#FFFFFF" stroke="#A16207" stroke-width="1.6"/>
+  <path d="M 989 685 L 1301 685 Q 1305 685 1305 689 L 1305 715 L 985 715 L 985 689 Q 985 685 989 685 Z" fill="#FEFCE8" stroke="#A16207" stroke-width="1.6"/>
+  <text x="1145.0" y="705" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#713F12">LocalHeuristicStreamer</text>
+  <line x1="985" y1="743" x2="1305" y2="743" stroke="#A16207" stroke-width="1.1"/>
+  <text x="995" y="732" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#1E293B">+ banner: str</text>
+  <text x="995" y="760" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ compose(question, chunks, selected): str</text>
+  <text x="995" y="778" font-family="Consolas, Segoe UI, monospace" font-size="11" fill="#0F172A">+ stream(...): AsyncIterator&lt;str&gt;</text>
+  <rect x="373.0" y="200.2" width="54.0" height="18" rx="3" fill="#FFFFFF" opacity="0.95"/>
+  <text x="400.0" y="213.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-style="italic" fill="#4338CA">tạo ra</text>
+  <text x="249.5" y="321.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">1</text>
+  <text x="285.8" y="373.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">1</text>
+  <rect x="208.5" y="315.5" width="66.0" height="18" rx="3" fill="#FFFFFF" opacity="0.95"/>
+  <text x="241.5" y="328.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-style="italic" fill="#475569">truy vấn</text>
+  <rect x="394.5" y="49.0" width="131.0" height="18" rx="3" fill="#FFFFFF" opacity="0.95"/>
+  <text x="460.0" y="62.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-style="italic" fill="#4338CA">truy xuất ngữ cảnh</text>
+  <rect x="865.5" y="282.0" width="274.0" height="18" rx="3" fill="#FFFFFF" opacity="0.95"/>
+  <text x="1002.5" y="295.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-style="italic" fill="#4338CA">chuỗi fallback (Gemini → OpenAI → Local)</text>
+  <text x="1202.5" y="640.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">1</text>
+  <text x="1220.2" y="678.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">1</text>
+  <rect x="1182.6" y="643.0" width="59.5" height="18" rx="3" fill="#FFFFFF" opacity="0.95"/>
+  <text x="1212.3" y="656.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-style="italic" fill="#334155">ủy thác</text>
+</svg>

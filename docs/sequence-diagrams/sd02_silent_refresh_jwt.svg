@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="941" viewBox="0 0 1220 941">
+  <defs>
+    <marker id="arr-sync" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 Z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-reply" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1220" height="941" fill="#FFFFFF"/>
+  <text x="610.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#0F172A">SD02 – Sơ đồ Tuần tự: Tự động làm mới phiên (Silent Refresh Single-Flight)</text>
+  <rect x="47.0" y="497.0" width="1130.0" height="394.0" rx="4" fill="#EFF6FF" fill-opacity="0.32" stroke="#2563EB" stroke-width="1.5"/>
+  <line x1="47.0" y1="767.0" x2="1177.0" y2="767.0" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <line x1="125.0" y1="135" x2="125.0" y2="923" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="448.3" y1="135" x2="448.3" y2="923" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="771.7" y1="135" x2="771.7" y2="923" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="1095.0" y1="135" x2="1095.0" y2="923" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <rect x="43.0" y="68.0" width="164.0" height="52" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="125.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">React Components</text>
+  <rect x="366.3" y="68.0" width="164.0" height="52" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="448.3" y="91" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Axios Interceptor</text>
+  <text x="448.3" y="107" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">(apiClient.ts)</text>
+  <rect x="689.7" y="68.0" width="164.0" height="52" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
+  <text x="771.7" y="99" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#312E81">AuthService</text>
+  <path d="M 1017.0 76 L 1017.0 114 A 78.0 9 0 0 0 1173.0 114 L 1173.0 76 Z" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
+  <ellipse cx="1095.0" cy="76" rx="78.0" ry="9" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
+  <text x="1095.0" y="101" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7C2D12">MySQL DB</text>
+  <rect x="442.3" y="175.0" width="12" height="678.0" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <rect x="765.7" y="367.0" width="12" height="442.0" rx="2" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.4"/>
+  <rect x="1089.0" y="413.0" width="12" height="46.0" rx="2" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4"/>
+  <path d="M 47.0 497.0 L 93.0 497.0 L 93.0 513.0 L 85.0 521.0 L 47.0 521.0 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="68.0" y="513.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E40AF">alt</text>
+  <rect x="101.0" y="500.0" width="263.6" height="19" rx="3" fill="#FFFFFF" opacity="0.96"/>
+  <text x="108.0" y="513.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">[RefreshToken hợp lệ &amp; chưa bị thu hồi]</text>
+  <rect x="57.0" y="772.0" width="353.2" height="19" rx="3" fill="#FFFFFF" opacity="0.96"/>
+  <text x="64.0" y="785.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">[RefreshToken hết hạn, sai hoặc bị dùng lại (replay)]</text>
+  <line x1="132.0" y1="175.0" x2="441.3" y2="175.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="122.6" y="153.0" width="328.2" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="286.7" y="166.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">1. Gửi đồng thời nhiều API (accessToken đã hết hạn)</text>
+  <line x1="455.3" y1="221.0" x2="764.7" y2="221.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="511.0" y="199.0" width="198.0" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="610.0" y="212.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">2. Request kèm Bearer token cũ</text>
+  <line x1="764.7" y1="267.0" x2="455.3" y2="267.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="545.1" y="245.0" width="129.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="610.0" y="258.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">3. 401 UNAUTHORIZED</text>
+  <path d="M 454.3 313.0 L 496.3 313.0 L 496.3 341.0 L 456.3 341.0" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="501.3" y="317.0" width="434.1" height="19" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="506.3" y="331.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">4. Kiểm tra isRefreshing: khóa leader, xếp hàng đợi pendingRequests</text>
+  <line x1="455.3" y1="367.0" x2="764.7" y2="367.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="414.9" y="345.0" width="390.2" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="610.0" y="358.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">5. Gửi duy nhất 1 request POST /auth/refresh { refreshToken }</text>
+  <line x1="778.7" y1="413.0" x2="1088.0" y2="413.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="759.9" y="391.0" width="346.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="933.3" y="404.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">6. SELECT refresh_tokens ... FOR UPDATE (theo SHA-256)</text>
+  <line x1="1088.0" y1="459.0" x2="778.7" y2="459.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="794.0" y="437.0" width="278.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="933.3" y="450.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">7. Trả về bản ghi RefreshToken đã khóa dòng</text>
+  <line x1="778.7" y1="535.0" x2="1088.0" y2="535.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="735.1" y="513.0" width="396.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="933.3" y="526.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">8a. UPDATE revoked = true &amp; INSERT RefreshToken mới (Rotation)</text>
+  <line x1="1088.0" y1="581.0" x2="778.7" y2="581.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="859.1" y="559.0" width="148.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="933.3" y="572.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">9a. Commit transaction</text>
+  <line x1="764.7" y1="627.0" x2="455.3" y2="627.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="452.1" y="605.0" width="315.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="610.0" y="618.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">10a. 200 OK { accessToken mới, refreshToken mới }</text>
+  <path d="M 454.3 673.0 L 496.3 673.0 L 496.3 701.0 L 456.3 701.0" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="501.3" y="677.0" width="396.3" height="19" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="506.3" y="691.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">11a. Cập nhật authStore &amp; gọi flushQueue() replay các request</text>
+  <line x1="441.3" y1="727.0" x2="132.0" y2="727.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="116.4" y="705.0" width="340.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="286.7" y="718.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">12a. Trả kết quả dữ liệu mượt mà (không gián đoạn UI)</text>
+  <line x1="764.7" y1="807.0" x2="455.3" y2="807.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="424.2" y="785.0" width="371.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="610.0" y="798.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">8b. 401 INVALID_REFRESH_TOKEN (hết hạn hoặc đã bị thu hồi)</text>
+  <line x1="441.3" y1="853.0" x2="132.0" y2="853.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="116.4" y="831.0" width="340.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="286.7" y="844.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">9b. clearAuth() &amp; chuyển hướng về /login?redirect=...</text>
+</svg>

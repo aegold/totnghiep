@@ -19,7 +19,9 @@ import com.thesis.elearning.modules.course.repository.LessonRepository;
 import com.thesis.elearning.modules.course.repository.MaterialRepository;
 import com.thesis.elearning.modules.knowledge.entity.Subject;
 import com.thesis.elearning.modules.knowledge.repository.SubjectRepository;
+import com.thesis.elearning.modules.question.domain.ActorContext;
 import java.util.List;
+import java.util.Objects;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -98,15 +100,9 @@ public class CourseService {
      * student enrolled in any other course referencing the same nodes.
      */
     @Transactional
-    public void softDelete(final Long courseId) {
-        final Course course =
-                courseRepository
-                        .findById(courseId)
-                        .orElseThrow(
-                                () ->
-                                        new AppException(
-                                                ErrorCode.RESOURCE_NOT_FOUND,
-                                                "Không tìm thấy môn học"));
+    public void softDelete(final Long courseId, final ActorContext actor) {
+        final Course course = requireCourse(courseId);
+        assertOwned(course, actor);
         courseRepository.delete(course);
     }
 
@@ -119,10 +115,56 @@ public class CourseService {
      */
     @Transactional(readOnly = true)
     public CourseOutlineDto outline(final Long courseId) {
-        final Course course = requireCourse(courseId);
+        return toOutlineDto(requireCourse(courseId));
+    }
 
+    /** Outline for a teacher/admin, enforcing ownership. */
+    @Transactional(readOnly = true)
+    public CourseOutlineDto outlineForTeacher(final Long courseId, final ActorContext actor) {
+        final Course course = requireCourse(courseId);
+        assertOwned(course, actor);
+        return toOutlineDto(course);
+    }
+
+    /** Outline for a student: only published courses are visible. */
+    @Transactional(readOnly = true)
+    public CourseOutlineDto outlineForStudent(final Long courseId) {
+        final Course course = requireCourse(courseId);
+        if (!course.isPublished()) {
+            throw new AppException(
+                    ErrorCode.FORBIDDEN, "Môn học chưa được công bố nên bạn chưa thể truy cập.");
+        }
+        return toOutlineDto(course);
+    }
+
+    /** Summary list of published courses for learners. */
+    @Transactional(readOnly = true)
+    public List<CourseOutlineDto> findAllPublished() {
+        return courseRepository.findAllPublished().stream()
+                .map(
+                        course ->
+                                new CourseOutlineDto(
+                                        course.getCourseId(),
+                                        course.getSubject() == null
+                                                ? null
+                                                : course.getSubject().getSubjectCode(),
+                                        course.getTitle(),
+                                        null,
+                                        course.isPublished(),
+                                        List.of()))
+                .toList();
+    }
+
+    /** Verifies that {@code actor} owns {@code courseId} or is an admin. */
+    @Transactional(readOnly = true)
+    public void assertCanManageCourse(final Long courseId, final ActorContext actor) {
+        assertOwned(requireCourse(courseId), actor);
+    }
+
+    private CourseOutlineDto toOutlineDto(final Course course) {
         final List<ChapterDto> chapters =
-                chapterRepository.findByCourseCourseIdOrderByOrderIndexAsc(courseId).stream()
+                chapterRepository.findByCourseCourseIdOrderByOrderIndexAsc(course.getCourseId())
+                        .stream()
                         .map(this::toChapterDto)
                         .toList();
 
@@ -134,6 +176,17 @@ public class CourseService {
                 null,
                 course.isPublished(),
                 chapters);
+    }
+
+    public static void assertOwned(final Course course, final ActorContext actor) {
+        if (actor == null) {
+            throw AppException.forbidden();
+        }
+        final Long ownerId = course.getTeacher() == null ? null : course.getTeacher().getUserId();
+        if (!actor.admin() && !Objects.equals(ownerId, actor.userId())) {
+            throw new AppException(
+                    ErrorCode.FORBIDDEN, "Bạn không có quyền truy cập hoặc chỉnh sửa môn học này.");
+        }
     }
 
     /** Summary list for an author; chapters are omitted to stay lightweight. */

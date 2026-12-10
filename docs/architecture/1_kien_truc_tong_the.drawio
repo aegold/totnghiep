@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" pages="1">
+  <diagram id="sys-arch" name="Sơ đồ Kiến trúc Tổng thể Hệ thống (System Architecture)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t_11" value="&lt;b&gt;Sơ đồ Kiến trúc Tổng thể Hệ thống (System Architecture)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:12px;color:#475569'&gt;Hệ thống Quản lý Học tập Thích nghi &amp; Trợ giảng AI  |  Mô hình Client – Modular Monolith API – AI Microservice&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=18;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="12" width="1500" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_fe" value="&lt;b&gt;TẦNG CLIENT (SPA)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;React 18 · Vite :5173&lt;/span&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="34" y="80" width="320" height="825" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_roles" value="&lt;b&gt;Giao diện Đa vai trò (RBAC)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;React Router · ProtectedRoute&lt;/span&gt;&lt;br&gt;Sinh viên · Giảng viên · Quản trị viên" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="56" y="134" width="276" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_skill" value="&lt;b&gt;Không gian Học tập &amp; Bản đồ Kỹ năng&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;PDF.js Reader · Skill Tree&lt;/span&gt;&lt;br&gt;Theo dõi mở khóa nút kiến thức (DAG)&lt;br&gt;Bôi đen đoạn PDF hỏi theo ngữ cảnh" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="56" y="240" width="276" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_exam" value="&lt;b&gt;Phòng thi Trực tuyến &amp; Giám sát&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Timer Sync · Proctoring&lt;/span&gt;&lt;br&gt;Lưu tạm LocalStorage chống F5&lt;br&gt;Cảnh báo rời tab · Tự động nộp bài" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="56" y="354" width="276" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_chat" value="&lt;b&gt;Khung Chat Trợ giảng AI&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;EventSource / Fetch SSE&lt;/span&gt;&lt;br&gt;Hiển thị token thời gian thực&lt;br&gt;Liên kết nguồn trích dẫn trang PDF" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="56" y="468" width="276" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_dash" value="&lt;b&gt;Bảng điều khiển &amp; Phân tích Lớp học&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Recharts Analytics · Authoring&lt;/span&gt;&lt;br&gt;Phổ điểm, tỉ lệ sai, kiến thức yếu&lt;br&gt;Cảnh báo sinh viên có nguy cơ" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="56" y="578" width="276" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_http" value="&lt;b&gt;Lớp Giao tiếp API &amp; Xác thực&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Axios Interceptors · AuthContext&lt;/span&gt;&lt;br&gt;Đính kèm Access Token (JWT)&lt;br&gt;Tự động Silent Refresh khi 401" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="56" y="690" width="276" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_store" value="&lt;b&gt;Bộ nhớ đệm Trình duyệt&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;LocalStorage / Session&lt;/span&gt;&lt;br&gt;Lưu trạng thái phiên &amp; nháp bài thi" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="56" y="798" width="276" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_be" value="&lt;b&gt;TẦNG NGHIỆP VỤ CỐT LÕI (be-learning)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Spring Boot 3.3.5 · Java 21 :8080&lt;/span&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="470" y="80" width="560" height="445" as="geometry" />
+        </mxCell>
+        <mxCell id="be_sec" value="&lt;b&gt;Cổng Bảo mật &amp; Xử lý Ngoại lệ Toàn cục&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Spring Security · JwtAuthenticationFilter · CORS · GlobalExceptionHandler&lt;/span&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="492" y="130" width="516" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="be_auth" value="&lt;b&gt;Module Xác thực &amp; Quản trị&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Auth · UserAdmin&lt;/span&gt;&lt;br&gt;JWT Access (15m) + Refresh (7d)&lt;br&gt;Phân quyền RBAC · Quản lý tài khoản" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="492" y="210" width="248" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="be_course" value="&lt;b&gt;Module Khóa học &amp; Học liệu&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Course · Chapter · Lesson · Material&lt;/span&gt;&lt;br&gt;Kiểm tra quyền sở hữu (Ownership)&lt;br&gt;Theo dõi tiến độ học tập" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="760" y="210" width="248" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="be_kg" value="&lt;b&gt;Module Đồ thị Kiến thức&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;PrerequisiteGraphValidator (DAG)&lt;/span&gt;&lt;br&gt;Kiểm tra vòng lặp tiên quyết (DFS)&lt;br&gt;Tính mở khóa &amp; Mastery (&gt;= 80%)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="492" y="314" width="248" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="be_qbank" value="&lt;b&gt;Module Ngân hàng Câu hỏi&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Versioning · PayloadLeakageGuard&lt;/span&gt;&lt;br&gt;6 loại câu hỏi · Lưu phiên bản bất biến&lt;br&gt;Chống rò rỉ đáp án sang đề thi" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="760" y="314" width="248" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="be_exam" value="&lt;b&gt;Module Thi &amp; Chấm điểm&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;GradingStrategyFactory · Clock&lt;/span&gt;&lt;br&gt;Đồng hồ máy chủ · Giới hạn lượt&lt;br&gt;Chấm tự động &amp; cập nhật Mastery" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="492" y="418" width="248" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="be_ana" value="&lt;b&gt;Module Phân tích Học tập&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Analytics · AtRiskRule · ScoreBucket&lt;/span&gt;&lt;br&gt;Tổng hợp phổ điểm, câu sai nhiều&lt;br&gt;Phát hiện nhóm sinh viên nguy cơ" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="760" y="418" width="248" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_ai" value="&lt;b&gt;DỊCH VỤ TRỢ GIẢNG AI (ai-learning)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;FastAPI · Python 3.x :8000&lt;/span&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F5F3FF;strokeColor=#8B5CF6;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="470" y="565" width="560" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_api" value="&lt;b&gt;Cổng API &amp; Luồng Phản hồi Thời gian thực (SSE)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;/api/v1/ai/chat/stream · /api/v1/ai/health · CORS Middleware&lt;/span&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="492" y="616" width="516" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_ingest" value="&lt;b&gt;Bộ Nạp &amp; Lập chỉ mục Học liệu&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;PDF Parser · Manifest Fingerprinting&lt;/span&gt;&lt;br&gt;Tách đoạn (Chunking) theo trang PDF&lt;br&gt;Tự động re-index khi thêm tài liệu mới" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="492" y="696" width="248" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_rag" value="&lt;b&gt;Bộ Truy xuất Ngữ cảnh (RAG)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;RagService · Top-K Similarity&lt;/span&gt;&lt;br&gt;Nhúng câu hỏi + đoạn văn bôi đen&lt;br&gt;Tạo Prompt &amp; gán siêu dữ liệu trích dẫn" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="760" y="696" width="248" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_llm" value="&lt;b&gt;Chuỗi Điều phối LLM Provider&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Gemini / OpenAI Adapter Chain&lt;/span&gt;&lt;br&gt;Gọi API mô hình ngôn ngữ lớn&lt;br&gt;Stream token trả lời theo ngữ cảnh" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="492" y="802" width="248" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_fb" value="&lt;b&gt;Bộ Dự phòng Ngoại tuyến&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;LocalHeuristicStreamer (Fallback)&lt;/span&gt;&lt;br&gt;Tự động kích hoạt khi AI ngoài lỗi&lt;br&gt;Tổng hợp câu trả lời trực tiếp từ RAG" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="760" y="802" width="248" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_data" value="&lt;b&gt;TẦNG DỮ LIỆU &amp; DỊCH VỤ NGOÀI&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Persistence &amp; Cloud AI&lt;/span&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="80" width="382" height="825" as="geometry" />
+        </mxCell>
+        <mxCell id="db_mysql" value="&lt;b&gt;MySQL 8.0&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;adaptive_learning_db (:3306)&lt;/span&gt;&lt;br&gt;21 bảng nghiệp vụ (InnoDB · utf8mb4)&lt;br&gt;Quản lý schema qua Flyway Migrations&lt;br&gt;Tài khoản, Khóa học, DAG, Câu hỏi, Đề thi" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1196" y="155" width="320" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="db_vec" value="&lt;b&gt;Vector Store&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;ChromaDB / NumPy Fallback&lt;/span&gt;&lt;br&gt;Lưu vector biểu diễn các đoạn PDF&lt;br&gt;Tìm kiếm ngữ nghĩa Top-K nhanh" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#5B21B6;" vertex="1" parent="1">
+          <mxGeometry x="1196" y="390" width="320" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="fs_pdf" value="&lt;b&gt;Kho Tập tin Học liệu&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;materials/ · .materials_manifest.json&lt;/span&gt;&lt;br&gt;Giáo trình PDF &amp; dấu vân tay đồng bộ&lt;br&gt;Tự phát hiện thêm/sửa tài liệu" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#0C4A6E;" vertex="1" parent="1">
+          <mxGeometry x="1196" y="575" width="320" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_llm" value="&lt;b&gt;Dịch vụ AI Bên ngoài (Cloud LLM)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Google Gemini / OpenAI API&lt;/span&gt;&lt;br&gt;Sinh câu trả lời học thuật tiếng Việt&lt;br&gt;Kết nối bảo mật qua HTTPS + API Key" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=12;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="1196" y="755" width="320" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" value="REST API (JSON)&#10;JWT + Refresh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#047857;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="grp_fe" target="grp_be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" value="SSE Stream&#10;/ai/chat/stream" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="grp_fe" target="grp_ai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_14" value="JDBC / JPA&#10;HikariCP (:3306)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#047857;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="grp_be" target="db_mysql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_15" value="Truy vấn Vector&#10;Top-K" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="grp_ai" target="db_vec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1082" y="606" />
+              <mxPoint x="1082" y="467" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_16" value="Đọc PDF &amp;&#10;Manifest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#0369A1;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="grp_ai" target="fs_pdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_17" value="HTTPS API&#10;Prompt + Context" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#B45309;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="grp_ai" target="ext_llm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

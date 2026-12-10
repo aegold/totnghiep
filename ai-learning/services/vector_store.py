@@ -40,6 +40,8 @@ class VectorStore(Protocol):
 
     def metadata(self, chunk_id: str) -> dict[str, Any] | None: ...
 
+    def clear(self) -> None: ...
+
 
 class ChromaStore:
     """ChromaDB-backed store.
@@ -98,6 +100,12 @@ class ChromaStore:
         fetched = self._collection.get(ids=[chunk_id], include=["metadatas"])
         metadatas = fetched.get("metadatas") or []
         return metadatas[0] if metadatas else None
+
+    def clear(self) -> None:
+        self._client.delete_collection(name=COLLECTION_NAME)
+        self._collection = self._client.get_or_create_collection(
+            name=COLLECTION_NAME, metadata={"hnsw:space": "cosine"}
+        )
 class NumpyStore:
     """JSON-persisted linear-scan store used when ChromaDB is unavailable."""
 
@@ -145,6 +153,11 @@ class NumpyStore:
     def metadata(self, chunk_id: str) -> dict[str, Any] | None:
         record = self._index.get(chunk_id)
         return record["metadata"] if record else None
+
+    def clear(self) -> None:
+        self._index.clear()
+        self._embeddings.clear()
+        self._flush()
 
     def _flush(self) -> None:
         self._path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,691 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" pages="1">
+  <diagram id="erd-part2" name="ERD Chi tiết Phần 2: Đồ thị Kiến thức, Ngân hàng Câu hỏi &amp; Thi trực tuyến">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_11" value="&lt;b&gt;ERD Chi tiết Phần 2: Đồ thị Kiến thức, Ngân hàng Câu hỏi &amp; Thi trực tuyến&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:12px;color:#475569'&gt;Đầy đủ thuộc tính và kiểu dữ liệu MySQL cho 10 bảng thuộc Phân hệ 3 &amp; Phân hệ 4 (+ tham chiếu ngoại users, subjects, courses)&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=18;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="12" width="1620" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_12" value="PHÂN HỆ 3: ĐỒ THỊ KIẾN THỨC &amp; NGÂN HÀNG CÂU HỎI (6 bảng)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fontFamily=Segoe UI;fillColor=#F5F3FF;strokeColor=#C4B5FD;strokeWidth=1.4;fontColor=#5B21B6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="28" y="222" width="975" height="810" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_13" value="PHÂN HỆ 4: THI TRỰC TUYẾN &amp; CHẤM ĐIỂM TỰ ĐỘNG (4 bảng)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fontFamily=Segoe UI;fillColor=#FFFBEB;strokeColor=#FCD34D;strokeWidth=1.4;fontColor=#92400E;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="222" width="642" height="810" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="«ref» users" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#475569;fontColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="74" width="240" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="users">
+          <mxGeometry y="30" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r0_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="users_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r0_n" value="user_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="users_r0">
+          <mxGeometry x="46" width="194" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="users">
+          <mxGeometry y="52" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r1_k" value="UQ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="users_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r1_n" value="username : VARCHAR(50)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="users_r1">
+          <mxGeometry x="46" width="194" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="users">
+          <mxGeometry y="74" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="users_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="users_r2_n" value="full_name : VARCHAR(100)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="users_r2">
+          <mxGeometry x="46" width="194" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects" value="«ref» subjects" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#475569;fontColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="418" y="74" width="240" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="subjects">
+          <mxGeometry y="30" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects_r0_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="subjects_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects_r0_n" value="subject_id : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="subjects_r0">
+          <mxGeometry x="46" width="194" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="subjects">
+          <mxGeometry y="52" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects_r1_k" value="UQ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="subjects_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects_r1_n" value="subject_code : VARCHAR(30)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="subjects_r1">
+          <mxGeometry x="46" width="194" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="subjects">
+          <mxGeometry y="74" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="subjects_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subjects_r2_n" value="subject_name : VARCHAR(150)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="subjects_r2">
+          <mxGeometry x="46" width="194" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="courses" value="«ref» courses" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#475569;fontColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="1066" y="74" width="250" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="courses_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="courses">
+          <mxGeometry y="30" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="courses_r0_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="courses_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="courses_r0_n" value="course_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="courses_r0">
+          <mxGeometry x="46" width="204" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="courses_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="courses">
+          <mxGeometry y="52" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="courses_r1_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="courses_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="courses_r1_n" value="subject_id : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="courses_r1">
+          <mxGeometry x="46" width="204" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="courses_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="courses">
+          <mxGeometry y="74" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="courses_r2_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="courses_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="courses_r2_n" value="teacher_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="courses_r2">
+          <mxGeometry x="46" width="204" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery" value="knowledge_node_mastery" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#6D28D9;fontColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="48" y="268" width="286" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_node_mastery">
+          <mxGeometry y="30" width="286" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r0_k" value="PK,FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r0_n" value="student_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r0">
+          <mxGeometry x="46" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_node_mastery">
+          <mxGeometry y="52" width="286" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r1_k" value="PK,FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r1_n" value="node_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r1">
+          <mxGeometry x="46" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_node_mastery">
+          <mxGeometry y="74" width="286" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r2_n" value="mastery_score : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r2">
+          <mxGeometry x="46" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_node_mastery">
+          <mxGeometry y="96" width="286" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r3">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r3_n" value="attempts : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r3">
+          <mxGeometry x="46" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_node_mastery">
+          <mxGeometry y="118" width="286" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r4">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_node_mastery_r4_n" value="updated_at : DATETIME(6)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_node_mastery_r4">
+          <mxGeometry x="46" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes" value="knowledge_nodes" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#6D28D9;fontColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="408" y="268" width="260" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_nodes">
+          <mxGeometry y="30" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r0_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_nodes_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r0_n" value="node_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_nodes_r0">
+          <mxGeometry x="46" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_nodes">
+          <mxGeometry y="52" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r1_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_nodes_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r1_n" value="subject_id : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_nodes_r1">
+          <mxGeometry x="46" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_nodes">
+          <mxGeometry y="74" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_nodes_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r2_n" value="node_name : VARCHAR(150)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_nodes_r2">
+          <mxGeometry x="46" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_nodes">
+          <mxGeometry y="96" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_nodes_r3">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_nodes_r3_n" value="description : TEXT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_nodes_r3">
+          <mxGeometry x="46" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_prerequisites" value="knowledge_prerequisites" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#6D28D9;fontColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="726" y="286" width="266" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_prerequisites_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_prerequisites">
+          <mxGeometry y="30" width="266" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_prerequisites_r0_k" value="PK,FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_prerequisites_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_prerequisites_r0_n" value="prerequisite_node_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_prerequisites_r0">
+          <mxGeometry x="46" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_prerequisites_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="knowledge_prerequisites">
+          <mxGeometry y="52" width="266" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_prerequisites_r1_k" value="PK,FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="knowledge_prerequisites_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="knowledge_prerequisites_r1_n" value="dependent_node_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="knowledge_prerequisites_r1">
+          <mxGeometry x="46" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels" value="difficulty_levels" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#6D28D9;fontColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="48" y="712" width="260" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="difficulty_levels">
+          <mxGeometry y="30" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels_r0_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="difficulty_levels_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels_r0_n" value="difficulty_id : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="difficulty_levels_r0">
+          <mxGeometry x="46" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="difficulty_levels">
+          <mxGeometry y="52" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels_r1_k" value="UQ" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="difficulty_levels_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels_r1_n" value="level_code : VARCHAR(20)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="difficulty_levels_r1">
+          <mxGeometry x="46" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="difficulty_levels">
+          <mxGeometry y="74" width="260" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="difficulty_levels_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="difficulty_levels_r2_n" value="level_name : VARCHAR(50)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="difficulty_levels_r2">
+          <mxGeometry x="46" width="214" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions" value="questions" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#6D28D9;fontColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="386" y="650" width="284" height="212" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="questions">
+          <mxGeometry y="30" width="284" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r0_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="questions_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r0_n" value="question_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="questions_r0">
+          <mxGeometry x="46" width="238" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="questions">
+          <mxGeometry y="52" width="284" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r1_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="questions_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r1_n" value="node_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="questions_r1">
+          <mxGeometry x="46" width="238" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="questions">
+          <mxGeometry y="74" width="284" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r2_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="questions_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r2_n" value="author_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="questions_r2">
+          <mxGeometry x="46" width="238" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="questions">
+          <mxGeometry y="96" width="284" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r3_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="questions_r3">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r3_n" value="difficulty_id : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="questions_r3">
+          <mxGeometry x="46" width="238" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="questions">
+          <mxGeometry y="118" width="284" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="questions_r4">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r4_n" value="question_type : VARCHAR(30)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="questions_r4">
+          <mxGeometry x="46" width="238" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="questions">
+          <mxGeometry y="140" width="284" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="questions_r5">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r5_n" value="is_deleted : TINYINT(1)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="questions_r5">
+          <mxGeometry x="46" width="238" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="questions">
+          <mxGeometry y="162" width="284" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r6_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="questions_r6">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r6_n" value="deleted_at : DATETIME" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="questions_r6">
+          <mxGeometry x="46" width="238" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r7" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="questions">
+          <mxGeometry y="184" width="284" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r7_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="questions_r7">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="questions_r7_n" value="created_at : DATETIME" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="questions_r7">
+          <mxGeometry x="46" width="238" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions" value="question_versions" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#6D28D9;fontColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="718" y="660" width="266" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="question_versions">
+          <mxGeometry y="30" width="266" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r0_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="question_versions_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r0_n" value="version_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="question_versions_r0">
+          <mxGeometry x="46" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="question_versions">
+          <mxGeometry y="52" width="266" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r1_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="question_versions_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r1_n" value="question_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="question_versions_r1">
+          <mxGeometry x="46" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="question_versions">
+          <mxGeometry y="74" width="266" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="question_versions_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r2_n" value="version_number : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="question_versions_r2">
+          <mxGeometry x="46" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="question_versions">
+          <mxGeometry y="96" width="266" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="question_versions_r3">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r3_n" value="content_payload : JSON" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="question_versions_r3">
+          <mxGeometry x="46" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="question_versions">
+          <mxGeometry y="118" width="266" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="question_versions_r4">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r4_n" value="solution_payload : JSON" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="question_versions_r4">
+          <mxGeometry x="46" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="question_versions">
+          <mxGeometry y="140" width="266" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="question_versions_r5">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r5_n" value="is_active : TINYINT(1)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="question_versions_r5">
+          <mxGeometry x="46" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="question_versions">
+          <mxGeometry y="162" width="266" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r6_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="question_versions_r6">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="question_versions_r6_n" value="created_at : DATETIME" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="question_versions_r6">
+          <mxGeometry x="46" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams" value="exams" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#B45309;fontColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1054" y="268" width="274" height="234" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exams">
+          <mxGeometry y="30" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r0_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exams_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r0_n" value="exam_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exams_r0">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exams">
+          <mxGeometry y="52" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r1_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exams_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r1_n" value="course_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exams_r1">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exams">
+          <mxGeometry y="74" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exams_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r2_n" value="title : VARCHAR(200)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exams_r2">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exams">
+          <mxGeometry y="96" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exams_r3">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r3_n" value="duration_minutes : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exams_r3">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exams">
+          <mxGeometry y="118" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exams_r4">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r4_n" value="max_attempts : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exams_r4">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exams">
+          <mxGeometry y="140" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exams_r5">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r5_n" value="is_published : TINYINT(1)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exams_r5">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r6" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exams">
+          <mxGeometry y="162" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r6_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exams_r6">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r6_n" value="is_deleted : TINYINT(1)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exams_r6">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r7" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exams">
+          <mxGeometry y="184" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r7_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exams_r7">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r7_n" value="deleted_at : DATETIME" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exams_r7">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r8" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exams">
+          <mxGeometry y="206" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r8_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exams_r8">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exams_r8_n" value="created_at : DATETIME" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exams_r8">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions" value="exam_submissions" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#B45309;fontColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="268" width="274" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_submissions">
+          <mxGeometry y="30" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r0_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_submissions_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r0_n" value="submission_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_submissions_r0">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_submissions">
+          <mxGeometry y="52" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r1_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_submissions_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r1_n" value="exam_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_submissions_r1">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_submissions">
+          <mxGeometry y="74" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r2_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_submissions_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r2_n" value="student_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_submissions_r2">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_submissions">
+          <mxGeometry y="96" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_submissions_r3">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r3_n" value="started_at : DATETIME" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_submissions_r3">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_submissions">
+          <mxGeometry y="118" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_submissions_r4">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r4_n" value="submitted_at : DATETIME" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_submissions_r4">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_submissions">
+          <mxGeometry y="140" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_submissions_r5">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_submissions_r5_n" value="tab_switch_count : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_submissions_r5">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions" value="exam_questions" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#B45309;fontColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1054" y="695" width="274" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_questions">
+          <mxGeometry y="30" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r0_k" value="PK,FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_questions_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r0_n" value="exam_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_questions_r0">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_questions">
+          <mxGeometry y="52" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r1_k" value="PK,FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_questions_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r1_n" value="version_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_questions_r1">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_questions">
+          <mxGeometry y="74" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_questions_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r2_n" value="points : DECIMAL(4,2)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_questions_r2">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="exam_questions">
+          <mxGeometry y="96" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="exam_questions_r3">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="exam_questions_r3_n" value="order_index : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="exam_questions_r3">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers" value="submission_answers" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#B45309;fontColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="672" width="274" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="submission_answers">
+          <mxGeometry y="30" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r0_k" value="PK,FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="submission_answers_r0">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r0_n" value="submission_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="submission_answers_r0">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r1" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="submission_answers">
+          <mxGeometry y="52" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r1_k" value="PK,FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="submission_answers_r1">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r1_n" value="version_id : BIGINT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="submission_answers_r1">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r2" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="submission_answers">
+          <mxGeometry y="74" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r2_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="submission_answers_r2">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r2_n" value="student_response : JSON" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="submission_answers_r2">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r3" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="submission_answers">
+          <mxGeometry y="96" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r3_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="submission_answers_r3">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r3_n" value="earned_points : DECIMAL(4,2)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="submission_answers_r3">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r4" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="submission_answers">
+          <mxGeometry y="118" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r4_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="submission_answers_r4">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r4_n" value="is_correct : TINYINT(1)" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="submission_answers_r4">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r5" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=#FFFFFF;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" vertex="1" parent="submission_answers">
+          <mxGeometry y="140" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r5_k" value="" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;fontSize=10;fontFamily=Segoe UI;fontColor=#1D4ED8;overflow=hidden;" vertex="1" parent="submission_answers_r5">
+          <mxGeometry width="46" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="submission_answers_r5_n" value="answered_at : DATETIME" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=4;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;overflow=hidden;" vertex="1" parent="submission_answers_r5">
+          <mxGeometry x="46" width="228" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_14" value="student_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=5 4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="users" target="knowledge_node_mastery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_15" value="author_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=5 4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="users" target="questions">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="264" y="206" />
+              <mxPoint x="356" y="206" />
+              <mxPoint x="356" y="701" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_16" value="student_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=5 4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="users" target="exam_submissions">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="125" />
+              <mxPoint x="340" y="188" />
+              <mxPoint x="1517" y="188" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=5 4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="subjects" target="knowledge_nodes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=5 4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="courses" target="exams">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="knowledge_nodes" target="knowledge_node_mastery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_20" value="prereq" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="knowledge_nodes" target="knowledge_prerequisites">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_21" value="depend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="knowledge_nodes" target="knowledge_prerequisites">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="knowledge_nodes" target="questions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="difficulty_levels" target="questions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="questions" target="question_versions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#B45309;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="exams" target="exam_submissions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;strokeColor=#B45309;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="exams" target="exam_questions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#B45309;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="exam_submissions" target="submission_answers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#475569;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="question_versions" target="exam_questions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_29" value="version_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#475569;strokeWidth=1.4;fontSize=10.5;fontFamily=Segoe UI;fontColor=#334155;" edge="1" parent="1" source="question_versions" target="submission_answers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="851" y="980" />
+              <mxPoint x="1517" y="980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

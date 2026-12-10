@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="845" viewBox="0 0 1240 845">
+  <defs>
+    <marker id="arr-sync" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 Z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-reply" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="845" fill="#FFFFFF"/>
+  <text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#0F172A">SD09 – Sơ đồ Tuần tự: Xem Phân tích Học tập &amp; Cảnh báo Nguy cơ</text>
+  <rect x="47.0" y="405.0" width="1150.0" height="390.0" rx="4" fill="#EFF6FF" fill-opacity="0.32" stroke="#2563EB" stroke-width="1.5"/>
+  <line x1="47.0" y1="481.0" x2="1197.0" y2="481.0" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <line x1="125.0" y1="135" x2="125.0" y2="827" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="455.0" y1="135" x2="455.0" y2="827" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="785.0" y1="135" x2="785.0" y2="827" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="1115.0" y1="135" x2="1115.0" y2="827" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <circle cx="125.0" cy="64" r="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.7"/>
+  <line x1="125.0" y1="72" x2="125.0" y2="92" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="111.0" y1="80" x2="139.0" y2="80" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="125.0" y1="92" x2="114.0" y2="108" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="125.0" y1="92" x2="136.0" y2="108" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="125.0" y="124" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Giảng viên</text>
+  <rect x="366.0" y="68.0" width="178.0" height="52" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="455.0" y="91" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">TeacherAnalyticsPage</text>
+  <text x="455.0" y="107" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">(Recharts)</text>
+  <rect x="703.0" y="68.0" width="164.0" height="52" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
+  <text x="785.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#312E81">AnalyticsService</text>
+  <path d="M 1037.0 76 L 1037.0 114 A 78.0 9 0 0 0 1193.0 114 L 1193.0 76 Z" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
+  <ellipse cx="1115.0" cy="76" rx="78.0" ry="9" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
+  <text x="1115.0" y="95" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7C2D12">AnalyticsRepository</text>
+  <text x="1115.0" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7C2D12">(MySQL SQL)</text>
+  <rect x="449.0" y="175.0" width="12" height="616.0" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <rect x="779.0" y="313.0" width="12" height="402.0" rx="2" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.4"/>
+  <rect x="1109.0" y="519.0" width="12" height="92.0" rx="2" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4"/>
+  <path d="M 47.0 405.0 L 93.0 405.0 L 93.0 421.0 L 85.0 429.0 L 47.0 429.0 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="68.0" y="421.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E40AF">alt</text>
+  <rect x="101.0" y="408.0" width="410.8" height="19" rx="3" fill="#FFFFFF" opacity="0.96"/>
+  <text x="108.0" y="421.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">[Giảng viên không phải tác giả khóa học (và không phải Admin)]</text>
+  <rect x="57.0" y="486.0" width="161.2" height="19" rx="3" fill="#FFFFFF" opacity="0.96"/>
+  <text x="64.0" y="499.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">[Có quyền xem thống kê]</text>
+  <line x1="132.0" y1="175.0" x2="448.0" y2="175.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="129.0" y="153.0" width="322.0" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="290.0" y="166.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">1. Mở trang Phân tích Học tập (/teacher/analytics)</text>
+  <line x1="462.0" y1="221.0" x2="778.0" y2="221.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="409.4" y="199.0" width="421.2" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="620.0" y="212.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">2. Lấy danh sách khóa học &amp; bài thi của giảng viên (/mine, /exams)</text>
+  <line x1="778.0" y1="267.0" x2="462.0" y2="267.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="499.3" y="245.0" width="241.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="620.0" y="258.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">3. Trả về courseId &amp; examId tương ứng</text>
+  <line x1="462.0" y1="313.0" x2="778.0" y2="313.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="440.4" y="291.0" width="359.2" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="620.0" y="304.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">4. GET /teacher/analytics/courses/{id} &amp; /exams/{examId}</text>
+  <path d="M 791.0 359.0 L 833.0 359.0 L 833.0 387.0 L 793.0 387.0" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="838.0" y="363.0" width="408.9" height="19" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="843.0" y="377.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">5. assertOwnership(course.teacherId == actor.userId || isAdmin)</text>
+  <line x1="778.0" y1="441.0" x2="462.0" y2="441.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="440.4" y="419.0" width="359.2" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="620.0" y="432.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">6a. 403 FORBIDDEN (không có quyền xem thống kê lớp khác)</text>
+  <line x1="792.0" y1="519.0" x2="1108.0" y2="519.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="720.8" y="497.0" width="458.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="950.0" y="510.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">6b. Native SQL: tổng quan khóa học, tỉ lệ hoàn thành &amp; nút kiến thức yếu</text>
+  <line x1="792.0" y1="565.0" x2="1108.0" y2="565.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="736.3" y="543.0" width="427.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="950.0" y="556.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">7b. Native SQL: phân bố điểm 4 mức, tỉ lệ sai câu hỏi &amp; lọc At-Risk</text>
+  <line x1="1108.0" y1="611.0" x2="792.0" y2="611.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="810.7" y="589.0" width="278.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="950.0" y="602.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">8b. Trả các tập kết quả tổng hợp (Object[])</text>
+  <path d="M 791.0 657.0 L 833.0 657.0 L 833.0 685.0 L 793.0 685.0" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="838.0" y="661.0" width="434.1" height="19" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="843.0" y="675.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">9b. Gắn nhãn mức điểm &amp; sinh lý do cảnh báo tiếng Việt (AtRiskRule)</text>
+  <line x1="778.0" y1="711.0" x2="462.0" y2="711.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="421.8" y="689.0" width="396.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="620.0" y="702.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">10b. 200 OK { CourseAnalyticsResponse, ExamAnalyticsResponse }</text>
+  <line x1="448.0" y1="757.0" x2="132.0" y2="757.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="70.1" y="735.0" width="439.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="290.0" y="748.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">11b. Hiển thị 4 KPI, biểu đồ phân bố điểm, câu hỏi khó &amp; bảng At-Risk</text>
+</svg>

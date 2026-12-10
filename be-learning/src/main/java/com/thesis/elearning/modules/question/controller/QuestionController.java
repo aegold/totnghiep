@@ -62,13 +62,13 @@ public class QuestionController {
                                 "Tạo câu hỏi thành công"));
     }
 
-    /** Authoring detail, including the answer key. */
+    /** Authoring detail, including the answer key (author or admin only). */
     @GetMapping("/teacher/questions/{questionId}")
     @PreAuthorize("hasRole('TEACHER') or hasRole('ADMIN')")
     public ApiResponse<TeacherQuestionDetailResponse> getForTeacher(
-            @PathVariable final Long questionId) {
+            @PathVariable final Long questionId, final Authentication authentication) {
         return ApiResponse.success(
-                questionService.getQuestionForTeacher(questionId),
+                questionService.getQuestionForTeacher(questionId, actor(authentication)),
                 "Lấy chi tiết câu hỏi thành công");
     }
 

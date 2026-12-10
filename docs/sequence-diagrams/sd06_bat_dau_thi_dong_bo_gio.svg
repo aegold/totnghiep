@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1051" viewBox="0 0 1240 1051">
+  <defs>
+    <marker id="arr-sync" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 Z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-reply" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="1051" fill="#FFFFFF"/>
+  <text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#0F172A">SD06 – Sơ đồ Tuần tự: Bắt đầu / Tiếp tục Phiên thi &amp; Đồng bộ Thời gian</text>
+  <rect x="377.0" y="351.0" width="820.0" height="206.0" rx="4" fill="#EFF6FF" fill-opacity="0.32" stroke="#2563EB" stroke-width="1.5"/>
+  <line x1="377.0" y1="435.0" x2="1197.0" y2="435.0" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <rect x="377.0" y="867.0" width="490.0" height="134.0" rx="4" fill="#F5F3FF" fill-opacity="0.32" stroke="#7C3AED" stroke-width="1.5"/>
+  <line x1="125.0" y1="135" x2="125.0" y2="1033" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="455.0" y1="135" x2="455.0" y2="1033" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="785.0" y1="135" x2="785.0" y2="1033" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="1115.0" y1="135" x2="1115.0" y2="1033" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <circle cx="125.0" cy="64" r="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.7"/>
+  <line x1="125.0" y1="72" x2="125.0" y2="92" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="111.0" y1="80" x2="139.0" y2="80" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="125.0" y1="92" x2="114.0" y2="108" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="125.0" y1="92" x2="136.0" y2="108" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="125.0" y="124" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Sinh viên</text>
+  <rect x="373.0" y="68.0" width="164.0" height="52" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="455.0" y="91" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">ExamScreen</text>
+  <text x="455.0" y="107" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">(Timer + Cache)</text>
+  <rect x="703.0" y="68.0" width="164.0" height="52" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
+  <text x="785.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#312E81">ExamService</text>
+  <path d="M 1037.0 76 L 1037.0 114 A 78.0 9 0 0 0 1193.0 114 L 1193.0 76 Z" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
+  <ellipse cx="1115.0" cy="76" rx="78.0" ry="9" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
+  <text x="1115.0" y="101" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7C2D12">MySQL DB</text>
+  <rect x="449.0" y="175.0" width="12" height="822.0" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <rect x="779.0" y="221.0" width="12" height="508.0" rx="2" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.4"/>
+  <rect x="1109.0" y="267.0" width="12" height="46.0" rx="2" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4"/>
+  <path d="M 377.0 351.0 L 423.0 351.0 L 423.0 367.0 L 415.0 375.0 L 377.0 375.0 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="398.0" y="367.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E40AF">alt</text>
+  <rect x="431.0" y="354.0" width="321.2" height="19" rx="3" fill="#FFFFFF" opacity="0.96"/>
+  <text x="438.0" y="367.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">[Đã có phiên thi đang dang dở (Idempotent / F5)]</text>
+  <rect x="387.0" y="440.0" width="161.2" height="19" rx="3" fill="#FFFFFF" opacity="0.96"/>
+  <text x="394.0" y="453.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">[Chưa có phiên dang dở]</text>
+  <path d="M 377.0 867.0 L 423.0 867.0 L 423.0 883.0 L 415.0 891.0 L 377.0 891.0 Z" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/>
+  <text x="398.0" y="883.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#5B21B6">opt</text>
+  <rect x="431.0" y="870.0" width="398.0" height="19" rx="3" fill="#FFFFFF" opacity="0.96"/>
+  <text x="438.0" y="883.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5B21B6">[Khi tab trình duyệt bị tạm dừng / nghi ngờ lệch giờ client]</text>
+  <line x1="132.0" y1="175.0" x2="448.0" y2="175.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="166.2" y="153.0" width="247.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="290.0" y="166.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">1. Chọn bài thi &amp; nhấn Bắt đầu làm bài</text>
+  <line x1="462.0" y1="221.0" x2="778.0" y2="221.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="490.0" y="199.0" width="260.0" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="620.0" y="212.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">2. POST /api/v1/exam-runs/{examId}/start</text>
+  <line x1="792.0" y1="267.0" x2="1108.0" y2="267.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="723.9" y="245.0" width="452.2" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="950.0" y="258.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">3. Kiểm tra Exam (published) &amp; tìm phiên đang dở (submitted_at IS NULL)</text>
+  <line x1="1108.0" y1="313.0" x2="792.0" y2="313.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="826.2" y="291.0" width="247.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="950.0" y="304.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">4. Trả Exam + Optional&lt;ExamSubmission&gt;</text>
+  <path d="M 791.0 387.0 L 833.0 387.0 L 833.0 415.0 L 793.0 415.0" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="838.0" y="391.0" width="371.1" height="19" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="843.0" y="405.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">5a. Tái sử dụng phiên cũ (giữ nguyên startedAt &amp; hạn nộp)</text>
+  <line x1="792.0" y1="473.0" x2="1108.0" y2="473.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="736.3" y="451.0" width="427.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="950.0" y="464.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">5b. Kiểm tra số lượt đã thi &lt; maxAttempts &amp; INSERT exam_submissions</text>
+  <line x1="1108.0" y1="519.0" x2="792.0" y2="519.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="869.6" y="497.0" width="160.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="950.0" y="510.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">6b. Trả submissionId mới</text>
+  <line x1="792.0" y1="579.0" x2="1108.0" y2="579.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="764.2" y="557.0" width="371.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="950.0" y="570.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">7. Tải đề thi findPaperOrdered(examId) kèm QuestionVersion</text>
+  <line x1="1108.0" y1="625.0" x2="792.0" y2="625.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="869.6" y="603.0" width="160.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="950.0" y="616.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">8. Trả danh sách câu hỏi</text>
+  <path d="M 791.0 671.0 L 833.0 671.0 L 833.0 699.0 L 793.0 699.0" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="838.0" y="675.0" width="320.7" height="19" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="843.0" y="689.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">9. Chiếu sang StudentQuestionResponse (bỏ đáp án)</text>
+  <line x1="778.0" y1="725.0" x2="462.0" y2="725.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="415.6" y="703.0" width="408.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="620.0" y="716.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">10. 201 Created { submissionId, serverEndTime (UTC), questions }</text>
+  <path d="M 461.0 771.0 L 503.0 771.0 L 503.0 799.0 L 463.0 799.0" fill="none" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="508.0" y="775.0" width="484.5" height="19" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="513.0" y="789.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">11. Khôi phục câu trả lời từ localStorage (nếu có) &amp; chạy đồng hồ đếm ngược</text>
+  <line x1="448.0" y1="825.0" x2="132.0" y2="825.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="122.8" y="803.0" width="334.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="290.0" y="816.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">12. Hiển thị màn hình thi toàn màn hình (Fullscreen)</text>
+  <line x1="462.0" y1="917.0" x2="778.0" y2="917.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="452.8" y="895.0" width="334.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="620.0" y="908.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">13. GET /api/v1/exam-submissions/{submissionId}/sync</text>
+  <line x1="778.0" y1="963.0" x2="462.0" y2="963.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="437.3" y="941.0" width="365.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="620.0" y="954.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">14. 200 OK { serverNow, serverEndTime, remainingSeconds }</text>
+</svg>

@@ -1,9 +1,8 @@
 import { BookOpen, ClipboardCheck, FileStack, Gauge, GraduationCap, Settings, TrendingUp, UserCog, Users, type LucideIcon } from 'lucide-react';
 import { lazy, Suspense, type ComponentType } from 'react';
-import { Link } from 'react-router-dom';
 
-import { Button } from '@/components/ui/button';
 import { PlaceholderPage } from '@/features/shared/PlaceholderPage';
+import { StudentLaunchButton } from '@/features/shared/StudentLaunchButton';
 /**
  * The preview page is lazily loaded because it pulls in KaTeX + react-markdown
  * (~250 kB gzipped). Keeping it out of the initial chunk means the rest of the
@@ -84,12 +83,11 @@ export const STUDENT_SUBTREE: SubtreeConfig = {
           description="Các mô đun đã đăng ký, tiến độ học và gợi ý học tập thích nghi."
           icon={BookOpen}
           action={
-            <Button asChild>
-              <Link to={ROUTES.student.learn(1)}>
-                <BookOpen aria-hidden="true" />
-                Mở không gian học tập
-              </Link>
-            </Button>
+            <StudentLaunchButton
+              kind="course"
+              label="Mở không gian học tập"
+              icon={BookOpen}
+            />
           }
         />
       ),
@@ -103,12 +101,11 @@ export const STUDENT_SUBTREE: SubtreeConfig = {
           description="Các bài đánh giá đã lên lịch, lượt làm bài và kết quả."
           icon={ClipboardCheck}
           action={
-            <Button asChild>
-              <Link to={ROUTES.student.examRun(1)}>
-                <ClipboardCheck aria-hidden="true" />
-                Bắt đầu bài thi mẫu
-              </Link>
-            </Button>
+            <StudentLaunchButton
+              kind="exam"
+              label="Bắt đầu bài thi mẫu"
+              icon={ClipboardCheck}
+            />
           }
         />
       ),

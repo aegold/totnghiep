@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" pages="1">
+  <diagram id="uc-analytics" name="5. Phân tích Học tập">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" value="Phân hệ Phân tích Học tập" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fontSize=15;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=1.6;spacingTop=12;fontFamily=Segoe UI;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="270" y="50" width="740" height="725" as="geometry" />
+        </mxCell>
+        <mxCell id="a_teacher" value="Giảng viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;fontFamily=Segoe UI;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="95" y="240" width="36" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_admin" value="Quản trị viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;fontFamily=Segoe UI;fillColor=#FCE7F3;strokeColor=#BE185D;strokeWidth=1.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="95" y="520" width="36" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_overview" value="UC16: Xem thống kê tổng quan&lt;br&gt;khóa học" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12;fontFamily=Segoe UI;fontColor=#0F172A;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="130" width="350" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_exam_stat" value="UC17: Xem phân bố điểm &amp;&lt;br&gt;tỉ lệ làm sai từng câu hỏi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12;fontFamily=Segoe UI;fontColor=#0F172A;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="290" width="350" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_weak" value="UC18: Theo dõi các kiến thức&lt;br&gt;còn yếu của lớp" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12;fontFamily=Segoe UI;fontColor=#0F172A;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="455" width="350" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_risk" value="UC19: Phát hiện &amp; theo dõi&lt;br&gt;sinh viên có nguy cơ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12;fontFamily=Segoe UI;fontColor=#0F172A;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="620" width="350" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="e_11" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;rounded=0;" edge="1" parent="1" source="a_teacher" target="uc_overview">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;rounded=0;" edge="1" parent="1" source="a_teacher" target="uc_exam_stat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_13" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;rounded=0;" edge="1" parent="1" source="a_teacher" target="uc_weak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_14" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;rounded=0;" edge="1" parent="1" source="a_teacher" target="uc_risk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_15" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;rounded=0;" edge="1" parent="1" source="a_admin" target="uc_overview">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_16" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;rounded=0;" edge="1" parent="1" source="a_admin" target="uc_exam_stat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_17" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;rounded=0;" edge="1" parent="1" source="a_admin" target="uc_weak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_18" value="" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.3;rounded=0;" edge="1" parent="1" source="a_admin" target="uc_risk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

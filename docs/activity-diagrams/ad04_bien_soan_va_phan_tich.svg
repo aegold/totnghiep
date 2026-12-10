@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="980" viewBox="0 0 1140 980">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr-047857" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#047857"/></marker>
+    <marker id="arr-334155" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#334155"/></marker>
+    <marker id="arr-DC2626" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1 1.5 L 10 6 L 1 10.5 Z" fill="#DC2626"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1140" height="980" fill="#FFFFFF"/>
+  <text x="570.0" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#0F172A">AD04 — Sơ đồ Hoạt động: Biên soạn Học liệu, Kiểm định Câu hỏi &amp; Phân tích Lớp học</text>
+  <text x="570.0" y="48" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Quy trình khép kín của Giảng viên: kiểm tra DAG không chu trình, bảo mật đáp án + lưu phiên bản câu hỏi và theo dõi học tập</text>
+  <rect x="30" y="72" width="440" height="884" fill="#EFF6FF" stroke="#94A3B8" stroke-width="1.3"/>
+  <rect x="30" y="72" width="440" height="36" fill="#1D4ED8" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="250.0" y="95" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Giảng viên</text>
+  <rect x="470" y="72" width="640" height="884" fill="#ECFDF5" stroke="#94A3B8" stroke-width="1.3"/>
+  <rect x="470" y="72" width="640" height="36" fill="#047857" stroke="#94A3B8" stroke-width="1.3"/>
+  <text x="790.0" y="95" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Hệ thống LMS (Backend &amp; MySQL)</text>
+  <path d="M 250.0 145.0 L 250.0 176.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 250.0 228.0 L 250.0 268.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 405.0 294.0 L 677.5 294.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 790.0 255.0 L 790.0 219.0" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-DC2626)"/>
+  <path d="M 635.0 194.0 L 495.0 194.0 L 495.0 248.0 L 250.0 248.0 L 250.0 268.0" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-DC2626)"/>
+  <path d="M 790.0 333.0 L 790.0 379.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-047857)"/>
+  <path d="M 635.0 404.0 L 250.0 404.0 L 250.0 487.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 405.0 514.0 L 677.5 514.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 790.0 553.0 L 790.0 597.0" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-DC2626)"/>
+  <path d="M 635.0 622.0 L 250.0 622.0 L 250.0 541.0" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-DC2626)"/>
+  <path d="M 902.5 514.0 L 1035.0 514.0 L 1035.0 718.0 L 960.0 718.0" fill="none" stroke="#047857" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-047857)"/>
+  <path d="M 620.0 718.0 L 405.0 718.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 250.0 745.0 L 250.0 770.0 L 790.0 770.0 L 790.0 797.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 610.0 826.0 L 405.0 826.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <path d="M 250.0 853.0 L 250.0 909.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-334155)"/>
+  <circle cx="250.0" cy="134.0" r="11.0" fill="#0F172A"/>
+  <rect x="95.0" y="176.0" width="310.0" height="52.0" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="250.0" y="198.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Tạo / chọn khóa học, xây dựng chương,</text>
+  <text x="250.0" y="213.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">bài học &amp; tải lên học liệu (PDF/Video)</text>
+  <rect x="95.0" y="268.0" width="310.0" height="52.0" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="250.0" y="290.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Tạo nút kiến thức &amp;</text>
+  <text x="250.0" y="305.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">thiết lập cạnh điều kiện tiên quyết</text>
+  <polygon points="790.0,255.0 902.5,294.0 790.0,333.0 677.5,294.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="790.0" y="290.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Quan hệ tiên quyết hợp lệ</text>
+  <text x="790.0" y="305.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(cùng môn, không chu trình)?</text>
+  <rect x="635.0" y="169.0" width="310.0" height="50.0" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="790.0" y="190.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Từ chối lưu &amp; thông báo lỗi</text>
+  <text x="790.0" y="205.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">vòng lặp phụ thuộc (DAG)</text>
+  <rect x="635.0" y="379.0" width="310.0" height="50.0" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="790.0" y="400.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Lưu cạnh tiên quyết vào</text>
+  <text x="790.0" y="415.9" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">đồ thị kiến thức môn học</text>
+  <rect x="95.0" y="487.0" width="310.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="250.0" y="510.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Soạn thảo / chỉnh sửa câu hỏi đa dạng</text>
+  <text x="250.0" y="526.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">(Nội dung đề bài &amp; Đáp án chấm điểm)</text>
+  <polygon points="790.0,475.0 902.5,514.0 790.0,553.0 677.5,514.0" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="790.0" y="510.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Nội dung đề bài an toàn</text>
+  <text x="790.0" y="525.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">(không lộ đáp án đúng)?</text>
+  <rect x="635.0" y="597.0" width="310.0" height="50.0" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="790.0" y="618.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Chặn lưu &amp; cảnh báo vi phạm</text>
+  <text x="790.0" y="634.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">bảo mật đáp án (PayloadLeakageGuard)</text>
+  <rect x="620.0" y="690.0" width="340.0" height="56.0" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="790.0" y="714.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Tắt kích hoạt phiên bản cũ (nếu có),</text>
+  <text x="790.0" y="730.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">tạo phiên bản mới bất biến (v_n) &amp; kích hoạt</text>
+  <rect x="95.0" y="691.0" width="310.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="250.0" y="714.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Tạo đề thi gắn cố định phiên bản câu hỏi,</text>
+  <text x="250.0" y="730.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">xuất bản khóa học &amp; mở bài thi</text>
+  <rect x="610.0" y="797.0" width="360.0" height="58.0" rx="12" fill="#D1FAE5" stroke="#047857" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="790.0" y="822.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Tổng hợp dữ liệu phân tích học tập:</text>
+  <text x="790.0" y="838.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">phổ điểm, câu sai nhiều, kiến thức yếu &amp; SV nguy cơ</text>
+  <rect x="95.0" y="799.0" width="310.0" height="54.0" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="250.0" y="822.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">Xem bảng phân tích lớp học &amp;</text>
+  <text x="250.0" y="838.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">điều chỉnh kế hoạch ôn tập, hỗ trợ SV</text>
+  <circle cx="250.0" cy="922.0" r="13.0" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <circle cx="250.0" cy="922.0" r="7.3" fill="#0F172A"/>
+  <rect x="739.9" y="228.5" width="100.2" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="790.0" y="241.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">[Không hợp lệ]</text>
+  <rect x="758.8" y="345.5" width="62.4" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="790.0" y="358.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">[Hợp lệ]</text>
+  <rect x="749.4" y="564.5" width="81.3" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="790.0" y="577.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">[Lộ đáp án]</text>
+  <rect x="975.6" y="606.5" width="68.7" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9" fill-opacity="0.96"/>
+  <text x="1010.0" y="619.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E293B">[An toàn]</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="879" viewBox="0 0 1340 879">
+  <defs>
+    <marker id="arr-sync" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 Z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-reply" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1340" height="879" fill="#FFFFFF"/>
+  <text x="670.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#0F172A">SD03 – Sơ đồ Tuần tự: Thiết lập Quan hệ Tiên quyết &amp; Kiểm tra DAG</text>
+  <rect x="47.0" y="489.0" width="1250.0" height="340.0" rx="4" fill="#EFF6FF" fill-opacity="0.32" stroke="#2563EB" stroke-width="1.5"/>
+  <line x1="47.0" y1="613.0" x2="1297.0" y2="613.0" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <line x1="125.0" y1="135" x2="125.0" y2="861" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="397.5" y1="135" x2="397.5" y2="861" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="670.0" y1="135" x2="670.0" y2="861" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="942.5" y1="135" x2="942.5" y2="861" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="1215.0" y1="135" x2="1215.0" y2="861" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <circle cx="125.0" cy="64" r="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.7"/>
+  <line x1="125.0" y1="72" x2="125.0" y2="92" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="111.0" y1="80" x2="139.0" y2="80" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="125.0" y1="92" x2="114.0" y2="108" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="125.0" y1="92" x2="136.0" y2="108" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="125.0" y="124" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Giảng viên</text>
+  <rect x="315.5" y="68.0" width="164.0" height="52" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="397.5" y="99" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">React SPA</text>
+  <rect x="581.0" y="68.0" width="178.0" height="52" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6"/>
+  <text x="670.0" y="99" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#312E81">KnowledgeNodeService</text>
+  <rect x="860.5" y="68.0" width="164.0" height="52" rx="6" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.6"/>
+  <text x="942.5" y="91" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#4C1D95">PrerequisiteGraph</text>
+  <text x="942.5" y="107" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#4C1D95">Validator</text>
+  <path d="M 1137.0 76 L 1137.0 114 A 78.0 9 0 0 0 1293.0 114 L 1293.0 76 Z" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
+  <ellipse cx="1215.0" cy="76" rx="78.0" ry="9" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.6"/>
+  <text x="1215.0" y="101" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#7C2D12">MySQL DB</text>
+  <rect x="391.5" y="175.0" width="12" height="650.0" rx="2" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <rect x="664.0" y="221.0" width="12" height="528.0" rx="2" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.4"/>
+  <rect x="936.5" y="405.0" width="12" height="46.0" rx="2" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.4"/>
+  <rect x="1209.0" y="313.0" width="12" height="46.0" rx="2" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4"/>
+  <path d="M 47.0 489.0 L 93.0 489.0 L 93.0 505.0 L 85.0 513.0 L 47.0 513.0 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="68.0" y="505.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E40AF">alt</text>
+  <rect x="101.0" y="492.0" width="276.4" height="19" rx="3" fill="#FFFFFF" opacity="0.96"/>
+  <text x="108.0" y="505.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">[Phát hiện chu trình (cycle.isPresent())]</text>
+  <rect x="57.0" y="618.0" width="270.0" height="19" rx="3" fill="#FFFFFF" opacity="0.96"/>
+  <text x="64.0" y="631.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E40AF">[Đồ thị không có chu trình (Hợp lệ DAG)]</text>
+  <line x1="132.0" y1="175.0" x2="390.5" y2="175.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="103.3" y="153.0" width="315.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="261.2" y="166.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">1. Chọn thêm quan hệ tiên quyết (Node A → Node B)</text>
+  <line x1="404.5" y1="221.0" x2="663.0" y2="221.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="378.9" y="199.0" width="309.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="533.8" y="212.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">2. POST /api/v1/knowledge/prerequisites { A, B }</text>
+  <line x1="677.0" y1="267.0" x2="935.5" y2="267.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="691.8" y="245.0" width="229.0" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="806.2" y="258.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">3. isSelfLoop(A, B) kiểm tra tự trỏ</text>
+  <line x1="677.0" y1="313.0" x2="1208.0" y2="313.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="806.3" y="291.0" width="272.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="942.5" y="304.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">4. Tải toàn bộ cạnh hiện có (findAllEdges)</text>
+  <line x1="1208.0" y1="359.0" x2="677.0" y2="359.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="821.8" y="337.0" width="241.4" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="942.5" y="350.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">5. Trả danh sách cạnh (adjacency map)</text>
+  <line x1="677.0" y1="405.0" x2="935.5" y2="405.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="648.4" y="383.0" width="315.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="806.2" y="396.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">6. findCycle(adjacency + cạnh A→B) bằng DFS 3 màu</text>
+  <line x1="935.5" y1="451.0" x2="677.0" y2="451.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="667.0" y="429.0" width="278.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="806.2" y="442.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">7. Trả Optional&lt;List&lt;Long&gt;&gt; chuỗi chu trình</text>
+  <line x1="663.0" y1="527.0" x2="404.5" y2="527.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="341.8" y="505.0" width="384.0" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="533.8" y="518.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">8a. 400 BAD_REQUEST: Phát hiện vòng lặp (A -&gt; B -&gt; ... -&gt; A)</text>
+  <line x1="390.5" y1="573.0" x2="132.0" y2="573.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="115.8" y="551.0" width="291.0" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="261.2" y="564.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">9a. Hiển thị cảnh báo chuỗi node gây vòng lặp</text>
+  <line x1="677.0" y1="653.0" x2="1208.0" y2="653.0" stroke="#0F172A" stroke-width="1.5" marker-end="url(#arr-sync)"/>
+  <rect x="809.4" y="631.0" width="266.2" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="942.5" y="644.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0F172A">8b. INSERT knowledge_prerequisites (A, B)</text>
+  <line x1="1208.0" y1="699.0" x2="677.0" y2="699.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="880.7" y="677.0" width="123.6" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="942.5" y="690.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">9b. Lưu thành công</text>
+  <line x1="663.0" y1="745.0" x2="404.5" y2="745.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="391.4" y="723.0" width="284.8" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="533.8" y="736.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">10b. 200 OK { KnowledgeNodeDto đã cập nhật }</text>
+  <line x1="390.5" y1="791.0" x2="132.0" y2="791.0" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arr-reply)"/>
+  <rect x="115.8" y="769.0" width="291.0" height="18" rx="3" fill="#FFFFFF" opacity="0.93"/>
+  <text x="261.2" y="782.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#334155">11b. Cập nhật đồ thị kiến thức trên giao diện</text>
+</svg>

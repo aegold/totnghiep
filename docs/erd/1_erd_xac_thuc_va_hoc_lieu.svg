@@ -1,0 +1,397 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1080" viewBox="0 0 1680 1080">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1680" height="1080" fill="#FFFFFF"/>
+  <text x="840.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">ERD Chi tiết Phần 1: Xác thực, Phân quyền, Khóa học &amp; Học liệu</text>
+  <text x="840.0" y="50" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Đầy đủ thuộc tính và kiểu dữ liệu MySQL cho 11 bảng thuộc Phân hệ 1 &amp; Phân hệ 2 (+ tham chiếu ngoại knowledge_nodes)</text>
+  <rect x="30" y="68" width="635" height="595" rx="10" fill="#EFF6FF" fill-opacity="0.55" stroke="#93C5FD" stroke-width="1.4" stroke-dasharray="7,4"/>
+  <text x="44" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A8A">PHÂN HỆ 1: XÁC THỰC &amp; PHÂN QUYỀN (4 bảng)</text>
+  <rect x="700" y="68" width="950" height="965" rx="10" fill="#ECFDF5" fill-opacity="0.55" stroke="#6EE7B7" stroke-width="1.4" stroke-dasharray="7,4"/>
+  <text x="714" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#065F46">PHÂN HỆ 2: KHÓA HỌC, BÀI GIẢNG &amp; HỌC LIỆU (7 bảng)</text>
+  <path d="M 310.0 175.0 L 365.0 175.0" fill="none" stroke="#1E40AF" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 505.0 345.0 L 505.0 212.0" fill="none" stroke="#1E40AF" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 365.0 443.0 L 315.0 443.0" fill="none" stroke="#1E40AF" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 980.0 186.0 L 1030.0 186.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 1315.0 197.0 L 1365.0 197.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 1497.5 256.0 L 1497.5 370.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 1495.0 538.0 L 1495.0 725.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 1350.0 480.0 L 1295.0 480.0 L 1295.0 560.0 L 1235.0 560.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 1400.4 538.0 L 1400.0 650.0 L 948.0 650.0 L 948.2 760.0" fill="none" stroke="#047857" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 645.0 408.0 L 682.0 408.0 L 682.0 310.0 L 1030.0 310.0" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 583.4 623.0 L 583.0 700.0 L 793.0 700.0 L 793.2 760.0" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M 497.5 770.0 L 497.0 736.0 L 682.0 736.0 L 682.0 560.0 L 960.0 560.0" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5,4"/>
+  <g filter="url(#cardShadow)">
+    <rect x="50" y="110" width="260" height="102" rx="6" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.5"/>
+    <path d="M 56 110 H 304 Q 310 110 310 116 V 140 H 50 V 116 Q 50 110 56 110 Z" fill="#1E40AF"/>
+    <text x="180.0" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">roles</text>
+    <rect x="56" y="144" width="24" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.7"/>
+    <text x="68.0" y="154.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#92400E">PK</text>
+    <text x="99" y="155" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">role_id</text>
+    <text x="302" y="155" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT</text>
+    <rect x="51" y="162" width="258" height="22" fill="#F8FAFC"/>
+    <line x1="51" y1="162" x2="309" y2="162" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="56" y="166" width="24" height="14" rx="3" fill="#CCFBF1" stroke="#14B8A6" stroke-width="0.7"/>
+    <text x="68.0" y="176.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0F766E">UQ</text>
+    <text x="99" y="177" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">role_code</text>
+    <text x="302" y="177" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(30)</text>
+    <text x="99" y="199" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">role_name</text>
+    <text x="302" y="199" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(100)</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="365" y="110" width="280" height="102" rx="6" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.5"/>
+    <path d="M 371 110 H 639 Q 645 110 645 116 V 140 H 365 V 116 Q 365 110 371 110 Z" fill="#1E40AF"/>
+    <text x="505.0" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">user_roles</text>
+    <rect x="371" y="144" width="38" height="14" rx="3" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.7"/>
+    <text x="390.0" y="154.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#5B21B6">PK,FK</text>
+    <text x="414" y="155" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">user_id</text>
+    <text x="637" y="155" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="366" y="162" width="278" height="22" fill="#F8FAFC"/>
+    <rect x="371" y="166" width="38" height="14" rx="3" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.7"/>
+    <text x="390.0" y="176.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#5B21B6">PK,FK</text>
+    <text x="414" y="177" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">role_id</text>
+    <text x="637" y="177" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT</text>
+    <line x1="366" y1="184" x2="644" y2="184" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="414" y="199" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">assigned_at</text>
+    <text x="637" y="199" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="50" y="345" width="265" height="168" rx="6" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.5"/>
+    <path d="M 56 345 H 309 Q 315 345 315 351 V 375 H 50 V 351 Q 50 345 56 345 Z" fill="#1E40AF"/>
+    <text x="182.5" y="365" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">refresh_tokens</text>
+    <rect x="56" y="379" width="24" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.7"/>
+    <text x="68.0" y="389.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#92400E">PK</text>
+    <text x="99" y="390" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">token_id</text>
+    <text x="307" y="390" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="51" y="397" width="263" height="22" fill="#F8FAFC"/>
+    <line x1="51" y1="397" x2="314" y2="397" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="56" y="401" width="24" height="14" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.7"/>
+    <text x="68.0" y="411.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1D4ED8">FK</text>
+    <text x="99" y="412" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">user_id</text>
+    <text x="307" y="412" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="56" y="423" width="24" height="14" rx="3" fill="#CCFBF1" stroke="#14B8A6" stroke-width="0.7"/>
+    <text x="68.0" y="433.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0F766E">UQ</text>
+    <text x="99" y="434" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">token</text>
+    <text x="307" y="434" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(255)</text>
+    <rect x="51" y="441" width="263" height="22" fill="#F8FAFC"/>
+    <text x="99" y="456" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">expiry_date</text>
+    <text x="307" y="456" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+    <text x="99" y="478" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">revoked</text>
+    <text x="307" y="478" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TINYINT(1)</text>
+    <rect x="51" y="485" width="263" height="22" fill="#F8FAFC"/>
+    <text x="99" y="500" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">created_at</text>
+    <text x="307" y="500" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="365" y="345" width="280" height="278" rx="6" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.5"/>
+    <path d="M 371 345 H 639 Q 645 345 645 351 V 375 H 365 V 351 Q 365 345 371 345 Z" fill="#1E40AF"/>
+    <text x="505.0" y="365" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">users</text>
+    <rect x="371" y="379" width="24" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.7"/>
+    <text x="383.0" y="389.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#92400E">PK</text>
+    <text x="414" y="390" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">user_id</text>
+    <text x="637" y="390" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="366" y="397" width="278" height="22" fill="#F8FAFC"/>
+    <line x1="366" y1="397" x2="644" y2="397" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="371" y="401" width="24" height="14" rx="3" fill="#CCFBF1" stroke="#14B8A6" stroke-width="0.7"/>
+    <text x="383.0" y="411.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0F766E">UQ</text>
+    <text x="414" y="412" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">username</text>
+    <text x="637" y="412" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(50)</text>
+    <rect x="371" y="423" width="24" height="14" rx="3" fill="#CCFBF1" stroke="#14B8A6" stroke-width="0.7"/>
+    <text x="383.0" y="433.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0F766E">UQ</text>
+    <text x="414" y="434" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">email</text>
+    <text x="637" y="434" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(100)</text>
+    <rect x="366" y="441" width="278" height="22" fill="#F8FAFC"/>
+    <text x="414" y="456" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">password_hash</text>
+    <text x="637" y="456" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(255)</text>
+    <text x="414" y="478" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">full_name</text>
+    <text x="637" y="478" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(100)</text>
+    <rect x="366" y="485" width="278" height="22" fill="#F8FAFC"/>
+    <text x="414" y="500" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">avatar_url</text>
+    <text x="637" y="500" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(500) ?</text>
+    <text x="414" y="522" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">is_active</text>
+    <text x="637" y="522" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TINYINT(1)</text>
+    <rect x="366" y="529" width="278" height="22" fill="#F8FAFC"/>
+    <text x="414" y="544" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">is_deleted</text>
+    <text x="637" y="544" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TINYINT(1)</text>
+    <text x="414" y="566" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">deleted_at</text>
+    <text x="637" y="566" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME ?</text>
+    <rect x="366" y="573" width="278" height="22" fill="#F8FAFC"/>
+    <text x="414" y="588" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">created_at</text>
+    <text x="637" y="588" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+    <text x="414" y="610" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">updated_at</text>
+    <text x="637" y="610" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="725" y="110" width="255" height="124" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="1.5"/>
+    <path d="M 731 110 H 974 Q 980 110 980 116 V 140 H 725 V 116 Q 725 110 731 110 Z" fill="#047857"/>
+    <text x="852.5" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">subjects</text>
+    <rect x="731" y="144" width="24" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.7"/>
+    <text x="743.0" y="154.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#92400E">PK</text>
+    <text x="774" y="155" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">subject_id</text>
+    <text x="972" y="155" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT</text>
+    <rect x="726" y="162" width="253" height="22" fill="#F8FAFC"/>
+    <line x1="726" y1="162" x2="979" y2="162" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="731" y="166" width="24" height="14" rx="3" fill="#CCFBF1" stroke="#14B8A6" stroke-width="0.7"/>
+    <text x="743.0" y="176.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#0F766E">UQ</text>
+    <text x="774" y="177" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">subject_code</text>
+    <text x="972" y="177" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(30)</text>
+    <text x="774" y="199" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">subject_name</text>
+    <text x="972" y="199" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(150)</text>
+    <rect x="726" y="206" width="253" height="22" fill="#F8FAFC"/>
+    <text x="774" y="221" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">description</text>
+    <text x="972" y="221" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TEXT ?</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="1030" y="110" width="285" height="278" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="1.5"/>
+    <path d="M 1036 110 H 1309 Q 1315 110 1315 116 V 140 H 1030 V 116 Q 1030 110 1036 110 Z" fill="#047857"/>
+    <text x="1172.5" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">courses</text>
+    <rect x="1036" y="144" width="24" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.7"/>
+    <text x="1048.0" y="154.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#92400E">PK</text>
+    <text x="1079" y="155" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">course_id</text>
+    <text x="1307" y="155" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="1031" y="162" width="283" height="22" fill="#F8FAFC"/>
+    <line x1="1031" y1="162" x2="1314" y2="162" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="1036" y="166" width="24" height="14" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.7"/>
+    <text x="1048.0" y="176.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1D4ED8">FK</text>
+    <text x="1079" y="177" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">subject_id</text>
+    <text x="1307" y="177" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT</text>
+    <rect x="1036" y="188" width="24" height="14" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.7"/>
+    <text x="1048.0" y="198.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1D4ED8">FK</text>
+    <text x="1079" y="199" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">teacher_id</text>
+    <text x="1307" y="199" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="1031" y="206" width="283" height="22" fill="#F8FAFC"/>
+    <text x="1079" y="221" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">title</text>
+    <text x="1307" y="221" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(200)</text>
+    <text x="1079" y="243" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">description</text>
+    <text x="1307" y="243" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TEXT ?</text>
+    <rect x="1031" y="250" width="283" height="22" fill="#F8FAFC"/>
+    <text x="1079" y="265" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">thumbnail_url</text>
+    <text x="1307" y="265" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(500) ?</text>
+    <text x="1079" y="287" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">is_published</text>
+    <text x="1307" y="287" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TINYINT(1)</text>
+    <rect x="1031" y="294" width="283" height="22" fill="#F8FAFC"/>
+    <text x="1079" y="309" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">is_deleted</text>
+    <text x="1307" y="309" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TINYINT(1)</text>
+    <text x="1079" y="331" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">deleted_at</text>
+    <text x="1307" y="331" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME ?</text>
+    <rect x="1031" y="338" width="283" height="22" fill="#F8FAFC"/>
+    <text x="1079" y="353" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">created_at</text>
+    <text x="1307" y="353" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+    <text x="1079" y="375" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">updated_at</text>
+    <text x="1307" y="375" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="1365" y="110" width="265" height="146" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="1.5"/>
+    <path d="M 1371 110 H 1624 Q 1630 110 1630 116 V 140 H 1365 V 116 Q 1365 110 1371 110 Z" fill="#047857"/>
+    <text x="1497.5" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">chapters</text>
+    <rect x="1371" y="144" width="24" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.7"/>
+    <text x="1383.0" y="154.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#92400E">PK</text>
+    <text x="1414" y="155" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">chapter_id</text>
+    <text x="1622" y="155" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="1366" y="162" width="263" height="22" fill="#F8FAFC"/>
+    <line x1="1366" y1="162" x2="1629" y2="162" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="1371" y="166" width="24" height="14" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.7"/>
+    <text x="1383.0" y="176.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1D4ED8">FK</text>
+    <text x="1414" y="177" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">course_id</text>
+    <text x="1622" y="177" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <text x="1414" y="199" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">title</text>
+    <text x="1622" y="199" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(200)</text>
+    <rect x="1366" y="206" width="263" height="22" fill="#F8FAFC"/>
+    <text x="1414" y="221" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">order_index</text>
+    <text x="1622" y="221" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT</text>
+    <text x="1414" y="243" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">is_deleted</text>
+    <text x="1622" y="243" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TINYINT(1)</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="1350" y="370" width="280" height="168" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="1.5"/>
+    <path d="M 1356 370 H 1624 Q 1630 370 1630 376 V 400 H 1350 V 376 Q 1350 370 1356 370 Z" fill="#047857"/>
+    <text x="1490.0" y="390" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">lessons</text>
+    <rect x="1356" y="404" width="24" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.7"/>
+    <text x="1368.0" y="414.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#92400E">PK</text>
+    <text x="1399" y="415" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">lesson_id</text>
+    <text x="1622" y="415" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="1351" y="422" width="278" height="22" fill="#F8FAFC"/>
+    <line x1="1351" y1="422" x2="1629" y2="422" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="1356" y="426" width="24" height="14" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.7"/>
+    <text x="1368.0" y="436.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1D4ED8">FK</text>
+    <text x="1399" y="437" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">chapter_id</text>
+    <text x="1622" y="437" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <text x="1399" y="459" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">title</text>
+    <text x="1622" y="459" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(200)</text>
+    <rect x="1351" y="466" width="278" height="22" fill="#F8FAFC"/>
+    <text x="1399" y="481" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">order_index</text>
+    <text x="1622" y="481" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT</text>
+    <text x="1399" y="503" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">is_deleted</text>
+    <text x="1622" y="503" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TINYINT(1)</text>
+    <rect x="1351" y="510" width="278" height="22" fill="#F8FAFC"/>
+    <text x="1399" y="525" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">created_at</text>
+    <text x="1622" y="525" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="1320" y="725" width="310" height="256" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="1.5"/>
+    <path d="M 1326 725 H 1624 Q 1630 725 1630 731 V 755 H 1320 V 731 Q 1320 725 1326 725 Z" fill="#047857"/>
+    <text x="1475.0" y="745" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">materials</text>
+    <rect x="1326" y="759" width="24" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.7"/>
+    <text x="1338.0" y="769.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#92400E">PK</text>
+    <text x="1369" y="770" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">material_id</text>
+    <text x="1622" y="770" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="1321" y="777" width="308" height="22" fill="#F8FAFC"/>
+    <line x1="1321" y1="777" x2="1629" y2="777" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="1326" y="781" width="24" height="14" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.7"/>
+    <text x="1338.0" y="791.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1D4ED8">FK</text>
+    <text x="1369" y="792" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">lesson_id</text>
+    <text x="1622" y="792" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <text x="1369" y="814" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">material_type</text>
+    <text x="1622" y="814" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(20)</text>
+    <rect x="1321" y="821" width="308" height="22" fill="#F8FAFC"/>
+    <text x="1369" y="836" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">title</text>
+    <text x="1622" y="836" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(200)</text>
+    <text x="1369" y="858" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">file_url</text>
+    <text x="1622" y="858" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(500) ?</text>
+    <rect x="1321" y="865" width="308" height="22" fill="#F8FAFC"/>
+    <text x="1369" y="880" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">duration_seconds</text>
+    <text x="1622" y="880" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT ?</text>
+    <text x="1369" y="902" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">total_slides</text>
+    <text x="1622" y="902" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT ?</text>
+    <rect x="1321" y="909" width="308" height="22" fill="#F8FAFC"/>
+    <text x="1369" y="924" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">text_content</text>
+    <text x="1622" y="924" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">LONGTEXT ?</text>
+    <text x="1369" y="946" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">is_indexed_for_ai</text>
+    <text x="1622" y="946" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TINYINT(1)</text>
+    <rect x="1321" y="953" width="308" height="22" fill="#F8FAFC"/>
+    <text x="1369" y="968" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">created_at</text>
+    <text x="1622" y="968" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="725" y="760" width="310" height="146" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="1.5"/>
+    <path d="M 731 760 H 1029 Q 1035 760 1035 766 V 790 H 725 V 766 Q 725 760 731 760 Z" fill="#047857"/>
+    <text x="880.0" y="780" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">learning_progress</text>
+    <rect x="731" y="794" width="38" height="14" rx="3" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.7"/>
+    <text x="750.0" y="804.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#5B21B6">PK,FK</text>
+    <text x="774" y="805" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">student_id</text>
+    <text x="1027" y="805" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="726" y="812" width="308" height="22" fill="#F8FAFC"/>
+    <rect x="731" y="816" width="38" height="14" rx="3" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.7"/>
+    <text x="750.0" y="826.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#5B21B6">PK,FK</text>
+    <text x="774" y="827" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">lesson_id</text>
+    <text x="1027" y="827" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <line x1="726" y1="834" x2="1034" y2="834" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="774" y="849" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">is_completed</text>
+    <text x="1027" y="849" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">TINYINT(1)</text>
+    <rect x="726" y="856" width="308" height="22" fill="#F8FAFC"/>
+    <text x="774" y="871" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">last_watched_seconds</text>
+    <text x="1027" y="871" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT</text>
+    <text x="774" y="893" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#0F172A">updated_at</text>
+    <text x="1027" y="893" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">DATETIME</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="960" y="520" width="275" height="80" rx="6" fill="#FFFFFF" stroke="#047857" stroke-width="1.5"/>
+    <path d="M 966 520 H 1229 Q 1235 520 1235 526 V 550 H 960 V 526 Q 960 520 966 520 Z" fill="#047857"/>
+    <text x="1097.5" y="540" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">lesson_knowledge_nodes</text>
+    <rect x="966" y="554" width="38" height="14" rx="3" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.7"/>
+    <text x="985.0" y="564.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#5B21B6">PK,FK</text>
+    <text x="1009" y="565" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">lesson_id</text>
+    <text x="1227" y="565" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="961" y="572" width="273" height="22" fill="#F8FAFC"/>
+    <rect x="966" y="576" width="38" height="14" rx="3" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="0.7"/>
+    <text x="985.0" y="586.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#5B21B6">PK,FK</text>
+    <text x="1009" y="587" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#0F172A">node_id</text>
+    <text x="1227" y="587" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+  </g>
+  <g filter="url(#cardShadow)">
+    <rect x="365" y="770" width="265" height="102" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <path d="M 371 770 H 624 Q 630 770 630 776 V 800 H 365 V 776 Q 365 770 371 770 Z" fill="#475569"/>
+    <text x="497.5" y="790" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">«ref» knowledge_nodes</text>
+    <rect x="371" y="804" width="24" height="14" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.7"/>
+    <text x="383.0" y="814.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#92400E">PK</text>
+    <text x="414" y="815" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="700" fill="#334155">node_id</text>
+    <text x="622" y="815" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">BIGINT</text>
+    <rect x="366" y="822" width="263" height="22" fill="#F8FAFC"/>
+    <line x1="366" y1="822" x2="629" y2="822" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="371" y="826" width="24" height="14" rx="3" fill="#DBEAFE" stroke="#3B82F6" stroke-width="0.7"/>
+    <text x="383.0" y="836.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1D4ED8">FK</text>
+    <text x="414" y="837" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#334155">subject_id</text>
+    <text x="622" y="837" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">INT</text>
+    <text x="414" y="859" font-family="Consolas, Segoe UI, monospace" font-size="11" font-weight="500" fill="#334155">node_name</text>
+    <text x="622" y="859" text-anchor="end" font-family="Consolas, Segoe UI, monospace" font-size="10" fill="#64748B">VARCHAR(150)</text>
+  </g>
+  <line x1="316.0" y1="169.5" x2="316.0" y2="180.5" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="321.0" y1="169.5" x2="321.0" y2="180.5" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="354.0" y1="175.0" x2="365.0" y2="168.5" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="354.0" y1="175.0" x2="365.0" y2="181.5" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="354.0" y1="175.0" x2="365.0" y2="175.0" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="349.5" cy="175.0" r="3.6" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.4"/>
+  <line x1="499.5" y1="339.0" x2="510.5" y2="339.0" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="499.5" y1="334.0" x2="510.5" y2="334.0" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="505.0" y1="223.0" x2="498.5" y2="212.0" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="505.0" y1="223.0" x2="511.5" y2="212.0" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="505.0" y1="223.0" x2="505.0" y2="212.0" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="510.5" y1="226.5" x2="499.5" y2="226.5" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="359.0" y1="448.5" x2="359.0" y2="437.5" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="354.0" y1="448.5" x2="354.0" y2="437.5" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="326.0" y1="443.0" x2="315.0" y2="449.5" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="326.0" y1="443.0" x2="315.0" y2="436.5" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="326.0" y1="443.0" x2="315.0" y2="443.0" stroke="#1E40AF" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="330.5" cy="443.0" r="3.6" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.4"/>
+  <line x1="986.0" y1="180.5" x2="986.0" y2="191.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="991.0" y1="180.5" x2="991.0" y2="191.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1019.0" y1="186.0" x2="1030.0" y2="179.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1019.0" y1="186.0" x2="1030.0" y2="192.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1019.0" y1="186.0" x2="1030.0" y2="186.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="1014.5" cy="186.0" r="3.6" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <line x1="1321.0" y1="191.5" x2="1321.0" y2="202.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1326.0" y1="191.5" x2="1326.0" y2="202.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1354.0" y1="197.0" x2="1365.0" y2="190.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1354.0" y1="197.0" x2="1365.0" y2="203.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1354.0" y1="197.0" x2="1365.0" y2="197.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="1349.5" cy="197.0" r="3.6" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <line x1="1503.0" y1="262.0" x2="1492.0" y2="262.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1503.0" y1="267.0" x2="1492.0" y2="267.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1497.5" y1="359.0" x2="1504.0" y2="370.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1497.5" y1="359.0" x2="1491.0" y2="370.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1497.5" y1="359.0" x2="1497.5" y2="370.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="1497.5" cy="354.5" r="3.6" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <line x1="1500.5" y1="544.0" x2="1489.5" y2="544.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1500.5" y1="549.0" x2="1489.5" y2="549.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1495.0" y1="714.0" x2="1501.5" y2="725.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1495.0" y1="714.0" x2="1488.5" y2="725.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1495.0" y1="714.0" x2="1495.0" y2="725.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="1495.0" cy="709.5" r="3.6" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <line x1="1344.0" y1="485.5" x2="1344.0" y2="474.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1339.0" y1="485.5" x2="1339.0" y2="474.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1246.0" y1="560.0" x2="1235.0" y2="566.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1246.0" y1="560.0" x2="1235.0" y2="553.5" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1246.0" y1="560.0" x2="1235.0" y2="560.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="1250.5" cy="560.0" r="3.6" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <line x1="1405.9" y1="544.0" x2="1394.9" y2="544.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1405.9" y1="549.0" x2="1394.9" y2="549.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="948.2" y1="749.0" x2="954.7" y2="760.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="948.2" y1="749.0" x2="941.7" y2="760.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="948.2" y1="749.0" x2="948.2" y2="760.0" stroke="#047857" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="948.2" cy="744.5" r="3.6" fill="#FFFFFF" stroke="#047857" stroke-width="1.4"/>
+  <line x1="651.0" y1="402.5" x2="651.0" y2="413.5" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="656.0" y1="402.5" x2="656.0" y2="413.5" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1019.0" y1="310.0" x2="1030.0" y2="303.5" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1019.0" y1="310.0" x2="1030.0" y2="316.5" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="1019.0" y1="310.0" x2="1030.0" y2="310.0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="1014.5" cy="310.0" r="3.6" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+  <line x1="588.9" y1="629.0" x2="577.9" y2="629.0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="588.9" y1="634.0" x2="577.9" y2="634.0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="793.2" y1="749.0" x2="799.7" y2="760.0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="793.2" y1="749.0" x2="786.7" y2="760.0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="793.2" y1="749.0" x2="793.2" y2="760.0" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="793.2" cy="744.5" r="3.6" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+  <line x1="492.0" y1="764.0" x2="503.0" y2="764.0" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="492.0" y1="759.0" x2="503.0" y2="759.0" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="949.0" y1="560.0" x2="960.0" y2="553.5" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="949.0" y1="560.0" x2="960.0" y2="566.5" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="949.0" y1="560.0" x2="960.0" y2="560.0" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="944.5" cy="560.0" r="3.6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
+  <rect x="818.0" y="301.0" width="74.0" height="18" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="855.0" y="313.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#334155">teacher_id</text>
+  <rect x="595.0" y="691.0" width="74.0" height="18" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>
+  <text x="632.0" y="703.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#334155">student_id</text>
+  <text x="36" y="1054" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Ký hiệu:  [PK] Khóa chính   |   [FK] Khóa ngoại   |   [PK,FK] Khóa chính ghép kiêm khóa ngoại   |   [UQ] Duy nhất   |   [?] Cho phép NULL   |   ||—o&lt; Quan hệ 1 : 0..*   |   ||—|&lt; Quan hệ 1 : 1..*</text>
+</svg>

@@ -238,6 +238,21 @@ public class QuestionService {
     /* ------------------------------------------------------------------ */
 
     /**
+     * Full detail including the answer key, for an authoring client (ownership-checked).
+     *
+     * @param questionId target question.
+     * @param actor      caller, who must be the author or an admin.
+     * @return the active revision, or the newest one if none is flagged active.
+     */
+    @Transactional(readOnly = true)
+    public TeacherQuestionDetailResponse getQuestionForTeacher(
+            final Long questionId, final ActorContext actor) {
+        final Question question = requireVisibleQuestion(questionId);
+        assertMayModify(question, actor);
+        return toTeacherResponse(question, resolveActiveOrLatestVersion(questionId));
+    }
+
+    /**
      * Full detail including the answer key, for an authoring client.
      *
      * @param questionId target question.
@@ -246,22 +261,24 @@ public class QuestionService {
     @Transactional(readOnly = true)
     public TeacherQuestionDetailResponse getQuestionForTeacher(final Long questionId) {
         final Question question = requireVisibleQuestion(questionId);
-        final QuestionVersion version =
-                versionRepository
-                        .findByQuestionQuestionIdAndActiveTrue(questionId)
-                        .orElseGet(
-                                () ->
-                                        versionRepository
-                                                .findByQuestionQuestionIdOrderByVersionNumberDesc(
-                                                        questionId)
-                                                .stream()
-                                                .findFirst()
-                                                .orElseThrow(
-                                                        () ->
-                                                                new AppException(
-                                                                        ErrorCode.RESOURCE_NOT_FOUND,
-                                                                        NOT_FOUND)));
-        return toTeacherResponse(question, version);
+        return toTeacherResponse(question, resolveActiveOrLatestVersion(questionId));
+    }
+
+    private QuestionVersion resolveActiveOrLatestVersion(final Long questionId) {
+        return versionRepository
+                .findByQuestionQuestionIdAndActiveTrue(questionId)
+                .orElseGet(
+                        () ->
+                                versionRepository
+                                        .findByQuestionQuestionIdOrderByVersionNumberDesc(
+                                                questionId)
+                                        .stream()
+                                        .findFirst()
+                                        .orElseThrow(
+                                                () ->
+                                                        new AppException(
+                                                                ErrorCode.RESOURCE_NOT_FOUND,
+                                                                NOT_FOUND)));
     }
 
     /**

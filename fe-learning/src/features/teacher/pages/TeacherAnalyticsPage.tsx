@@ -44,7 +44,18 @@ export function TeacherAnalyticsPage(): ReactElement {
         return;
       }
 
-      const examId = params.get('examId');
+      let examId = params.get('examId');
+      if (examId === null) {
+        try {
+          const courseExams = await http.get<{ examId: number }[]>(
+            `/teacher/courses/${courseId}/exams`,
+          );
+          examId = courseExams.length > 0 ? String(courseExams[0]?.examId) : null;
+        } catch {
+          examId = null;
+        }
+      }
+
       setAnalytics(await toCourseAnalytics(courseId, examId ?? undefined));
     } catch (cause: unknown) {
       const message =

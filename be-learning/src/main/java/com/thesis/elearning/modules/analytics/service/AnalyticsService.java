@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.thesis.elearning.common.exception.AppException;
 import com.thesis.elearning.common.exception.ErrorCode;
+import com.thesis.elearning.config.cache.CacheNames;
 import com.thesis.elearning.modules.analytics.domain.AtRiskRule;
 import com.thesis.elearning.modules.analytics.domain.ScoreBucket;
 import com.thesis.elearning.modules.analytics.dto.AtRiskStudentDto;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -70,6 +72,9 @@ public class AnalyticsService {
      * @throws AppException 404 when no such course, 403 when the caller does not
      *                      own it.
      */
+    @Cacheable(
+            cacheNames = CacheNames.COURSE_ANALYTICS,
+            key = "#courseId + ':' + #actor.userId() + ':' + #actor.admin()")
     public CourseAnalyticsResponse getCourseAnalytics(final Long courseId, final ActorContext actor) {
         final Course course = requireOwnedCourse(courseId, actor);
 
@@ -98,6 +103,9 @@ public class AnalyticsService {
      * @throws AppException 404 when no such paper or the caller does not own it,
      *                      400 when the paper has no graded submissions yet.
      */
+    @Cacheable(
+            cacheNames = CacheNames.EXAM_ANALYTICS,
+            key = "#examId + ':' + #actor.userId() + ':' + #actor.admin()")
     public ExamAnalyticsResponse getExamAnalytics(final Long examId, final ActorContext actor) {
         final Exam exam = requireOwnedExam(examId, actor);
         final Course course = exam.getCourse();

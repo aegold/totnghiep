@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" pages="1">
+  <diagram id="ddia-target" name="Kiến trúc Nâng cấp Hệ thống theo Nguyên lý DDIA (Target Architecture)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1020" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t_11" value="&lt;b&gt;Kiến trúc Nâng cấp Hệ thống theo Nguyên lý DDIA (Target Architecture)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:12px;color:#475569'&gt;Idempotency &amp; Concurrency (Ch.7) · Redis Cache &amp; Read/Write Split (Ch.1,5) · Outbox &amp; Derived Data (Ch.11,12)&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=18;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="12" width="1560" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_fe" value="&lt;b&gt;CLIENT (SPA)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;React 18 · Vite&lt;/span&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="92" width="260" height="895" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_app" value="&lt;b&gt;Giao diện Đa vai trò&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Sinh viên · Giảng viên · Admin&lt;/span&gt;&lt;br&gt;Bản đồ kỹ năng (DAG)&lt;br&gt;Phòng thi (Lưu nháp F5)&lt;br&gt;Chat AI (SSE Streaming)&lt;br&gt;Dashboard Phân tích" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="48" y="145" width="224" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_idem" value="&lt;b&gt;Idempotency &amp; Retry&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Axios Interceptor&lt;/span&gt;&lt;br&gt;Sinh X-Idempotency-Key (UUID)&lt;br&gt;Cho startExam &amp; submitExam&lt;br&gt;Tự Silent Refresh khi 401" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="48" y="330" width="224" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_sse" value="&lt;b&gt;AI Chat Client&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Fetch SSE + Citations&lt;/span&gt;&lt;br&gt;Nhận token thời gian thực&lt;br&gt;Hiển thị trích dẫn trang PDF" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8B5CF6;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="48" y="495" width="224" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="fe_note" value="&lt;b&gt;Mục tiêu Chịu tải&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;500–2.000+ CCU&lt;/span&gt;&lt;br&gt;Chống double-click thi&lt;br&gt;Không nghẽn pool khi nộp bài&lt;br&gt;Dashboard đọc O(1)&lt;br&gt;AI không treo khi LLM chậm" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="48" y="660" width="224" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_be" value="&lt;b&gt;CORE API &amp; ĐỒNG THỜI (be-learning)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Spring Boot 3.3.5 · Java 21&lt;/span&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="360" y="92" width="460" height="444" as="geometry" />
+        </mxCell>
+        <mxCell id="be_guard" value="&lt;b&gt;Tầng Bảo vệ: Rate Limiter &amp; Idempotency&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Redis Sliding Window · IdempotencyFilter&lt;/span&gt;&lt;br&gt;Giới hạn login / AI · Trả kết quả cũ nếu retry" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="380" y="132" width="420" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="be_oltp" value="&lt;b&gt;Luồng Ghi (OLTP)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Primary DataSource&lt;/span&gt;&lt;br&gt;startExam + Idempotency&lt;br&gt;submitExam (chấm nhanh)&lt;br&gt;LearningProgress Upsert&lt;br&gt;@Version Optimistic Lock" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="380" y="234" width="202" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="be_read" value="&lt;b&gt;Luồng Đọc (Read-Only)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Cache + Read Replica&lt;/span&gt;&lt;br&gt;Đề thi &amp; Đề cương (Cache)&lt;br&gt;Đồ thị kỹ năng (Cache)&lt;br&gt;Analytics Summary O(1)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34D399;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="598" y="234" width="202" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="be_outbox" value="&lt;b&gt;Transactional Outbox &amp; Relay&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;outbox_events -&gt; Redis Streams&lt;/span&gt;&lt;br&gt;Ghi ExamSubmittedEvent cùng transaction nộp bài&lt;br&gt;OutboxRelayScheduler đẩy sự kiện bất đồng bộ (At-Least-Once)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="380" y="386" width="420" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_ai" value="&lt;b&gt;TRỢ GIẢNG AI CHỊU LỖI (ai-learning)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;FastAPI · Python 3.x&lt;/span&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F5F3FF;strokeColor=#8B5CF6;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="360" y="568" width="460" height="409" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_guard" value="&lt;b&gt;Rate Limit · Response Cache · Bulkhead&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Redis Cache + asyncio.Semaphore&lt;/span&gt;&lt;br&gt;Trả ngay câu hỏi trùng từ Cache · Giới hạn luồng LLM" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="380" y="618" width="420" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_cb" value="&lt;b&gt;Circuit Breaker&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Fault Tolerance&lt;/span&gt;&lt;br&gt;Mở mạch khi LLM lỗi liên tiếp&lt;br&gt;Chuyển ngay sang Fallback" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="380" y="722" width="202" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_rag" value="&lt;b&gt;RAG &amp; SSE Stream&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Hybrid Search + Citations&lt;/span&gt;&lt;br&gt;Dense + Lexical Top-K&lt;br&gt;Stream token + trích dẫn PDF" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A78BFA;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="598" y="722" width="202" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_worker" value="&lt;b&gt;Ingestion Worker Tách Riêng&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Background PDF Chunking &amp; Embedding&lt;/span&gt;&lt;br&gt;Xử lý PDF ngoài luồng web API để không ảnh hưởng Tail Latency" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="380" y="856" width="420" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_mid" value="&lt;b&gt;CACHE &amp; EVENT STREAM&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Redis 7 · Consumers&lt;/span&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#FFFBEB;strokeColor=#F59E0B;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="900" y="92" width="340" height="895" as="geometry" />
+        </mxCell>
+        <mxCell id="db_redis" value="&lt;b&gt;Redis 7&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Cache · Rate Limit · Idempotency&lt;/span&gt;&lt;br&gt;exam:paper / course:outline&lt;br&gt;analytics:* / ai:answer:*&lt;br&gt;Token Bucket &amp; Retry Keys" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="930" y="140" width="280" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" value="&lt;b&gt;Event Stream Broker&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Redis Streams (stream:exam-events)&lt;/span&gt;&lt;br&gt;Consumer Group · Retry · DLQ&lt;br&gt;Tách biệt OLTP và Derived Data" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="925" y="365" width="290" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mastery" value="&lt;b&gt;Consumer 1: Mastery Updater&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Idempotent (processed_events)&lt;/span&gt;&lt;br&gt;Tính lại mastery_score&lt;br&gt;Ghi bảng knowledge_node_mastery" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="925" y="520" width="290" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ana" value="&lt;b&gt;Consumer 2: Analytics Materializer&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Derived Projection Builder&lt;/span&gt;&lt;br&gt;Cập nhật course_analytics_summary&lt;br&gt;Cập nhật exam_analytics_summary&lt;br&gt;Xóa cache analytics liên quan" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11.5;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="925" y="682" width="290" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_llm" value="&lt;b&gt;Cloud LLM (Gemini / OpenAI)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;HTTPS + API Key&lt;/span&gt;&lt;br&gt;Bảo vệ bởi Bulkhead &amp; Circuit Breaker" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B91C1C;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=12;fontColor=#7F1D1D;" vertex="1" parent="1">
+          <mxGeometry x="925" y="848" width="290" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_db" value="&lt;b&gt;LƯU TRỮ BỀN VỮNG&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;MySQL · Vector DB&lt;/span&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;fontFamily=Segoe UI;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="92" width="300" height="895" as="geometry" />
+        </mxCell>
+        <mxCell id="db_primary" value="&lt;b&gt;MySQL 8.0 Primary&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Write Authority (OLTP)&lt;/span&gt;&lt;br&gt;21 bảng nghiệp vụ&lt;br&gt;+ outbox_events&lt;br&gt;+ idempotency_records&lt;br&gt;+ processed_events&lt;br&gt;+ summary tables (Derived)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1338" y="140" width="244" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="db_replica" value="&lt;b&gt;MySQL Read Replica&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;Read-Only Queries (OLAP)&lt;/span&gt;&lt;br&gt;Phục vụ Analytics &amp; Read&lt;br&gt;Tách tải khỏi Primary&lt;br&gt;(Replication Binlog)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#0C4A6E;" vertex="1" parent="1">
+          <mxGeometry x="1338" y="395" width="244" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="db_vec" value="&lt;b&gt;Vector Store Server&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;ChromaDB / Qdrant&lt;/span&gt;&lt;br&gt;Tách khỏi process API&lt;br&gt;Hỗ trợ scale nhiều AI node" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#5B21B6;" vertex="1" parent="1">
+          <mxGeometry x="1338" y="610" width="244" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="fs_pdf" value="&lt;b&gt;Kho Học liệu PDF&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:11px;color:#475569'&gt;materials/ + Manifest&lt;/span&gt;&lt;br&gt;Đọc bởi Ingestion Worker" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=12;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="1338" y="805" width="244" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" value="REST + JWT&#10;Idempotency-Key" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#047857;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="fe_app" target="be_guard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="315" y="222" />
+              <mxPoint x="315" y="173" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_13" value="SSE Stream" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="fe_sse" target="ai_guard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="315" y="557" />
+              <mxPoint x="315" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_14" value="Cache / RateLimit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="be_guard" target="db_redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_15" value="Publish Event" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#B45309;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="be_outbox" target="broker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="448" />
+              <mxPoint x="860" y="422" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#B45309;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="broker" target="c_mastery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#B45309;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c_mastery" target="c_ana">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_18" value="Write TX" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#047857;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="be_oltp" target="db_primary">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="481" y="74" />
+              <mxPoint x="1272" y="74" />
+              <mxPoint x="1272" y="213" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_19" value="Read-Only" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#0369A1;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="be_read" target="db_replica">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="339" />
+              <mxPoint x="845" y="344" />
+              <mxPoint x="1272" y="344" />
+              <mxPoint x="1272" y="477" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" value="Binlog Sync" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#475569;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="db_primary" target="db_replica">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_21" value="Async Write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#059669;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c_mastery" target="db_primary">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1255" y="565" />
+              <mxPoint x="1255" y="291" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#059669;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c_ana" target="db_primary">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1255" y="735" />
+              <mxPoint x="1255" y="318" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_23" value="AI Cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#DC2626;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ai_guard" target="db_redis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="855" y="660" />
+              <mxPoint x="855" y="271" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_24" value="HTTPS (Guarded)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#B91C1C;strokeWidth=1.6;dashed=1;dashPattern=6 4;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ai_cb" target="ext_llm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="481" y="848" />
+              <mxPoint x="875" y="848" />
+              <mxPoint x="875" y="902" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_25" value="Top-K" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeColor=#6D28D9;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ai_rag" target="db_vec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="779" />
+              <mxPoint x="870" y="672" />
+              <mxPoint x="1338" y="672" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_26" value="Read PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=classic;strokeColor=#475569;strokeWidth=1.6;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ai_worker" target="fs_pdf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="905" />
+              <mxPoint x="870" y="828" />
+              <mxPoint x="1275" y="828" />
+              <mxPoint x="1275" y="870" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

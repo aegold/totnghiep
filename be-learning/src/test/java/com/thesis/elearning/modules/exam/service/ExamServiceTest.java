@@ -94,7 +94,7 @@ class ExamServiceTest {
                         new ObjectMapper());
         mapper = new ObjectMapper();
 
-        when(userRepository.findById(STUDENT_ID))
+        when(userRepository.findByIdForUpdate(STUDENT_ID))
                 .thenReturn(Optional.of(User.builder().userId(STUDENT_ID).fullName("SV").build()));
         when(submissionRepository.save(any(ExamSubmission.class)))
                 .thenAnswer(

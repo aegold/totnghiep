@@ -51,6 +51,12 @@ export const buildSubmissionPayload = (
   submittedAt: new Date().toISOString(),
 });
 
+/** Generates a client idempotency key for safe retries on start/submit. */
+const createIdempotencyKey = (): string =>
+  typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
 export const examApi = {
   /**
    * Opens (or resumes) an attempt.
@@ -59,9 +65,11 @@ export const examApi = {
    * returns that attempt rather than starting a second one, so a reconnect after
    * a dropped connection does not consume a second sitting.
    */
-  async startExam(examId: number): Promise<ExamSession> {
+  async startExam(examId: number, idempotencyKey?: string): Promise<ExamSession> {
     if (!USE_MOCKS) {
-      return http.post<ExamSession>(EXAM_ENDPOINTS.start(examId));
+      return http.post<ExamSession>(EXAM_ENDPOINTS.start(examId), undefined, {
+        headers: { 'X-Idempotency-Key': idempotencyKey ?? createIdempotencyKey() },
+      });
     }
 
     await delay(MOCK_LATENCY_MS);
@@ -92,10 +100,16 @@ export const examApi = {
    * @param examId   the paper, which is what the submit route is keyed on.
    * @param request  the body; `submissionId` inside it identifies the attempt.
    */
-  async submitExam(examId: number, request: SubmitExamRequest): Promise<SubmitExamResult> {
+  async submitExam(
+    examId: number,
+    request: SubmitExamRequest,
+    idempotencyKey?: string,
+  ): Promise<SubmitExamResult> {
     if (!USE_MOCKS) {
       try {
-        return await http.post<SubmitExamResult>(EXAM_ENDPOINTS.submit(examId), request);
+        return await http.post<SubmitExamResult>(EXAM_ENDPOINTS.submit(examId), request, {
+          headers: { 'X-Idempotency-Key': idempotencyKey ?? createIdempotencyKey() },
+        });
       } catch (error: unknown) {
         if (error instanceof ApiError && error.status === 409) {
           // Already graded server-side. The mark sheet exists; the duplicate

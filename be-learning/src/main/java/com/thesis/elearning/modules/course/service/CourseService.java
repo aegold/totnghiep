@@ -2,6 +2,7 @@ package com.thesis.elearning.modules.course.service;
 
 import com.thesis.elearning.common.exception.AppException;
 import com.thesis.elearning.common.exception.ErrorCode;
+import com.thesis.elearning.config.cache.CacheNames;
 import com.thesis.elearning.modules.auth.entity.User;
 import com.thesis.elearning.modules.auth.repository.UserRepository;
 import com.thesis.elearning.modules.course.dto.CreateCourseRequest;
@@ -22,6 +23,8 @@ import com.thesis.elearning.modules.knowledge.repository.SubjectRepository;
 import com.thesis.elearning.modules.question.domain.ActorContext;
 import java.util.List;
 import java.util.Objects;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -100,6 +103,7 @@ public class CourseService {
      * student enrolled in any other course referencing the same nodes.
      */
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.COURSE_OUTLINE, key = "#courseId")
     public void softDelete(final Long courseId, final ActorContext actor) {
         final Course course = requireCourse(courseId);
         assertOwned(course, actor);
@@ -114,6 +118,7 @@ public class CourseService {
      * join across chapters, lessons and materials would trigger.
      */
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = CacheNames.COURSE_OUTLINE, key = "#courseId")
     public CourseOutlineDto outline(final Long courseId) {
         return toOutlineDto(requireCourse(courseId));
     }

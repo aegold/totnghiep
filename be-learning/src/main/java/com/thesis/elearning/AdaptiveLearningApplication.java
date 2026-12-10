@@ -4,6 +4,7 @@ import com.thesis.elearning.config.properties.JwtProperties;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * Entry point for the Adaptive Learning core API.
@@ -13,6 +14,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
  * targets. Changing either side independently will silently break every call.
  */
 @SpringBootApplication
+@EnableScheduling
 @EnableConfigurationProperties(JwtProperties.class)
 public class AdaptiveLearningApplication {
 

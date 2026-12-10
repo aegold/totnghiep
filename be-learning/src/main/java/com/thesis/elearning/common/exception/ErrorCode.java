@@ -39,6 +39,16 @@ public enum ErrorCode {
     /** Username or email already taken. */
     DUPLICATE_RESOURCE(HttpStatus.CONFLICT, "Tài khoản đã tồn tại"),
 
+    /** Optimistic locking conflict when two actors modify the same entity concurrently. */
+    CONCURRENT_MODIFICATION(
+            HttpStatus.CONFLICT,
+            "Dữ liệu đã được cập nhật bởi người dùng khác. Vui lòng tải lại trang và thử lại."),
+
+    /** Client exceeded the configured rate limit window. */
+    RATE_LIMIT_EXCEEDED(
+            HttpStatus.TOO_MANY_REQUESTS,
+            "Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút."),
+
     /**
      * Refresh token expired, was revoked, or failed signature validation.
      *

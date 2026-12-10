@@ -2,6 +2,7 @@ import axios, {
   AxiosError,
   AxiosHeaders,
   type AxiosInstance,
+  type AxiosRequestConfig,
   type InternalAxiosRequestConfig,
 } from 'axios';
 
@@ -293,14 +294,14 @@ apiClient.interceptors.response.use(
 /* -------------------------------------------------------------------------- */
 
 export const http = {
-  get: async <T>(url: string, config?: InternalAxiosRequestConfig): Promise<T> => {
+  get: async <T>(url: string, config?: AxiosRequestConfig): Promise<T> => {
     const response = await apiClient.get<ApiEnvelope<T>>(url, config);
     return unwrapEnvelope<T>(response.data);
   },
   post: async <T>(
     url: string,
     data?: unknown,
-    config?: InternalAxiosRequestConfig,
+    config?: AxiosRequestConfig,
   ): Promise<T> => {
     const response = await apiClient.post<ApiEnvelope<T>>(url, data, config);
     return unwrapEnvelope<T>(response.data);
@@ -308,7 +309,7 @@ export const http = {
   put: async <T>(
     url: string,
     data?: unknown,
-    config?: InternalAxiosRequestConfig,
+    config?: AxiosRequestConfig,
   ): Promise<T> => {
     const response = await apiClient.put<ApiEnvelope<T>>(url, data, config);
     return unwrapEnvelope<T>(response.data);
@@ -316,12 +317,12 @@ export const http = {
   patch: async <T>(
     url: string,
     data?: unknown,
-    config?: InternalAxiosRequestConfig,
+    config?: AxiosRequestConfig,
   ): Promise<T> => {
     const response = await apiClient.patch<ApiEnvelope<T>>(url, data, config);
     return unwrapEnvelope<T>(response.data);
   },
-  delete: async <T>(url: string, config?: InternalAxiosRequestConfig): Promise<T> => {
+  delete: async <T>(url: string, config?: AxiosRequestConfig): Promise<T> => {
     const response = await apiClient.delete<ApiEnvelope<T>>(url, config);
     return unwrapEnvelope<T>(response.data);
   },

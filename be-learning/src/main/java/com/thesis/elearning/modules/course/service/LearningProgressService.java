@@ -2,11 +2,9 @@ package com.thesis.elearning.modules.course.service;
 
 import com.thesis.elearning.common.exception.AppException;
 import com.thesis.elearning.common.exception.ErrorCode;
-import com.thesis.elearning.modules.auth.entity.User;
 import com.thesis.elearning.modules.course.dto.UpdateProgressRequest;
 import com.thesis.elearning.modules.course.entity.LearningProgress;
 import com.thesis.elearning.modules.course.entity.LearningProgress.ProgressId;
-import com.thesis.elearning.modules.course.entity.Lesson;
 import com.thesis.elearning.modules.course.repository.LearningProgressRepository;
 import com.thesis.elearning.modules.course.repository.LessonRepository;
 import java.util.List;
@@ -46,39 +44,25 @@ public class LearningProgressService {
     public LearningProgress update(
             final Long studentId, final Long lessonId, final UpdateProgressRequest request) {
 
-        final Lesson lesson =
-                lessonRepository
-                        .findById(lessonId)
-                        .orElseThrow(
-                                () ->
-                                        new AppException(
-                                                ErrorCode.RESOURCE_NOT_FOUND,
-                                                "Không tìm thấy bài học"));
-
-        final ProgressId id = new ProgressId(studentId, lessonId);
-        final LearningProgress progress =
-                progressRepository
-                        .findById(id)
-                        .orElseGet(
-                                () -> {
-                                    final LearningProgress fresh = new LearningProgress();
-                                    fresh.setId(id);
-                                    fresh.setStudent(User.builder().userId(studentId).build());
-                                    fresh.setLesson(lesson);
-                                    fresh.setCompleted(false);
-                                    fresh.setLastWatchedSeconds(0);
-                                    return fresh;
-                                });
-
-        if (request.lastWatchedSeconds() != null) {
-            // Negative positions are meaningless; 0 is the safest floor.
-            progress.setLastWatchedSeconds(Math.max(0, request.lastWatchedSeconds()));
-        }
-        if (request.completed() != null) {
-            progress.setCompleted(request.completed() != 0);
+        if (!lessonRepository.existsById(lessonId)) {
+            throw new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Không tìm thấy bài học");
         }
 
-        return progressRepository.save(progress);
+        final int seconds =
+                request.lastWatchedSeconds() != null
+                        ? Math.max(0, request.lastWatchedSeconds())
+                        : 0;
+        final boolean completed = request.completed() != null && request.completed() != 0;
+
+        progressRepository.upsertMonotonic(studentId, lessonId, completed, seconds);
+
+        return progressRepository
+                .findById(new ProgressId(studentId, lessonId))
+                .orElseThrow(
+                        () ->
+                                new AppException(
+                                        ErrorCode.INTERNAL_SERVER_ERROR,
+                                        "Không thể đọc lại tiến độ vừa cập nhật"));
     }
 
     @Transactional(readOnly = true)

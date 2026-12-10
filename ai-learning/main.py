@@ -10,18 +10,20 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from services import sse
 from services.config import get_settings
-from services.llm import build_provider_chain, stream_answer
+from services.llm import build_provider_chain, default_circuit_breaker, stream_answer
 from services.rag_service import RagService
+from services.resilience import ResponseCache, SlidingWindowRateLimiter
 
 logging.basicConfig(
     level=logging.INFO,
@@ -55,12 +57,20 @@ class ChatRequest(BaseModel):
 
 
 _rag = RagService()
+_response_cache = ResponseCache()
+_rate_limiter = SlidingWindowRateLimiter(
+    limit=int(os.getenv("AI_RATE_LIMIT_PER_MINUTE", "30")),
+    window_seconds=60.0,
+)
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    chunk_count = _rag.ensure_indexed()
-    logger.info("RAG ready with %d chunks", chunk_count)
+    if os.getenv("AI_SKIP_STARTUP_INDEX", "").lower() in ("1", "true", "yes"):
+        logger.info("Skipping in-process indexing (managed by external worker_ingest.py)")
+    else:
+        chunk_count = _rag.ensure_indexed()
+        logger.info("RAG ready with %d chunks", chunk_count)
     yield
 
 
@@ -91,17 +101,67 @@ async def health() -> dict[str, Any]:
         "service": "ai-tutor",
         "chunks": _rag.chunk_count,
         "providers": providers,
+        "cache": _response_cache.stats(),
+        "circuitBreakers": default_circuit_breaker.snapshot(),
     }
 
 
 @app.post("/api/v1/ai/tutor/chat-stream")
-async def chat_stream(request: ChatRequest) -> StreamingResponse:
+async def chat_stream(request: ChatRequest, raw_request: Request) -> Any:
     """Stream a grounded answer as Server-Sent Events.
 
-    The Spring Boot bearer token is accepted but not validated: this service
-    holds no user data and issues no credentials, so it deliberately never
-    answers 401 - doing so would surface in the chat panel as a session error.
+    Protected by a per-client sliding-window rate limiter, a single-turn
+    response cache, and circuit-breaker / bulkhead guards on external LLMs.
     """
+    client_ip = (
+        raw_request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        or (raw_request.client.host if raw_request.client else "unknown")
+    )
+    allowed, remaining, retry_after = _rate_limiter.allow(client_ip)
+    if not allowed:
+        return JSONResponse(
+            status_code=429,
+            content={
+                "success": False,
+                "errorCode": "RATE_LIMIT_EXCEEDED",
+                "message": "Bạn đặt câu hỏi quá nhanh, vui lòng thử lại sau ít giây.",
+            },
+            headers={"Retry-After": str(retry_after)},
+        )
+
+    cacheable = len(request.history) == 0
+    cache_key = (
+        ResponseCache.make_key(
+            request.courseId, request.message, request.selectedText, _rag.chunk_count
+        )
+        if cacheable
+        else None
+    )
+    cached = _response_cache.get(cache_key) if cache_key else None
+    if cached is not None:
+        async def cached_event_source() -> AsyncIterator[str]:
+            for source in cached.citations:
+                yield sse.citation(source)
+            # Replay cached answer in small deltas so SSE clients render smoothly.
+            step = 24
+            for i in range(0, len(cached.text), step):
+                yield sse.token(cached.text[i : i + step])
+            if cached.citations:
+                yield sse.sources(cached.citations)
+            yield sse.done()
+
+        return StreamingResponse(
+            cached_event_source(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
+                "X-Cache": "HIT",
+                "X-RateLimit-Remaining": str(remaining),
+            },
+        )
+
     chunks = _rag.retrieve(
         request.message, request.selectedText
     )
@@ -121,6 +181,7 @@ async def chat_stream(request: ChatRequest) -> StreamingResponse:
         for source in citations:
             yield sse.citation(source)
 
+        collected: list[str] = []
         last_beat = asyncio.get_event_loop().time()
         try:
             generator = stream_answer(
@@ -142,12 +203,16 @@ async def chat_stream(request: ChatRequest) -> StreamingResponse:
                     yield sse.keepalive()
                     last_beat = now
                 if piece:
+                    collected.append(piece)
                     yield sse.token(piece)
         except Exception as exc:  # pragma: no cover - defensive
             logger.exception("Stream failed: %s", exc)
             yield sse.error(
                 "Trợ giảng AI gặp sự cố khi xử lý câu hỏi. Vui lòng thử lại."
             )
+        else:
+            if cache_key and collected:
+                _response_cache.put(cache_key, "".join(collected), citations)
 
         if citations:
             yield sse.sources(citations)
@@ -158,6 +223,8 @@ async def chat_stream(request: ChatRequest) -> StreamingResponse:
         media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
+            "X-Cache": "MISS",
+            "X-RateLimit-Remaining": str(remaining),
             "Connection": "keep-alive",
             # Without this, nginx-style proxies may buffer the whole stream and
             # the UI would appear to hang until generation completed.

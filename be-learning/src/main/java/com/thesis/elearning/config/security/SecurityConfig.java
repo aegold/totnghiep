@@ -1,5 +1,6 @@
 package com.thesis.elearning.config.security;
 
+import com.thesis.elearning.config.ratelimit.RateLimitFilter;
 import com.thesis.elearning.modules.auth.security.DatabaseUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -52,6 +53,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final RateLimitFilter rateLimitFilter;
     private final DatabaseUserDetailsService userDetailsService;
     private final PasswordEncoder passwordEncoder;
     private final CustomAuthenticationEntryPoint authenticationEntryPoint;
@@ -59,11 +61,13 @@ public class SecurityConfig {
 
     public SecurityConfig(
             final JwtAuthenticationFilter jwtAuthenticationFilter,
+            final RateLimitFilter rateLimitFilter,
             final DatabaseUserDetailsService userDetailsService,
             final PasswordEncoder passwordEncoder,
             final CustomAuthenticationEntryPoint authenticationEntryPoint,
             final CustomAccessDeniedHandler accessDeniedHandler) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+        this.rateLimitFilter = rateLimitFilter;
         this.userDetailsService = userDetailsService;
         this.passwordEncoder = passwordEncoder;
         this.authenticationEntryPoint = authenticationEntryPoint;
@@ -155,6 +159,7 @@ public class SecurityConfig {
                                 .anyRequest()
                                 .authenticated())
                 .authenticationProvider(authenticationProvider())
+                .addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(
                         jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(

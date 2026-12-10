@@ -74,6 +74,19 @@ spring:
       enabled: false
 
 app:
+  cache:
+    redis:
+      enabled: ${APP_REDIS_ENABLED:false}
+  rate-limit:
+    enabled: ${APP_RATE_LIMIT_ENABLED:true}
+    login-per-minute: ${APP_RATE_LIMIT_LOGIN:20}
+  datasource:
+    replica:
+      enabled: ${APP_REPLICA_ENABLED:false}
+      url: ${DB_REPLICA_URL:jdbc:mysql://localhost:3306/adaptive_learning_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+      username: ${DB_REPLICA_USERNAME:${DB_USERNAME:root}}
+      password: ${DB_REPLICA_PASSWORD:${DB_PASSWORD:123}}
+      driver-class-name: com.mysql.cj.jdbc.Driver
   seed:
     # Loads the demonstration course on an empty database. Disabled under the
     # `test` profile so it cannot contaminate suites that count what they find.
@@ -107,6 +120,7 @@ app:
       - Origin
       - X-Requested-With
       - X-Correlation-Id
+      - X-Idempotency-Key
     exposed-headers:
       - X-Correlation-Id
     allow-credentials: true
@@ -126,6 +140,9 @@ management:
     web:
       exposure:
         include: health,info
+  health:
+    redis:
+      enabled: ${APP_REDIS_ENABLED:false}
   endpoint:
     health:
       show-details: never

@@ -2,6 +2,7 @@ package com.thesis.elearning.modules.course.service;
 
 import com.thesis.elearning.common.exception.AppException;
 import com.thesis.elearning.common.exception.ErrorCode;
+import com.thesis.elearning.config.cache.CacheNames;
 import com.thesis.elearning.modules.course.dto.CourseOutlineDto.LessonDto;
 import com.thesis.elearning.modules.course.dto.CourseOutlineDto.MaterialDto;
 import com.thesis.elearning.modules.course.entity.Chapter;
@@ -14,6 +15,7 @@ import com.thesis.elearning.modules.course.repository.LessonRepository;
 import com.thesis.elearning.modules.course.repository.MaterialRepository;
 import com.thesis.elearning.modules.question.domain.ActorContext;
 import java.util.List;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,6 +42,7 @@ public class LessonService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.COURSE_OUTLINE, key = "#courseId")
     public Chapter createChapter(
             final Long courseId,
             final String title,
@@ -64,6 +67,7 @@ public class LessonService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.COURSE_OUTLINE, allEntries = true)
     public LessonDto createLesson(
             final Long chapterId,
             final String title,
@@ -92,6 +96,7 @@ public class LessonService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.COURSE_OUTLINE, allEntries = true)
     public MaterialDto createMaterial(
             final Long lessonId,
             final String materialType,

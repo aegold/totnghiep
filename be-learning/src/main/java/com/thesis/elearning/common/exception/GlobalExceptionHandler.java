@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
@@ -131,6 +132,17 @@ public class GlobalExceptionHandler {
                         ErrorCode.VALIDATION_FAILED.defaultMessage(),
                         ErrorCode.VALIDATION_FAILED.code(),
                         fieldErrors));
+    }
+
+    /** Optimistic locking failure: two writers raced on the same versioned entity. */
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    public ResponseEntity<ApiResponse<Void>> handleOptimisticLock(
+            final ObjectOptimisticLockingFailureException ex) {
+        log.warn("Optimistic lock conflict on {}: {}", ex.getPersistentClassName(), ex.getIdentifier());
+        return ResponseEntity.status(ErrorCode.CONCURRENT_MODIFICATION.httpStatus())
+                .body(ApiResponse.error(
+                        ErrorCode.CONCURRENT_MODIFICATION.defaultMessage(),
+                        ErrorCode.CONCURRENT_MODIFICATION.code()));
     }
 
     /** Authenticated principal lacks the required authority. */

@@ -4,6 +4,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.thesis.elearning.common.exception.AppException;
 import com.thesis.elearning.common.exception.ErrorCode;
+import com.thesis.elearning.common.outbox.ExamSubmittedEvent;
+import com.thesis.elearning.common.outbox.OutboxService;
+import com.thesis.elearning.config.cache.CacheNames;
 import com.thesis.elearning.modules.auth.entity.User;
 import com.thesis.elearning.modules.auth.repository.UserRepository;
 import com.thesis.elearning.modules.exam.dto.ClockSyncResponse;
@@ -37,6 +40,9 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -85,6 +91,10 @@ public class ExamService {
     private final GradingStrategyFactory strategyFactory;
     private final ObjectMapper objectMapper;
 
+    /** Optional transactional outbox writer; injected by Spring, null in isolated unit tests. */
+    @Autowired(required = false)
+    private OutboxService outboxService;
+
     /** Scale the {@code decimal(4,2)} mark columns hold. */
     private static final int SCORE_SCALE = 2;
 
@@ -120,6 +130,17 @@ public class ExamService {
                     ErrorCode.FORBIDDEN, "Bài thi chưa được công bố nên bạn chưa thể làm bài.");
         }
 
+        // Lock per-student row so double-click / concurrent starts by the same student serialize
+        // without creating a shared bottleneck on the Exam row.
+        final User student =
+                userRepository
+                        .findByIdForUpdate(studentId)
+                        .orElseThrow(
+                                () ->
+                                        new AppException(
+                                                ErrorCode.RESOURCE_NOT_FOUND,
+                                                "Không tìm thấy tài khoản học sinh."));
+
         final Optional<ExamSubmission> inFlight =
                 submissionRepository
                         .findFirstByExamExamIdAndStudentUserIdAndSubmittedAtIsNullOrderBySubmissionIdDesc(
@@ -134,15 +155,6 @@ public class ExamService {
                     ErrorCode.BAD_REQUEST,
                     "Bạn đã sử dụng hết số lần làm bài được phép của bài thi này.");
         }
-
-        final User student =
-                userRepository
-                        .findById(studentId)
-                        .orElseThrow(
-                                () ->
-                                        new AppException(
-                                                ErrorCode.RESOURCE_NOT_FOUND,
-                                                "Không tìm thấy tài khoản học sinh."));
 
         final ExamSubmission submission =
                 submissionRepository.save(
@@ -173,6 +185,11 @@ public class ExamService {
      * @param studentId    the caller, verified against the attempt's owner.
      */
     @Transactional
+    @Caching(
+            evict = {
+                @CacheEvict(cacheNames = CacheNames.EXAM_ANALYTICS, allEntries = true),
+                @CacheEvict(cacheNames = CacheNames.COURSE_ANALYTICS, allEntries = true)
+            })
     public ExamResultResponse submitExam(
             final Long submissionId, final SubmitExamRequest request, final Long studentId) {
 
@@ -298,13 +315,28 @@ public class ExamService {
 
         final BigDecimal totalScore = earnedTotal.setScale(SCORE_SCALE, RoundingMode.HALF_UP);
         final BigDecimal maxScore = maxTotal.setScale(SCORE_SCALE, RoundingMode.HALF_UP);
+        final int pct = percentage(totalScore, maxScore);
+
+        if (outboxService != null) {
+            outboxService.enqueueExamSubmitted(
+                    new ExamSubmittedEvent(
+                            submission.getSubmissionId(),
+                            exam.getExamId(),
+                            exam.getCourse().getCourseId(),
+                            studentId,
+                            totalScore,
+                            maxScore,
+                            pct,
+                            late,
+                            now));
+        }
 
         return new ExamResultResponse(
                 submission.getSubmissionId(),
                 exam.getExamId(),
                 totalScore,
                 maxScore,
-                percentage(totalScore, maxScore),
+                pct,
                 answered,
                 paper.size(),
                 fullyCorrect,

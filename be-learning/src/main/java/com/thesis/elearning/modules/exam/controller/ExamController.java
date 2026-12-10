@@ -3,6 +3,7 @@ package com.thesis.elearning.modules.exam.controller;
 import com.thesis.elearning.common.dto.ApiResponse;
 import com.thesis.elearning.common.exception.AppException;
 import com.thesis.elearning.common.exception.ErrorCode;
+import com.thesis.elearning.common.idempotency.IdempotencyService;
 import com.thesis.elearning.modules.exam.dto.ClockSyncResponse;
 import com.thesis.elearning.modules.exam.dto.ExamResultResponse;
 import com.thesis.elearning.modules.exam.dto.ExamSessionResponse;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -50,6 +52,7 @@ public class ExamController {
 
     private final ExamService examService;
     private final ExamRepository examRepository;
+    private final IdempotencyService idempotencyService;
 
     /** Papers currently open to students. */
     @GetMapping({"/student/exams", "/exam-runs"})
@@ -76,12 +79,22 @@ public class ExamController {
      */
     @PostMapping({"/student/exams/{examId}/start", "/exam-runs/{examId}/start"})
     public ResponseEntity<ApiResponse<ExamSessionResponse>> start(
-            @PathVariable final Long examId, final Principal principal) {
+            @PathVariable final Long examId,
+            @RequestHeader(value = "X-Idempotency-Key", required = false) final String idempotencyKey,
+            final Principal principal) {
+        final Long userId = actorId(principal);
+        final String endpoint = "POST:/exams/" + examId + "/start";
+        final var cached =
+                idempotencyService.find(idempotencyKey, userId, endpoint, ExamSessionResponse.class);
+        if (cached.isPresent()) {
+            return ResponseEntity.status(cached.get().httpStatus())
+                    .body(ApiResponse.success(cached.get().body(), "Bắt đầu làm bài thành công"));
+        }
+
+        final ExamSessionResponse session = examService.startExam(examId, userId);
+        idempotencyService.save(idempotencyKey, userId, endpoint, HttpStatus.CREATED.value(), session);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(
-                        ApiResponse.success(
-                                examService.startExam(examId, actorId(principal)),
-                                "Bắt đầu làm bài thành công"));
+                .body(ApiResponse.success(session, "Bắt đầu làm bài thành công"));
     }
 
     /**
@@ -95,17 +108,27 @@ public class ExamController {
     @PostMapping({"/student/exams/{examId}/submit", "/exam-submissions/{examId}/submit"})
     public ApiResponse<ExamResultResponse> submit(
             @PathVariable final Long examId,
+            @RequestHeader(value = "X-Idempotency-Key", required = false) final String idempotencyKey,
             @Valid @RequestBody final SubmitExamRequest request,
             final Principal principal) {
 
+        final Long userId = actorId(principal);
+        final String endpoint = "POST:/exams/" + examId + "/submit:" + request.submissionId();
+        final var cached =
+                idempotencyService.find(idempotencyKey, userId, endpoint, ExamResultResponse.class);
+        if (cached.isPresent()) {
+            return ApiResponse.success(cached.get().body(), "Nộp bài thành công");
+        }
+
         final ExamResultResponse result =
-                examService.submitExam(request.submissionId(), request, actorId(principal));
+                examService.submitExam(request.submissionId(), request, userId);
 
         // The paper named in the path must be the one the attempt belongs to;
         // catching it here gives a clear message instead of grading silently.
         if (!examId.equals(result.examId())) {
             throw AppException.badRequest("Bài thi không khớp với lần thi này.");
         }
+        idempotencyService.save(idempotencyKey, userId, endpoint, HttpStatus.OK.value(), result);
         return ApiResponse.success(result, "Nộp bài thành công");
     }
 

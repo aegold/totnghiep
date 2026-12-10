@@ -2,6 +2,7 @@ package com.thesis.elearning.modules.knowledge.service;
 
 import com.thesis.elearning.common.exception.AppException;
 import com.thesis.elearning.common.exception.ErrorCode;
+import com.thesis.elearning.config.cache.CacheNames;
 import com.thesis.elearning.modules.knowledge.dto.AddPrerequisiteRequest;
 import com.thesis.elearning.modules.knowledge.dto.CreateNodeRequest;
 import com.thesis.elearning.modules.knowledge.dto.KnowledgeNodeDto;
@@ -24,6 +25,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -80,6 +83,7 @@ public class KnowledgeNodeService {
     /* ------------------------------------------------------------------ */
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = CacheNames.KNOWLEDGE_GRAPH, key = "'nodes'")
     public List<KnowledgeNodeDto> findAll() {
         return nodeRepository.findAll().stream().map(this::toDto).toList();
     }
@@ -90,6 +94,7 @@ public class KnowledgeNodeService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.KNOWLEDGE_GRAPH, allEntries = true)
     public KnowledgeNodeDto create(final CreateNodeRequest request) {
         final Subject subject =
                 subjectRepository
@@ -119,6 +124,7 @@ public class KnowledgeNodeService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.KNOWLEDGE_GRAPH, allEntries = true)
     public KnowledgeNodeDto update(final Long nodeId, final CreateNodeRequest request) {
         final KnowledgeNode node = requireNode(nodeId);
 
@@ -169,6 +175,7 @@ public class KnowledgeNodeService {
      * correct and the graph is small enough that the cost is irrelevant.
      */
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.KNOWLEDGE_GRAPH, allEntries = true)
     public KnowledgeNodeDto addPrerequisite(final AddPrerequisiteRequest request) {
         final Long prerequisiteId = request.prerequisiteNodeId();
         final Long dependentId = request.dependentNodeId();
@@ -202,6 +209,7 @@ public class KnowledgeNodeService {
     }
 
     @Transactional
+    @CacheEvict(cacheNames = CacheNames.KNOWLEDGE_GRAPH, allEntries = true)
     public void removePrerequisite(final Long prerequisiteId, final Long dependentId) {
         prerequisiteRepository.deleteById(new PrerequisiteId(prerequisiteId, dependentId));
     }

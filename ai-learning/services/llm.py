@@ -19,8 +19,13 @@ import httpx
 from .config import Settings, get_settings
 from .heuristic import LocalHeuristicStreamer
 from .rag_service import RetrievedChunk
+from .resilience import Bulkhead, CircuitBreaker
 
 logger = logging.getLogger(__name__)
+
+# Module-level resilience guards shared across requests (DDIA Phase 4).
+default_circuit_breaker = CircuitBreaker(failure_threshold=3, recovery_seconds=60.0)
+default_bulkhead = Bulkhead(max_concurrent=20, acquire_timeout=2.0)
 
 SYSTEM_PROMPT = """Bạn là trợ giảng ảo của học phần Mạng máy tính và An toàn hệ thống.
 
@@ -238,21 +243,51 @@ async def stream_answer(
     selected_text: str | None,
     history: list[dict[str, Any]],
     chain: list[Provider],
+    circuit_breaker: CircuitBreaker | None = None,
+    bulkhead: Bulkhead | None = None,
 ) -> AsyncIterator[str]:
     """Yield answer tokens, degrading through the chain on any failure.
 
-    Raises nothing: the local provider is the last link and cannot fail, so a
-    caller streaming this generator always receives a complete answer.
+    External providers are guarded by a CircuitBreaker (fail fast when open) and
+    a Bulkhead (cap concurrent upstream streams). The local provider terminates
+    the chain unconditionally.
     """
+    breaker = circuit_breaker if circuit_breaker is not None else default_circuit_breaker
+    guard = bulkhead if bulkhead is not None else default_bulkhead
+
     for index, provider in enumerate(chain):
+        is_external = provider.name != "local"
+        if is_external and breaker.is_open(provider.name):
+            logger.warning(
+                "Circuit OPEN for provider '%s'; failing fast to next provider.",
+                provider.name,
+            )
+            continue
+
+        acquired = False
+        if is_external:
+            acquired = await guard.acquire()
+            if not acquired:
+                logger.warning(
+                    "Bulkhead saturated for provider '%s'; degrading to next provider.",
+                    provider.name,
+                )
+                continue
+
         emitted = False
         try:
             async for piece in provider.stream(question, chunks, selected_text, history):
                 emitted = True
                 yield piece
+            if is_external:
+                breaker.record_success(provider.name)
             logger.info("Answer served by provider '%s'", provider.name)
             return
         except Exception as exc:
+            if is_external:
+                opened = breaker.record_failure(provider.name)
+                if opened:
+                    logger.warning("Circuit tripped OPEN for provider '%s'", provider.name)
             if emitted:
                 # Switching models now would repeat text already on screen.
                 logger.warning(
@@ -274,5 +309,8 @@ async def stream_answer(
                     "chế độ dự phòng cục bộ.)_"
                 )
                 return
+        finally:
+            if acquired:
+                guard.release()
     # Unreachable in practice: LocalProvider always yields at least once.
     yield ""

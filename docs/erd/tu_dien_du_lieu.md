@@ -1,11 +1,11 @@
 # TỪ ĐIỂN DỮ LIỆU & THIẾT KẾ CƠ SỞ DỮ LIỆU (MYSQL 8.0)
 
 > **Cơ sở dữ liệu:** `adaptive_learning_db` (`InnoDB`, `utf8mb4_unicode_ci`)
-> **Tổng số bảng nghiệp vụ:** **21 bảng**, chia thành 4 phân hệ dữ liệu, khớp trực tiếp với bộ 3 sơ đồ ERD tại `docs/erd/`.
+> **Tổng số bảng:** **25 bảng** (**21 bảng nghiệp vụ** trong bộ ERD + **4 bảng hạ tầng DDIA** từ Flyway `V4` & `V5`).
 
 ---
 
-## 1. Tổng quan 4 phân hệ dữ liệu
+## 1. Tổng quan 5 phân hệ dữ liệu
 
 | Phân hệ | Số bảng | Danh sách bảng |
 | :--- | :---: | :--- |
@@ -13,6 +13,7 @@
 | **2. Khóa học & Học liệu** | 7 | `subjects`, `courses`, `chapters`, `lessons`, `materials`, `learning_progress`, `lesson_knowledge_nodes` |
 | **3. Đồ thị Kiến thức & Ngân hàng Câu hỏi** | 6 | `knowledge_nodes`, `knowledge_prerequisites`, `knowledge_node_mastery`, `difficulty_levels`, `questions`, `question_versions` |
 | **4. Thi trực tuyến & Chấm điểm** | 4 | `exams`, `exam_questions`, `exam_submissions`, `submission_answers` |
+| **5. Độ tin cậy & Dữ liệu dẫn xuất (DDIA `V4`–`V5`)** | 4 | `idempotency_records`, `outbox_events`, `processed_events`, `exam_analytics_summary` |
 
 ---
 
@@ -235,3 +236,55 @@
 | `earned_points` | `DECIMAL(4,2)` | `NN` | `0.00` | Số điểm đạt được sau khi chấm tự động |
 | `is_correct` | `TINYINT(1)` | `NN` | `0` | Kết quả đúng hoàn toàn (`1`) hay sai/chưa đạt (`0`) |
 | `answered_at` | `DATETIME` | `NN` | `CURRENT_TIMESTAMP` | Thời điểm ghi nhận câu trả lời |
+
+---
+
+### Phân hệ 5: Độ tin cậy, Bất đồng bộ & Dữ liệu dẫn xuất (DDIA `V4` & `V5`)
+
+> **Ghi chú mở rộng (`V4`):** 3 bảng `courses`, `questions`, `exams` được bổ sung thêm cột `version BIGINT NOT NULL DEFAULT 0` để hỗ trợ **Optimistic Locking (`@Version`)** chống ghi đè mất dữ liệu khi đồng biên soạn.
+
+#### 2.22. Bảng `idempotency_records` (Lưu vết lũy đẳng cho retry an toàn)
+| Cột | Kiểu dữ liệu | Ràng buộc | Mặc định | Mô tả |
+| :--- | :--- | :--- | :--- | :--- |
+| `record_id` | `BIGINT` | `PK`, `AI`, `NN` | — | Mã định danh bản ghi |
+| `idempotency_key` | `VARCHAR(100)` | `UQ (key, user_id, endpoint)`, `NN` | — | Khóa UUID do client gửi qua `X-Idempotency-Key` |
+| `user_id` | `BIGINT` | `UQ`, `NN` | — | Người dùng thực hiện yêu cầu |
+| `endpoint` | `VARCHAR(120)` | `UQ`, `NN` | — | Đường dẫn & định danh thao tác (`start`, `submit`) |
+| `http_status` | `INT` | `NN` | — | Mã trạng thái HTTP đã trả về |
+| `response_body` | `LONGTEXT` | `NN` | — | Nội dung JSON phản hồi gốc để phát lại khi retry |
+| `created_at` | `DATETIME` | `NN` | `CURRENT_TIMESTAMP` | Thời điểm lưu |
+| `expires_at` | `DATETIME` | `NN`, `IDX` | — | Thời điểm hết hạn bản ghi (24 giờ) |
+
+#### 2.23. Bảng `outbox_events` (Hộp thư đi giao dịch — Transactional Outbox)
+| Cột | Kiểu dữ liệu | Ràng buộc | Mặc định | Mô tả |
+| :--- | :--- | :--- | :--- | :--- |
+| `event_id` | `BIGINT` | `PK`, `AI`, `NN` | — | Mã sự kiện tăng tiến |
+| `aggregate_type` | `VARCHAR(50)` | `NN` | — | Loại thực thể phát sinh (`EXAM_SUBMISSION`) |
+| `aggregate_id` | `BIGINT` | `NN` | — | Mã thực thể (`submission_id`) |
+| `event_type` | `VARCHAR(80)` | `NN` | — | Tên sự kiện (`EXAM_SUBMITTED`) |
+| `payload` | `LONGTEXT` | `NN` | — | Dữ liệu sự kiện JSON |
+| `status` | `VARCHAR(20)` | `NN`, `IDX (status, created_at)` | `'PENDING'` | Trạng thái đẩy (`PENDING`, `PUBLISHED`, `FAILED`) |
+| `retry_count` | `INT` | `NN` | `0` | Số lần thử lại khi đẩy sự kiện lỗi |
+| `created_at` | `DATETIME` | `NN` | `CURRENT_TIMESTAMP` | Thời điểm phát sinh trong transaction |
+| `published_at` | `DATETIME` | `NULL` | `NULL` | Thời điểm relay thành công |
+
+#### 2.24. Bảng `processed_events` (Sổ cái chống xử lý trùng cho Consumer)
+| Cột | Kiểu dữ liệu | Ràng buộc | Mặc định | Mô tả |
+| :--- | :--- | :--- | :--- | :--- |
+| `consumer_name` | `VARCHAR(80)` | `PK`, `NN` | — | Tên consumer xử lý (`analytics-projection`) |
+| `event_id` | `BIGINT` | `PK`, `NN` | — | Mã sự kiện đã xử lý |
+| `processed_at` | `DATETIME` | `NN` | `CURRENT_TIMESTAMP` | Thời điểm xử lý thành công |
+
+#### 2.25. Bảng `exam_analytics_summary` (Bảng tổng hợp vật hóa đọc O(1))
+| Cột | Kiểu dữ liệu | Ràng buộc | Mặc định | Mô tả |
+| :--- | :--- | :--- | :--- | :--- |
+| `exam_id` | `BIGINT` | `PK`, `NN` | — | Mã bài thi |
+| `course_id` | `BIGINT` | `IDX`, `NN` | — | Mã khóa học |
+| `submission_count` | `INT` | `NN` | `0` | Tổng số lượt nộp bài đã tổng hợp |
+| `total_score_sum` | `DECIMAL(12,2)` | `NN` | `0.00` | Tổng điểm đạt được tích lũy |
+| `max_score_sum` | `DECIMAL(12,2)` | `NN` | `0.00` | Tổng điểm tối đa tích lũy |
+| `bucket_fail` | `INT` | `NN` | `0` | Số bài thuộc nhóm Yếu / Kém (`< 40%`) |
+| `bucket_average` | `INT` | `NN` | `0` | Số bài thuộc nhóm Trung bình (`40–59.99%`) |
+| `bucket_good` | `INT` | `NN` | `0` | Số bài thuộc nhóm Khá (`60–79.99%`) |
+| `bucket_excellent` | `INT` | `NN` | `0` | Số bài thuộc nhóm Giỏi / Xuất sắc (`>= 80%`) |
+| `updated_at` | `DATETIME` | `NN` | `CURRENT_TIMESTAMP` | Thời điểm cập nhật gần nhất |

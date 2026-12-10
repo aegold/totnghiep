@@ -1,0 +1,94 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: lms-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: adaptive_learning_db
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-123}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: lms-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  be-learning:
+    build:
+      context: ./be-learning
+    container_name: lms-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/adaptive_learning_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD:-123}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      APP_REDIS_ENABLED: "true"
+      APP_RATE_LIMIT_ENABLED: "true"
+      APP_RATE_LIMIT_LOGIN: "20"
+    ports:
+      - "8080:8080"
+
+  ai-ingest-worker:
+    build:
+      context: ./ai-learning
+    container_name: lms-ai-ingest
+    restart: unless-stopped
+    command: ["python", "worker_ingest.py", "--watch", "30"]
+    volumes:
+      - ./ai-learning/data:/app/data
+      - ai_chroma:/app/chroma_db
+
+  ai-learning:
+    build:
+      context: ./ai-learning
+    container_name: lms-ai-tutor
+    restart: unless-stopped
+    depends_on:
+      - ai-ingest-worker
+    environment:
+      AI_SKIP_STARTUP_INDEX: "true"
+      AI_RATE_LIMIT_PER_MINUTE: "60"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - ./ai-learning/data:/app/data
+      - ai_chroma:/app/chroma_db
+    ports:
+      - "8000:8000"
+
+  fe-learning:
+    build:
+      context: ./fe-learning
+    container_name: lms-frontend
+    restart: unless-stopped
+    depends_on:
+      - be-learning
+      - ai-learning
+    ports:
+      - "5173:80"
+
+volumes:
+  mysql_data:
+  ai_chroma:

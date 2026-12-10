@@ -1,0 +1,10 @@
+# Logs & temporary files
+*.log
+*.err.log
+*.tmp.*
+.DS_Store
+Thumbs.db
+
+# Environment secrets
+.env
+*.env.local

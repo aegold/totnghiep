@@ -14,17 +14,22 @@ import com.thesis.elearning.modules.analytics.dto.ExamAnalyticsResponse;
 import com.thesis.elearning.modules.analytics.dto.QuestionFailureRateDto;
 import com.thesis.elearning.modules.analytics.dto.ScoreDistributionBucketDto;
 import com.thesis.elearning.modules.analytics.dto.WeakKnowledgeNodeDto;
+import com.thesis.elearning.modules.analytics.entity.ExamAnalyticsSummary;
 import com.thesis.elearning.modules.analytics.repository.AnalyticsRepository;
+import com.thesis.elearning.modules.analytics.repository.ExamAnalyticsSummaryRepository;
 import com.thesis.elearning.modules.course.entity.Course;
 import com.thesis.elearning.modules.course.repository.CourseRepository;
 import com.thesis.elearning.modules.exam.entity.Exam;
 import com.thesis.elearning.modules.exam.repository.ExamRepository;
 import com.thesis.elearning.modules.question.domain.ActorContext;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -60,6 +65,10 @@ public class AnalyticsService {
     private final CourseRepository courseRepository;
     private final ExamRepository examRepository;
     private final ObjectMapper objectMapper;
+
+    /** Materialised O(1) summary projection; optional so legacy unit tests stay intact. */
+    @Autowired(required = false)
+    private ExamAnalyticsSummaryRepository summaryRepository;
 
     /* ================================ Course ================================ */
 
@@ -110,13 +119,37 @@ public class AnalyticsService {
         final Exam exam = requireOwnedExam(examId, actor);
         final Course course = exam.getCourse();
 
-        final Object[] summary = firstRow(analyticsRepository.examSummary(examId));
-        final int submissionCount = asInt(summary, 0);
-        if (submissionCount == 0) {
-            // A histogram of nothing would render four zero bars, which reads as
-            // "everyone failed" rather than "no one has sat this yet".
-            throw new AppException(
-                    ErrorCode.BAD_REQUEST, "Không có dữ liệu bài nộp nào để thống kê cho bài thi này.");
+        final Optional<ExamAnalyticsSummary> materialized =
+                summaryRepository == null
+                        ? Optional.empty()
+                        : summaryRepository.findById(examId).filter(s -> s.getSubmissionCount() > 0);
+
+        final int submissionCount;
+        final BigDecimal averageScore;
+        final List<ScoreDistributionBucketDto> buckets;
+
+        if (materialized.isPresent()) {
+            final ExamAnalyticsSummary s = materialized.get();
+            submissionCount = s.getSubmissionCount();
+            averageScore =
+                    s.getMaxScoreSum().compareTo(BigDecimal.ZERO) > 0
+                            ? s.getTotalScoreSum()
+                                    .multiply(BigDecimal.valueOf(100))
+                                    .divide(s.getMaxScoreSum(), 2, RoundingMode.HALF_UP)
+                            : BigDecimal.ZERO;
+            buckets = bucketsFromSummary(s);
+        } else {
+            final Object[] summary = firstRow(analyticsRepository.examSummary(examId));
+            submissionCount = asInt(summary, 0);
+            if (submissionCount == 0) {
+                // A histogram of nothing would render four zero bars, which reads as
+                // "everyone failed" rather than "no one has sat this yet".
+                throw new AppException(
+                        ErrorCode.BAD_REQUEST,
+                        "Không có dữ liệu bài nộp nào để thống kê cho bài thi này.");
+            }
+            averageScore = asBigDecimal(summary, 1);
+            buckets = mapBuckets(examId);
         }
 
         return new ExamAnalyticsResponse(
@@ -125,12 +158,28 @@ public class AnalyticsService {
                 course.getCourseId(),
                 course.getTitle(),
                 submissionCount,
-                asBigDecimal(summary, 1),
-                mapBuckets(examId),
+                averageScore,
+                buckets,
                 mapFailureRates(examId),
                 mapAtRisk(
                         analyticsRepository.atRiskStudentsByExam(
                                 examId, AtRiskRule.SCORE_THRESHOLD, AtRiskRule.TAB_SWITCH_THRESHOLD)));
+    }
+
+    private static List<ScoreDistributionBucketDto> bucketsFromSummary(
+            final ExamAnalyticsSummary s) {
+        final int total = Math.max(1, s.getSubmissionCount());
+        final int[] counts = {
+            s.getBucketFail(), s.getBucketAverage(), s.getBucketGood(), s.getBucketExcellent()
+        };
+        final List<ScoreDistributionBucketDto> result = new ArrayList<>(ScoreBucket.POOL.length);
+        for (int i = 0; i < ScoreBucket.POOL.length; i++) {
+            final int count = counts[i];
+            final BigDecimal share =
+                    BigDecimal.valueOf(count * 100.0 / total).setScale(2, RoundingMode.HALF_UP);
+            result.add(new ScoreDistributionBucketDto(ScoreBucket.ofIndex(i).label(), count, share));
+        }
+        return result;
     }
 
     /* =============================== Ownership ============================== */

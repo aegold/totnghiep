@@ -44,6 +44,7 @@ public class OutboxRelayScheduler {
     }
 
     @Scheduled(fixedDelayString = "${app.outbox.poll-ms:2000}")
+    @Transactional
     public void scheduledRelay() {
         if (!relayEnabled) {
             return;
@@ -59,7 +60,7 @@ public class OutboxRelayScheduler {
     @Transactional
     public int relayPendingBatch() {
         final List<OutboxEvent> pending =
-                outboxEventRepository.findTop50ByStatusOrderByCreatedAtAsc(
+                outboxEventRepository.findTop50WithLockByStatusOrderByCreatedAtAsc(
                         OutboxEvent.STATUS_PENDING);
         int published = 0;
 

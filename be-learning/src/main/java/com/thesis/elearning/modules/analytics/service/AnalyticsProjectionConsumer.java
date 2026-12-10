@@ -82,11 +82,11 @@ public class AnalyticsProjectionConsumer implements OutboxEventHandler {
         summary.setMaxScoreSum(summary.getMaxScoreSum().add(event.maxScore()));
 
         final int pct = event.percentage();
-        if (pct < 50) {
+        if (pct < 40) {
             summary.setBucketFail(summary.getBucketFail() + 1);
-        } else if (pct < 70) {
+        } else if (pct < 60) {
             summary.setBucketAverage(summary.getBucketAverage() + 1);
-        } else if (pct < 85) {
+        } else if (pct < 80) {
             summary.setBucketGood(summary.getBucketGood() + 1);
         } else {
             summary.setBucketExcellent(summary.getBucketExcellent() + 1);

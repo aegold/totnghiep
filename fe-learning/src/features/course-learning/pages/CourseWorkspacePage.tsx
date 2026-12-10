@@ -1,5 +1,5 @@
 import { BookOpen, ChevronRight, FileText, Video } from 'lucide-react';
-import { useCallback, useMemo, useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { useParams } from 'react-router-dom';
 
 import { ChatSidebar } from '@/features/course-learning/ai-tutor/ChatSidebar';
@@ -13,10 +13,41 @@ import {
 import { useSSEChat } from '@/hooks/useSSEChat';
 import type {
   CourseMaterial,
+  CourseOutline,
   MaterialProgress,
   MaterialSelection,
+  MaterialType,
 } from '@/features/course-learning/types';
+import { http } from '@/lib/apiClient';
 import { cn } from '@/lib/utils';
+
+interface BackendCourseOutline {
+  courseId: number;
+  code: string;
+  title: string;
+  term: string;
+  published: boolean;
+  chapters: Array<{
+    chapterId: number;
+    title: string;
+    orderIndex: number;
+    lessons: Array<{
+      lessonId: number;
+      title: string;
+      orderIndex: number;
+      materials: Array<{
+        materialId: number;
+        title: string;
+        materialType: MaterialType;
+        videoUrl?: string | null;
+        documentUrl?: string | null;
+        durationSeconds?: number | null;
+        totalSlides?: number | null;
+        textContent?: string | null;
+      }>;
+    }>;
+  }>;
+}
 
 /** Icon per material type in the outline rail. */
 const TYPE_ICON = {
@@ -35,17 +66,69 @@ const TYPE_ICON = {
 export function CourseWorkspacePage(): ReactElement {
   const params = useParams<{ courseId: string }>();
   const parsedId: number = Number.parseInt(params['courseId'] ?? '1', 10);
+  const targetCourseId: number = Number.isInteger(parsedId) ? parsedId : MOCK_COURSE.courseId;
 
-  const course = useMemo(
-    () => ({
-      ...MOCK_COURSE,
-      courseId: Number.isInteger(parsedId) ? parsedId : MOCK_COURSE.courseId,
-    }),
-    [parsedId],
-  );
-
+  const [course, setCourse] = useState<CourseOutline>(() => ({
+    ...MOCK_COURSE,
+    courseId: targetCourseId,
+  }));
+  const [lessonByMaterial, setLessonByMaterial] = useState<Record<number, number>>({});
   const [activeMaterialId, setActiveMaterialId] = useState<number>(101);
   const [progressMap, setProgressMap] = useState<Record<number, MaterialProgress>>(MOCK_PROGRESS);
+
+  useEffect(() => {
+    let active = true;
+    void http
+      .get<BackendCourseOutline>(`/student/courses/${targetCourseId}/outline`)
+      .then((dto) => {
+        if (!active) return;
+        const lessonMap: Record<number, number> = {};
+        const modules = dto.chapters.map((ch) => {
+          const materials: CourseMaterial[] = ch.lessons.flatMap((lesson) =>
+            lesson.materials.map((m) => {
+              lessonMap[m.materialId] = lesson.lessonId;
+              return {
+                materialId: m.materialId,
+                moduleId: ch.chapterId,
+                title: m.title || lesson.title,
+                materialType: m.materialType,
+                videoUrl: m.videoUrl ?? null,
+                documentUrl: m.documentUrl ?? null,
+                durationSeconds: m.durationSeconds ?? null,
+                totalSlides: m.totalSlides ?? null,
+                textContent: m.textContent ?? null,
+              };
+            }),
+          );
+          return {
+            moduleId: ch.chapterId,
+            title: ch.title,
+            description: '',
+            orderIndex: ch.orderIndex,
+            materials,
+          };
+        });
+        const firstMat = modules.flatMap((m) => m.materials)[0];
+        setLessonByMaterial(lessonMap);
+        setCourse({
+          courseId: dto.courseId,
+          code: dto.code || `COURSE-${dto.courseId}`,
+          title: dto.title,
+          term: dto.term || 'Học kỳ hiện tại',
+          modules,
+        });
+        if (firstMat) {
+          setActiveMaterialId(firstMat.materialId);
+          setProgressMap({});
+        }
+      })
+      .catch(() => {
+        // Offline/mock fallback keeps demo usable when backend has no matching course.
+      });
+    return () => {
+      active = false;
+    };
+  }, [targetCourseId]);
 
   const chat = useSSEChat({ courseId: course.courseId });
 
@@ -57,7 +140,7 @@ export function CourseWorkspacePage(): ReactElement {
     [course, activeMaterialId],
   );
 
-  /** Persists progress; the video player already debounces these calls. */
+  /** Persists progress locally and to the backend atomic upsert endpoint. */
   const handleProgress = useCallback(
     (update: { lastWatchedSeconds: number; percentComplete: number }): void => {
       setProgressMap((current) => ({
@@ -69,8 +152,17 @@ export function CourseWorkspacePage(): ReactElement {
           lastViewedAt: new Date().toISOString(),
         },
       }));
+      const lessonId = lessonByMaterial[activeMaterialId];
+      if (lessonId !== undefined) {
+        void http
+          .post(`/student/lessons/${lessonId}/progress`, {
+            lastWatchedSeconds: Math.max(0, Math.round(update.lastWatchedSeconds)),
+            completed: update.percentComplete >= 0.99 ? 1 : 0,
+          })
+          .catch(() => undefined);
+      }
     },
-    [activeMaterialId],
+    [activeMaterialId, lessonByMaterial],
   );
 
   /** A selection in the material immediately seeds a grounded tutor prompt. */

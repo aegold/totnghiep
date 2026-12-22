@@ -8,3 +8,6 @@ Thumbs.db
 # Environment secrets
 .env
 *.env.local
+
+# All-in-one Linux Docker env (contains secrets)
+deploy/allinone/.env.docker

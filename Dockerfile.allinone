@@ -1,0 +1,113 @@
+# ==============================================================================
+# Stage 1: Build Frontend (React + Vite) with relative /api/v1 URLs
+# ==============================================================================
+FROM node:20-alpine AS fe-build
+WORKDIR /src/fe
+COPY fe-learning/package.json fe-learning/package-lock.json ./
+RUN npm ci
+COPY fe-learning/ ./
+ENV VITE_API_BASE_URL=/api/v1
+ENV VITE_AI_BASE_URL=/api/v1
+RUN npm run build
+
+# ==============================================================================
+# Stage 2: Build Backend (Spring Boot 3 / Java 21)
+# ==============================================================================
+FROM maven:3.9-eclipse-temurin-21-alpine AS be-build
+WORKDIR /src/be
+COPY be-learning/pom.xml ./
+RUN mvn dependency:go-offline -B
+COPY be-learning/src ./src
+RUN mvn package -DskipTests -B
+
+# ==============================================================================
+# Stage 3: All-in-One Runtime Image (MySQL + Redis + Java + Python + Nginx)
+# ==============================================================================
+FROM ubuntu:24.04 AS runtime
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    LANG=C.UTF-8
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    mysql-server \
+    nginx \
+    openjdk-21-jre-headless \
+    python3 \
+    python3-pip \
+    python3-venv \
+    redis-server \
+    supervisor \
+    && rm -rf /var/lib/apt/lists/*
+
+# Setup Python virtualenv for ai-learning
+WORKDIR /app/ai-learning
+COPY ai-learning/requirements.txt ./
+RUN python3 -m venv /opt/ai-venv \
+    && /opt/ai-venv/bin/pip install --no-cache-dir --upgrade pip \
+    && /opt/ai-venv/bin/pip install --no-cache-dir -r requirements.txt
+COPY ai-learning/ ./
+
+# Setup Backend JAR & material uploads
+WORKDIR /app/be-learning
+COPY --from=be-build /src/be/target/adaptive-learning-0.1.0.jar ./app.jar
+COPY be-learning/uploads ./uploads
+
+# Setup Frontend static build & Nginx
+COPY --from=fe-build /src/fe/dist /usr/share/nginx/html
+COPY deploy/allinone/nginx.allinone.conf /etc/nginx/sites-available/default
+
+# Setup Supervisor & Entrypoint
+COPY deploy/allinone/supervisord.conf /etc/supervisor/conf.d/lms.conf
+COPY deploy/allinone/entrypoint.sh /usr/local/bin/lms-entrypoint.sh
+RUN sed -i 's/\r$//' /usr/local/bin/lms-entrypoint.sh \
+    && chmod +x /usr/local/bin/lms-entrypoint.sh \
+    && mkdir -p /data/mysql /data/chromadb /var/log/supervisor /var/run/mysqld \
+    && chown -R mysql:mysql /data/mysql /var/run/mysqld
+
+# Bind MySQL & Redis strictly to 127.0.0.1 inside the container
+RUN sed -i 's/^bind-address.*/bind-address = 127.0.0.1/' /etc/mysql/mysql.conf.d/mysqld.cnf \
+    && sed -i 's/^mysqlx-bind-address.*/mysqlx-bind-address = 127.0.0.1/' /etc/mysql/mysql.conf.d/mysqld.cnf \
+    && sed -i 's|^datadir.*|datadir = /data/mysql|' /etc/mysql/mysql.conf.d/mysqld.cnf
+
+ENV DB_PASSWORD=123 \
+    SPRING_DATASOURCE_URL="jdbc:mysql://127.0.0.1:3306/adaptive_learning_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8" \
+    DB_USERNAME=root \
+    SPRING_DATA_REDIS_HOST=127.0.0.1 \
+    SPRING_DATA_REDIS_PORT=6379 \
+    APP_REDIS_ENABLED=true \
+    APP_RATE_LIMIT_ENABLED=true \
+    APP_RATE_LIMIT_LOGIN=20 \
+    AI_SERVICE_URL=http://127.0.0.1:8000 \
+    CHROMA_PERSIST_DIR=/data/chromadb \
+    AI_SKIP_STARTUP_INDEX=false \
+    OCR_SERVICE_URL=http://100.117.83.71:8005 \
+    LOCAL_LLM_BASE_URL=http://100.108.55.115:8000/v1 \
+    LOCAL_LLM_MODEL=qwen3-30b-a3b
+
+VOLUME ["/data"]
+EXPOSE 80
+
+ENTRYPOINT ["/usr/local/bin/lms-entrypoint.sh"]
+
+# ==============================================================================
+# Stage 4 (Optional): Dev Target with Maven, Node.js 20, Git & Hot-Reload
+# ==============================================================================
+FROM runtime AS dev
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    maven \
+    openjdk-21-jdk-headless \
+    && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY deploy/allinone/nginx.dev.conf /etc/nginx/sites-available/default
+COPY deploy/allinone/supervisord.dev.conf /etc/supervisor/conf.d/lms.conf
+
+ENV LMS_MODE=dev
+WORKDIR /workspace

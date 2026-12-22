@@ -170,3 +170,23 @@ Toàn bộ 4 giai đoạn nâng cấp DDIA đã được cài đặt trực ti�
 - `be-learning` (`mvn package`): **293/293 tests passed**
 - `fe-learning` (`npm run build && npm test`): **172/172 tests passed**
 - `ai-learning` (`pytest`): **101/101 tests passed**
+
+---
+
+## 6. Tính năng Bổ sung Hoàn thiện Hệ thống (12/2026)
+
+1. **AI Exam Importer — Nhập & Biên dịch đề thi từ Word / PDF / Ảnh (`ai-learning` + `be-learning` + `fe-learning`):**
+   - **Trích xuất đa định dạng & OCR (`services/exam_extractor.py`):** Hỗ trợ `.docx` (`python-docx`), `.pdf` văn bản gốc (`PyMuPDF`), ảnh (`.png`, `.jpg`) và PDF bản scan. Tự động phát hiện trang ít văn bản để định tuyến sang dịch vụ **PaddleOCR + VietOCR** (`http://100.117.83.71:8005/v1/ocr`).
+   - **Biên dịch sang cấu trúc đề thi chuẩn (`services/exam_compiler.py`, `POST /api/v1/ai/exams/parse-file`):** Chia nhỏ đề thi, gọi LLM sinh JSON chuẩn 4 dạng câu hỏi (`MULTIPLE_CHOICE`, `FILL_IN_BLANK`, `ORDERING`, `MATCHING`) kèm công thức LaTeX `$...$` và cờ cảnh báo kiểm tra (`warnings`).
+   - **Quy trình rà soát & xuất bản trọn gói (`TeacherExamImportPage.tsx`, `POST /api/v1/teacher/exams`):** Giáo viên tải tệp, rà soát từng câu hỏi với xem trước KaTeX trực tiếp trước khi lưu nguyên bộ câu hỏi + đề thi vào MySQL trong một transaction (`TeacherExamService.createExamWithQuestions`).
+
+2. **Chuỗi Fallback LLM Đa tầng (`OpenRouter -> Gemini -> Mac Studio Qwen -> Local`):**
+   - Tích hợp OpenRouter (`nvidia/nemotron-3.5-super-vl:free` và chuỗi model dự phòng) kết hợp `MacQwenProvider` (`qwen3-30b-a3b` tại `http://100.108.55.115:8000/v1`, tự động loại bỏ thẻ `<think>...</think>`) trong `services/llm.py` để đảm bảo khả năng biên dịch đề và trợ giảng AI hoạt động liên tục.
+
+3. **Bộ dữ liệu ôn thi THPT Quốc gia & Xem PDF trực tiếp:**
+   - Bổ sung `DemoRichDataSeeder` với 4 môn ôn thi THPT (Toán, Vật lý, Hóa học, Tiếng Anh) cùng 4 tài liệu PDF thực tế và `MaterialStreamController` cho phép hiển thị PDF trực tiếp trên giao diện học tập.
+
+4. **Mở rộng Cổng Giáo viên, Học sinh & Quản trị viên:**
+   - **Xem nội dung đề thi & chi tiết bài làm:** Bổ sung `GET /api/v1/teacher/exams/{examId}` + `TeacherExamDetailPage.tsx` (xem câu hỏi KaTeX, đáp án chuẩn, bảng điểm theo từng đề) và `GET /api/v1/teacher/grading/{submissionId}` + hộp thoại xem chi tiết từng câu trả lời trên `TeacherGradingPage.tsx`.
+   - **Ngân hàng câu hỏi & Lịch sử làm bài:** Bổ sung `GET /api/v1/teacher/questions` + `TeacherQuestionsPage.tsx` cho giáo viên và lịch sử bài thi (`StudentSubmissionController`) cho học sinh.
+   - **Hồ sơ dùng chung & Thống kê Admin:** Bổ sung trang `ProfilePage.tsx` (`/profile`) cho mọi vai trò, bộ lọc Môn học/Đề thi trên `TeacherAnalyticsPage.tsx` và các chỉ số tổng quan người dùng/môn học trên `AdminDashboard.tsx`.

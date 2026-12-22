@@ -1,0 +1,103 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1026 >>
+stream
+BT
+/F1 14 Tf
+50 770 Td
+(CHUYEN DE ON THI THPT QUOC GIA MON TOAN - Trang 1) Tj
+/F1 11 Tf
+0 -26 Td
+(CHUONG 1: UNG DUNG DAO HAM DE KHAO SAT HAM SO) Tj
+0 -16 Td
+(1. Tinh don dieu cua ham so:) Tj
+0 -16 Td
+(- Cho ham so y = f\(x\) xac dinh va co dao ham tren khoang K.) Tj
+0 -16 Td
+(- Neu f'\(x\) >= 0 voi moi x thuoc K \(chi bang 0 tai huu han diem\) thi ham so dong bien tren K.) Tj
+0 -16 Td
+(- Neu f'\(x\) <= 0 voi moi x thuoc K \(chi bang 0 tai huu han diem\) thi ham so nghich bien tren K.) Tj
+0 -16 Td
+(2. Cuc tri cua ham so:) Tj
+0 -16 Td
+(- Diem x0 la diem cuc dai neu f'\(x\) doi dau tu duong sang am khi qua x0.) Tj
+0 -16 Td
+(- Diem x0 la diem cuc tieu neu f'\(x\) doi dau tu am sang duong khi qua x0.) Tj
+0 -16 Td
+(- Ham bac ba y = ax^3 + bx^2 + cx + d co 2 cuc tri khi va chi khi b^2 - 3ac > 0.) Tj
+0 -16 Td
+(3. Tiem can va Gia tri lon nhat - Gia tri nho nhat:) Tj
+0 -16 Td
+(- Tiem can dung x = x0 khi lim f\(x\) = vo cuc.) Tj
+0 -16 Td
+(- Tiem can ngang y = y0 khi lim f\(x\) = y0 khi x tien ra +- vo cuc.) Tj
+0 -16 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1002 >>
+stream
+BT
+/F1 14 Tf
+50 770 Td
+(CHUYEN DE ON THI THPT QUOC GIA MON TOAN - Trang 2) Tj
+/F1 11 Tf
+0 -26 Td
+(CHUONG 2: MU - LOGARIT VA NGUYEN HAM - TICH PHAN) Tj
+0 -16 Td
+(1. Cong thuc Logarit co ban \(a > 0, a != 1, b, c > 0\):) Tj
+0 -16 Td
+(- log_a\(b * c\) = log_a\(b\) + log_a\(c\); log_a\(b / c\) = log_a\(b\) - log_a\(c\).) Tj
+0 -16 Td
+(- log_a\(b^alpha\) = alpha * log_a\(b\); log_{a^beta}\(b\) = \(1 / beta\) * log_a\(b\).) Tj
+0 -16 Td
+(- Doi co so: log_a\(b\) = ln\(b\) / ln\(a\) = 1 / log_b\(a\).) Tj
+0 -16 Td
+(2. Nguyen ham va Tich phan:) Tj
+0 -16 Td
+(- Nguyen ham cua x^n la x^\(n+1\)/\(n+1\) + C \(n != -1\).) Tj
+0 -16 Td
+(- Nguyen ham cua 1/x la ln|x| + C; nguyen ham cua e^x la e^x + C.) Tj
+0 -16 Td
+(- Tich phan tu a den b cua f\(x\)dx = F\(b\) - F\(a\).) Tj
+0 -16 Td
+(- Ung dung tinh dien tich hinh phang S = tich phan |f\(x\) - g\(x\)|dx.) Tj
+0 -16 Td
+(3. Hinh hoc khong gian Oxyz:) Tj
+0 -16 Td
+(- Phuong trinh mat phang: Ax + By + Cz + D = 0 co vecto phap tuyen n = \(A, B, C\).) Tj
+0 -16 Td
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000001269 00000 n 
+0000001395 00000 n 
+0000002449 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2575
+%%EOF

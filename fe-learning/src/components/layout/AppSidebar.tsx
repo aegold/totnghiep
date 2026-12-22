@@ -52,10 +52,10 @@ export function AppSidebar({ isDesktop }: AppSidebarProps): ReactElement {
         {!collapsed && (
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold leading-tight text-slate-900">
-              Hệ thống LMS Thích ứng
+              Ôn thi THPT
             </p>
             <p className="truncate text-xs leading-tight text-slate-500">
-              Nền tảng Trợ giảng AI
+              Học tập &amp; Trợ giảng AI
             </p>
           </div>
         )}

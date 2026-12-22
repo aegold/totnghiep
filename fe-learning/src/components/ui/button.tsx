@@ -64,20 +64,30 @@ export function Button({
   type,
   ...props
 }: ButtonProps) {
-  const Component = asChild ? Slot : 'button';
+  if (asChild) {
+    return (
+      <Slot
+        className={cn(buttonVariants({ variant, size, fullWidth }), className)}
+        aria-busy={isLoading || undefined}
+        {...props}
+      >
+        {children}
+      </Slot>
+    );
+  }
 
   return (
-    <Component
+    <button
       className={cn(buttonVariants({ variant, size, fullWidth }), className)}
       disabled={disabled ?? isLoading}
       aria-busy={isLoading || undefined}
-      {...(asChild ? {} : { type: type ?? 'button' })}
+      type={type ?? 'button'}
       {...props}
     >
       {isLoading ? <Loader2 className="animate-spin" aria-hidden="true" /> : leftIcon}
       {children}
       {!isLoading && rightIcon}
-    </Component>
+    </button>
   );
 }
 

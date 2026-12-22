@@ -39,8 +39,8 @@ export const QUESTION_TYPE_LABEL_SHORT: Readonly<Record<QuestionType, string>> =
 
 export const ROLE_LABEL: Readonly<Record<RoleType, string>> = {
   [RoleType.ADMIN]: 'Quản trị viên',
-  [RoleType.TEACHER]: 'Giảng viên',
-  [RoleType.STUDENT]: 'Sinh viên',
+  [RoleType.TEACHER]: 'Giáo viên',
+  [RoleType.STUDENT]: 'Học sinh',
 };
 
 /**
@@ -52,7 +52,33 @@ export const ROLE_LABEL: Readonly<Record<RoleType, string>> = {
 export const ROLE_LABEL_SHORT: Readonly<Record<RoleType, string>> = {
   [RoleType.ADMIN]: 'QTV',
   [RoleType.TEACHER]: 'GV',
-  [RoleType.STUDENT]: 'SV',
+  [RoleType.STUDENT]: 'HS',
+};
+
+export const ROLE_CODE_LABEL: Readonly<Record<string, string>> = {
+  ROLE_ADMIN: 'Quản trị viên',
+  ROLE_TEACHER: 'Giáo viên',
+  ROLE_STUDENT: 'Học sinh',
+};
+
+export const getRoleLabel = (code: string): string => ROLE_CODE_LABEL[code] ?? code;
+
+/* -------------------------------- Subjects -------------------------------- */
+
+export const SUBJECT_LABEL: Readonly<Record<string, string>> = {
+  TOAN: 'Toán học',
+  VATLY: 'Vật lý',
+  HOA: 'Hóa học',
+  ANH: 'Tiếng Anh',
+  SINH: 'Sinh học',
+  VAN: 'Ngữ văn',
+  SU: 'Lịch sử',
+  DIA: 'Địa lý',
+};
+
+export const getSubjectLabel = (code?: string | null): string => {
+  if (!code) return 'Chung';
+  return SUBJECT_LABEL[code.trim().toUpperCase()] ?? code;
 };
 
 /* ---------------------------- Knowledge graph ------------------------------ */

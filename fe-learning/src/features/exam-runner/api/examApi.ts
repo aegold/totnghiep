@@ -1,6 +1,8 @@
+import type { AnyQuestionPayload, QuestionType } from '@/features/question-engine';
 import { ApiError } from '@/types/api';
 import { http } from '@/lib/apiClient';
 import type {
+  ExamQuestion,
   ExamSession,
   SubmitExamRequest,
   SubmitExamResult,
@@ -57,6 +59,57 @@ const createIdempotencyKey = (): string =>
     ? crypto.randomUUID()
     : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 
+interface BackendExamQuestionDto {
+  versionId: number;
+  questionId?: number;
+  questionType: QuestionType;
+  payload?: AnyQuestionPayload;
+  contentPayload?: AnyQuestionPayload | string;
+  difficultyLevel?: number;
+  points: number;
+  orderIndex?: number;
+}
+
+interface BackendStartExamDto {
+  submissionId: number;
+  examId: number;
+  title: string;
+  instructions?: string;
+  durationMinutes: number;
+  serverStartTime: string;
+  serverEndTime: string;
+  totalPoints: number;
+  maxViolations?: number;
+  questions: BackendExamQuestionDto[];
+}
+
+const normalizeExamSession = (raw: BackendStartExamDto): ExamSession => ({
+  submissionId: raw.submissionId,
+  examId: raw.examId,
+  title: raw.title,
+  instructions: raw.instructions,
+  durationMinutes: raw.durationMinutes,
+  serverStartTime: raw.serverStartTime,
+  serverEndTime: raw.serverEndTime,
+  totalPoints: raw.totalPoints,
+  maxViolations: raw.maxViolations ?? 5,
+  questions: (raw.questions ?? []).map((q): ExamQuestion => {
+    const rawPayload = q.payload ?? q.contentPayload;
+    const parsedPayload: AnyQuestionPayload =
+      typeof rawPayload === 'string'
+        ? (JSON.parse(rawPayload) as AnyQuestionPayload)
+        : (rawPayload as AnyQuestionPayload);
+    return {
+      versionId: q.versionId,
+      questionId: q.questionId ?? q.versionId,
+      questionType: q.questionType,
+      payload: parsedPayload,
+      difficultyLevel: q.difficultyLevel ?? 1,
+      points: q.points,
+    };
+  }),
+});
+
 export const examApi = {
   /**
    * Opens (or resumes) an attempt.
@@ -67,9 +120,10 @@ export const examApi = {
    */
   async startExam(examId: number, idempotencyKey?: string): Promise<ExamSession> {
     if (!USE_MOCKS) {
-      return http.post<ExamSession>(EXAM_ENDPOINTS.start(examId), undefined, {
+      const raw = await http.post<BackendStartExamDto>(EXAM_ENDPOINTS.start(examId), undefined, {
         headers: { 'X-Idempotency-Key': idempotencyKey ?? createIdempotencyKey() },
       });
+      return normalizeExamSession(raw);
     }
 
     await delay(MOCK_LATENCY_MS);

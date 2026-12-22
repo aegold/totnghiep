@@ -355,7 +355,7 @@ export function VisualQuestionBuilder({
                         {/* Amber tint marks this as private authoring data. */}
                         <input
                           type="text"
-                          placeholder="Phần giải thích riêng (không hiển thị cho sinh viên)"
+                          placeholder="Phần giải thích riêng (không hiển thị cho học sinh)"
                           {...register(`options.${index}.explanation` as const)}
                           className={cn(FIELD_CLASS, 'bg-amber-50/50 text-xs')}
                         />
@@ -680,7 +680,7 @@ export function VisualQuestionBuilder({
           {/* ----------------------- Private grading note -------------------- */}
           <Card className="border-amber-200 bg-amber-50/40 p-5">
             <Label htmlFor="gradingNote">
-              Grading note (private, never sent to students)
+              Ghi chú chấm điểm (nội bộ, không hiển thị cho học sinh)
             </Label>
             <textarea
               id="gradingNote"
@@ -741,7 +741,7 @@ function PreviewPanel({
     <div className="space-y-5">
       <Card className="p-5">
         <div className="mb-4 flex items-center gap-2">
-          <Badge variant="default">Góc nhìn của sinh viên</Badge>
+          <Badge variant="default">Góc nhìn của học sinh</Badge>
           <p className="text-xs text-slate-500">
             Chỉ được hiển thị từ <code className="rounded bg-slate-100 px-1 font-mono">content_payload</code>{' '}
             — đáp án không bao giờ được gửi tới thành phần này.
@@ -763,7 +763,7 @@ function PreviewPanel({
       {/* Instructor-only: the private document, clearly badged. */}
       <Card className="border-amber-200 bg-amber-50/40 p-5">
         <div className="mb-3 flex items-center gap-2">
-          <Badge variant="warning">Riêng tư — không hiển thị cho sinh viên</Badge>
+          <Badge variant="warning">Riêng tư — không hiển thị cho học sinh</Badge>
         </div>
         <p className="mb-2 text-xs font-medium text-amber-900">solution_payload</p>
         <pre className="scrollbar-slim overflow-x-auto rounded-[--radius-field] bg-white p-3 font-mono text-[11px] text-slate-700">

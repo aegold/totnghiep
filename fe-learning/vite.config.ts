@@ -25,6 +25,12 @@ export default defineConfig(({ mode }) => ({
         changeOrigin: true,
         secure: false,
       },
+      '/uploads': {
+        target: BACKEND_ORIGIN,
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => `/api/v1${path}`,
+      },
     },
   },
   build: {

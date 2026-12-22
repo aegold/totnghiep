@@ -137,7 +137,9 @@ public class SecurityConfig {
                                         "/auth/register",
                                         "/auth/refresh",
                                         "/auth/logout",
-                                        "/uploads/**")
+                                        "/uploads/**",
+                                        "/materials/stream",
+                                        "/materials/inline")
                                 .permitAll()
                                 // Role-gated subtrees mirroring the client router.
                                 .requestMatchers("/admin/**")

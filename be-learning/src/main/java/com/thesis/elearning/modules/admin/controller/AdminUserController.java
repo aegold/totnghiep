@@ -2,6 +2,7 @@ package com.thesis.elearning.modules.admin.controller;
 
 import com.thesis.elearning.common.dto.ApiResponse;
 import com.thesis.elearning.modules.admin.service.AdminUserService;
+import com.thesis.elearning.modules.admin.service.AdminUserService.AdminUserSummary;
 import com.thesis.elearning.modules.auth.dto.UserProfileDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
@@ -42,6 +43,13 @@ public class AdminUserController {
 
     public AdminUserController(final AdminUserService adminUserService) {
         this.adminUserService = adminUserService;
+    }
+
+    /** Lists all active and disabled accounts for the admin table. */
+    @GetMapping
+    public ApiResponse<List<AdminUserSummary>> listUsers() {
+        return ApiResponse.success(
+                adminUserService.listUsers(), "Lấy danh sách người dùng thành công");
     }
 
     /** Authorities an administrator may assign, for populating a picker. */

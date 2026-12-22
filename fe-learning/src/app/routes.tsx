@@ -6,6 +6,7 @@ import ProtectedRoute from '@/components/layout/ProtectedRoute';
 import ForbiddenPage from '@/features/auth/pages/ForbiddenPage';
 import LoginPage from '@/features/auth/pages/LoginPage';
 import NotFoundPage from '@/features/auth/pages/NotFoundPage';
+import ProfilePage from '@/features/auth/pages/ProfilePage';
 import RegisterPage from '@/features/auth/pages/RegisterPage';
 
 /**
@@ -82,12 +83,12 @@ const buildSubtree = (config: SubtreeConfig): RouteObject => {
         index: true,
         path: config.indexRoute,
         element: lazyPage(<Dashboard />),
-        handle: { crumb: 'Overview' },
+        handle: { crumb: 'Tổng quan' },
       },
       {
         path: config.dashboardPath,
         element: lazyPage(<Dashboard />),
-        handle: { crumb: 'Dashboard' },
+        handle: { crumb: 'Tổng quan' },
       },
       ...config.pages.map<RouteObject>((page) => ({
         path: page.path,
@@ -116,6 +117,20 @@ export const routes: RouteObject[] = [
   { path: ROUTES.unauthorized, element: <Navigate to={ROUTES.forbidden} replace /> },
 
   /* ---------------------------- Guarded areas --------------------------- */
+  {
+    element: (
+      <ProtectedRoute>
+        <AppLayout />
+      </ProtectedRoute>
+    ),
+    children: [
+      {
+        path: ROUTES.profile,
+        element: <ProfilePage />,
+        handle: { crumb: 'Hồ sơ cá nhân' },
+      },
+    ],
+  },
   buildSubtree(STUDENT_SUBTREE),
   buildSubtree(TEACHER_SUBTREE),
   buildSubtree(ADMIN_SUBTREE),

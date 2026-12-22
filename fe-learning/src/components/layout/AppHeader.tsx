@@ -100,7 +100,11 @@ export function AppHeader({ isDesktop }: AppHeaderProps): ReactElement {
           </button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end" className="w-60">
+        <DropdownMenuContent
+          align="end"
+          className="w-60 bg-white shadow-xl"
+          style={{ backgroundColor: '#ffffff' }}
+        >
           <DropdownMenuLabel>Tài khoản</DropdownMenuLabel>
 
           <div className="px-2.5 pb-2 pt-1">
@@ -122,12 +126,12 @@ export function AppHeader({ isDesktop }: AppHeaderProps): ReactElement {
 
           <DropdownMenuSeparator />
 
-          <DropdownMenuItem onSelect={() => navigate(ROUTES.student.progress)}>
+          <DropdownMenuItem onSelect={() => navigate(ROUTES.profile)}>
             <UserIcon aria-hidden="true" />
             Hồ sơ cá nhân
           </DropdownMenuItem>
 
-          <DropdownMenuItem onSelect={() => navigate(ROUTES.student.progress)}>
+          <DropdownMenuItem onSelect={() => navigate(ROUTES.profile)}>
             <Settings aria-hidden="true" />
             Tùy chọn hiển thị
           </DropdownMenuItem>

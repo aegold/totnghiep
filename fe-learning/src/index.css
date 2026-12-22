@@ -2,7 +2,8 @@
 
 /* ==========================================================================
    DESIGN SYSTEM TOKENS
-   Palette: slate (structure) + indigo (action). Light-first, dark-ready.
+   Palette: slate paper (structure) + deep academic navy (action).
+   Restrained per no-slop-ui: 1px hairline borders, minimal shadows, zero glow.
    ========================================================================== */
 
 @theme {
@@ -11,35 +12,35 @@
   --font-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, monospace;
 
   /* ---- Semantic surfaces ---- */
-  --color-canvas: oklch(0.985 0.002 247.9);
+  --color-canvas: oklch(0.983 0.003 255);
   --color-surface: oklch(1 0 0);
-  --color-surface-muted: oklch(0.968 0.007 247.9);
-  --color-surface-hover: oklch(0.961 0.011 250.1);
+  --color-surface-muted: oklch(0.966 0.006 255);
+  --color-surface-hover: oklch(0.955 0.009 255);
 
-  /* ---- Brand ---- */
-  --color-brand-50: oklch(0.962 0.018 272.3);
-  --color-brand-100: oklch(0.93 0.034 272.8);
-  --color-brand-200: oklch(0.87 0.065 274.0);
-  --color-brand-300: oklch(0.785 0.115 274.7);
-  --color-brand-400: oklch(0.673 0.182 276.9);
-  --color-brand-500: oklch(0.585 0.233 277.1);
-  --color-brand-600: oklch(0.511 0.262 277.0);
-  --color-brand-700: oklch(0.457 0.24 264.4);
-  --color-brand-800: oklch(0.398 0.195 275.8);
-  --color-brand-900: oklch(0.359 0.144 278.7);
+  /* ---- Brand (Deep Academic Navy) ---- */
+  --color-brand-50: oklch(0.965 0.012 256);
+  --color-brand-100: oklch(0.925 0.025 256);
+  --color-brand-200: oklch(0.845 0.045 256);
+  --color-brand-300: oklch(0.715 0.068 256);
+  --color-brand-400: oklch(0.565 0.082 256);
+  --color-brand-500: oklch(0.425 0.092 256);
+  --color-brand-600: oklch(0.325 0.085 256);
+  --color-brand-700: oklch(0.265 0.072 256);
+  --color-brand-800: oklch(0.220 0.058 256);
+  --color-brand-900: oklch(0.180 0.045 256);
 
   /* ---- Status ---- */
-  --color-success: oklch(0.596 0.145 163.2);
-  --color-warning: oklch(0.769 0.188 70.1);
-  --color-danger: oklch(0.577 0.245 27.3);
+  --color-success: oklch(0.545 0.135 162);
+  --color-warning: oklch(0.680 0.155 70);
+  --color-danger: oklch(0.545 0.215 27);
 
-  /* ---- Radii & elevation ---- */
-  --radius-card: 0.75rem;
+  /* ---- Radii & elevation (restrained) ---- */
+  --radius-card: 0.625rem;
   --radius-field: 0.5rem;
 
   --shadow-subtle: 0 1px 2px 0 rgb(15 23 42 / 0.04);
-  --shadow-raised: 0 1px 3px 0 rgb(15 23 42 / 0.08), 0 1px 2px -1px rgb(15 23 42 / 0.06);
-  --shadow-overlay: 0 10px 25px -5px rgb(15 23 42 / 0.12), 0 8px 10px -6px rgb(15 23 42 / 0.08);
+  --shadow-raised: 0 2px 6px -1px rgb(15 23 42 / 0.07), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --shadow-overlay: 0 10px 24px -6px rgb(15 23 42 / 0.12), 0 4px 8px -4px rgb(15 23 42 / 0.06);
 
   /* ---- Motion ---- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);

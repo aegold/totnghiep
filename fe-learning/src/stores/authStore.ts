@@ -140,7 +140,9 @@ function isUser(value: unknown): value is User {
     typeof value['username'] === 'string' &&
     typeof value['email'] === 'string' &&
     typeof value['fullName'] === 'string' &&
-    (typeof value['avatarUrl'] === 'string' || value['avatarUrl'] === null) &&
+    (typeof value['avatarUrl'] === 'string' ||
+      value['avatarUrl'] === null ||
+      value['avatarUrl'] === undefined) &&
     Array.isArray(roles) &&
     roles.length > 0 &&
     roles.every(isRoleType)
@@ -152,8 +154,9 @@ function isAuthTokens(value: unknown): value is AuthTokens {
     isRecord(value) &&
     typeof value['accessToken'] === 'string' &&
     value['accessToken'].length > 0 &&
-    typeof value['refreshToken'] === 'string' &&
-    value['refreshToken'].length > 0
+    (value['refreshToken'] === undefined ||
+      value['refreshToken'] === null ||
+      typeof value['refreshToken'] === 'string')
   );
 }
 

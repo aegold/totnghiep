@@ -113,6 +113,14 @@ public class CourseController {
                 courseService.findAllPublished(), "Lấy danh sách môn học thành công");
     }
 
+    /** All published courses for administrators. */
+    @GetMapping("/admin/courses")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ApiResponse<List<CourseOutlineDto>> listForAdmin() {
+        return ApiResponse.success(
+                courseService.findAllPublished(), "Lấy danh sách môn học thành công");
+    }
+
     /** Published course outline for a student. */
     @GetMapping("/student/courses/{courseId}/outline")
     @PreAuthorize("hasRole('STUDENT')")

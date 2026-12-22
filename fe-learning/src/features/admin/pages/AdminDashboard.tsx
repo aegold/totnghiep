@@ -1,5 +1,5 @@
-import { Activity, BookOpen, Server, UserCog } from 'lucide-react';
-import type { ReactElement } from 'react';
+import { BookOpen, Server, ShieldCheck, UserCog } from 'lucide-react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -8,25 +8,50 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
+import { http } from '@/lib/apiClient';
+import { getRoleLabel } from '@/lib/i18n/labels';
 import { ROUTES } from '@/lib/routes';
-import { formatDate } from '@/lib/utils';
 
-interface AuditEntry {
-  id: number;
-  actor: string;
-  action: string;
-  target: string;
-  at: string;
+interface HealthDto {
+  status?: string;
+  service?: string;
 }
-
-const RECENT_ACTIVITY: readonly AuditEntry[] = [
-  { id: 1, actor: 'admin.nguyen', action: 'đã phê duyệt môn học', target: 'Giải thuật nâng cao', at: '2026-03-09T08:12:00Z' },
-  { id: 2, actor: 'teacher.tran', action: 'đã xuất bản đề thi', target: 'Giữa kỳ · Mạng máy tính', at: '2026-03-09T07:40:00Z' },
-  { id: 3, actor: 'admin.nguyen', action: 'đã cập nhật vai trò', target: 'user: pham.an', at: '2026-03-08T16:05:00Z' },
-] as const;
 
 export function AdminDashboard(): ReactElement {
   const { user } = useAuth();
+  const [roles, setRoles] = useState<string[]>([]);
+  const [userCount, setUserCount] = useState<number | null>(null);
+  const [courseCount, setCourseCount] = useState<number | null>(null);
+  const [healthStatus, setHealthStatus] = useState<string>('Đang kiểm tra…');
+
+  useEffect(() => {
+    let active = true;
+    void Promise.allSettled([
+      http.get<string[]>('/admin/users/roles'),
+      http.get<HealthDto>('/health'),
+      http.get<unknown[]>('/admin/users'),
+      http.get<unknown[]>('/admin/courses'),
+    ]).then(([rolesRes, healthRes, usersRes, coursesRes]) => {
+      if (!active) return;
+      if (rolesRes.status === 'fulfilled' && Array.isArray(rolesRes.value)) {
+        setRoles(rolesRes.value);
+      }
+      if (healthRes.status === 'fulfilled' && healthRes.value?.status) {
+        setHealthStatus(healthRes.value.status === 'UP' ? 'Hoạt động tốt' : healthRes.value.status);
+      } else {
+        setHealthStatus('Đã kết nối API');
+      }
+      if (usersRes.status === 'fulfilled' && Array.isArray(usersRes.value)) {
+        setUserCount(usersRes.value.length);
+      }
+      if (coursesRes.status === 'fulfilled' && Array.isArray(coursesRes.value)) {
+        setCourseCount(coursesRes.value.length);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -45,38 +70,58 @@ export function AdminDashboard(): ReactElement {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Tổng số người dùng" value={1482} icon={UserCog} trend={4} tone="brand" />
-        <StatCard label="Môn học đã xuất bản" value={214} icon={BookOpen} trend={9} tone="success" />
-        <StatCard label="Phiên đang hoạt động" value={386} icon={Activity} tone="neutral" />
-        <StatCard label="Tình trạng hệ thống" value="99,98%" icon={Server} tone="success" />
+        <StatCard label="Tình trạng Backend" value={healthStatus} icon={Server} tone="success" />
+        <StatCard
+          label="Tổng tài khoản"
+          value={userCount !== null ? userCount : '—'}
+          icon={UserCog}
+          tone="brand"
+        />
+        <StatCard
+          label="Môn học hệ thống"
+          value={courseCount !== null ? courseCount : '—'}
+          icon={BookOpen}
+          tone="brand"
+        />
+        <StatCard label="Số nhóm quyền" value={roles.length || 3} icon={ShieldCheck} tone="neutral" />
       </div>
 
-      <Card>
-        <CardHeader className="flex-row items-center justify-between">
-          <CardTitle>Hoạt động gần đây trên nền tảng</CardTitle>
-          <Button asChild variant="ghost" size="sm">
-            <Link to={ROUTES.admin.users}>Xem nhật ký kiểm tra</Link>
-          </Button>
-        </CardHeader>
-        <CardContent className="space-y-2.5">
-          {RECENT_ACTIVITY.map((entry: AuditEntry) => (
-            <div
-              key={entry.id}
-              className="flex items-center justify-between gap-4 rounded-[--radius-field] border border-slate-100 p-3.5 transition-colors hover:border-slate-200 hover:bg-slate-50"
-            >
-              <div className="min-w-0">
-                <p className="truncate text-sm text-slate-900">
-                  <span className="font-medium">{entry.actor}</span>{' '}
-                  <span className="text-slate-500">{entry.action}</span>{' '}
-                  <span className="font-medium">{entry.target}</span>
-                </p>
-                <p className="mt-0.5 text-xs text-slate-400">{formatDate(entry.at)}</p>
-              </div>
-              <Badge variant="neutral">Kiểm tra</Badge>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>Các vai trò hệ thống hỗ trợ</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            {(roles.length > 0 ? roles : ['ROLE_STUDENT', 'ROLE_TEACHER', 'ROLE_ADMIN']).map(
+              (role) => (
+                  <Badge key={role} variant="neutral">
+                    {getRoleLabel(role)}
+                  </Badge>
+              ),
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Lối tắt quản trị</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-3">
+            <Button asChild variant="secondary">
+              <Link to={ROUTES.admin.users}>
+                <UserCog className="size-4" aria-hidden="true" />
+                Quản lý người dùng
+              </Link>
+            </Button>
+            <Button asChild variant="secondary">
+              <Link to={ROUTES.admin.courses}>
+                <BookOpen className="size-4" aria-hidden="true" />
+                Danh mục môn học
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

@@ -8,6 +8,7 @@ export const ROUTES = {
   root: '/',
   login: '/login',
   register: '/register',
+  profile: '/profile',
   forbidden: '/forbidden',
   /** Legacy alias kept for inbound links/bookmarks. */
   unauthorized: '/unauthorized',
@@ -34,8 +35,12 @@ export const ROUTES = {
     dashboard: '/teacher/dashboard',
     courses: '/teacher/courses',
     exams: '/teacher/exams',
+    examDetailPattern: '/teacher/exams/:examId',
+    examDetail: (examId: number | string): string => `/teacher/exams/${examId}`,
+    examImport: '/teacher/exams/import',
     grading: '/teacher/grading',
     students: '/teacher/students',
+    questions: '/teacher/questions',
     /** Visual question authoring tool. */
     questionBuilder: '/teacher/questions/new',
     /** Cohort analytics dashboard (pulls in Recharts). */

@@ -1,0 +1,99 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 853 >>
+stream
+BT
+/F1 14 Tf
+50 770 Td
+(CHUYEN DE ON THI THPT QUOC GIA MON VAT LY 12 - Trang 1) Tj
+/F1 11 Tf
+0 -26 Td
+(CHUONG 1: DAO DONG CO VA SONG CO) Tj
+0 -16 Td
+(1. Dao dong dieu hoa:) Tj
+0 -16 Td
+(- Phuong trinh li do: x = A * cos\(omega * t + phi\).) Tj
+0 -16 Td
+(- Van toc: v = x' = -omega * A * sin\(omega * t + phi\), som pha pi/2 so voi li do.) Tj
+0 -16 Td
+(- Gia toc: a = v' = -omega^2 * x, nguoc pha voi li do.) Tj
+0 -16 Td
+(- He thuc doc lap thoi gian: A^2 = x^2 + \(v / omega\)^2.) Tj
+0 -16 Td
+(- Chu ki con lac lo xo: T = 2*pi * sqrt\(m / k\); con lac don: T = 2*pi * sqrt\(l / g\).) Tj
+0 -16 Td
+(2. Song co va Giao thoa song:) Tj
+0 -16 Td
+(- Buoc song: lambda = v * T = v / f.) Tj
+0 -16 Td
+(- Hai nguon cung pha: cuc dai giao thoa tai d2 - d1 = k * lambda.) Tj
+0 -16 Td
+(- Song dung hai dau co dinh: chieu dai day l = k * \(lambda / 2\).) Tj
+0 -16 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 791 >>
+stream
+BT
+/F1 14 Tf
+50 770 Td
+(CHUYEN DE ON THI THPT QUOC GIA MON VAT LY 12 - Trang 2) Tj
+/F1 11 Tf
+0 -26 Td
+(CHUONG 2: DONG DIEN XOAY CHIEU VA SONG ANH SANG) Tj
+0 -16 Td
+(1. Mach RLC noi tiep:) Tj
+0 -16 Td
+(- Cam khang Z_L = omega * L; Dung khang Z_C = 1 / \(omega * C\).) Tj
+0 -16 Td
+(- Tong tro Z = sqrt\(R^2 + \(Z_L - Z_C\)^2\).) Tj
+0 -16 Td
+(- Cong huong dien xay ra khi Z_L = Z_C <=> omega^2 * L * C = 1.) Tj
+0 -16 Td
+(- Khi cong huong: I_max = U / R, he so cong suat cos\(phi\) = 1.) Tj
+0 -16 Td
+(2. Giao thoa anh sang \(Khe Y-ang\):) Tj
+0 -16 Td
+(- Khoang van: i = \(lambda * D\) / a.) Tj
+0 -16 Td
+(- Vi tri van sang: x_s = k * i; vi tri van toi: x_t = \(k + 0.5\) * i.) Tj
+0 -16 Td
+(3. Luong tu anh sang:) Tj
+0 -16 Td
+(- Nang luong photon: epsilon = h * f = h * c / lambda.) Tj
+0 -16 Td
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000001095 00000 n 
+0000001221 00000 n 
+0000002063 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2189
+%%EOF

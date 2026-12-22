@@ -10,7 +10,7 @@ import pytest
 
 from services.config import Settings
 from services.heuristic import LocalHeuristicStreamer
-from services.llm import LocalProvider, build_provider_chain, build_messages, stream_answer
+from services.llm import LocalProvider, OpenRouterProvider, build_provider_chain, build_messages, stream_answer
 from services.rag_service import RetrievedChunk
 
 
@@ -190,9 +190,58 @@ class TestPromptConstruction:
     def test_system_prompt_is_first_and_constraints_grounding(self) -> None:
         messages = build_messages("Hỏi", [_chunk()], None, [])
         assert messages[0]["role"] == "system"
-        assert "Chỉ giải thích dựa trên nội dung tài liệu" in messages[0]["content"]
+        assert "THPT Quốc gia" in messages[0]["content"]
+        assert "nội dung tài liệu" in messages[0]["content"]
 
     def test_malformed_history_entries_are_ignored(self) -> None:
         history = [{"role": "system", "content": "x"}, {"content": "no role"}, "junk"]
         messages = build_messages("Hỏi", [], None, history)
         assert len(messages) == 2
+
+
+class TestOpenRouterProvider:
+    def test_openrouter_key_adds_openrouter_first_before_local(self, make_settings) -> None:
+        chain = build_provider_chain(make_settings(openrouter_api_key="or-key"))
+        assert [p.name for p in chain] == ["openrouter", "local"]
+
+    def test_candidate_models_preserve_primary_then_fallbacks_without_dupes(self, make_settings) -> None:
+        provider = OpenRouterProvider(
+            make_settings(
+                openrouter_api_key="or-key",
+                openrouter_model="google/gemma-4-31b-it:free",
+                openrouter_fallback_models=(
+                    "google/gemma-4-31b-it:free",
+                    "google/gemma-4-26b-a4b-it:free",
+                ),
+            )
+        )
+        assert provider._candidate_models() == [
+            "google/gemma-4-31b-it:free",
+            "google/gemma-4-26b-a4b-it:free",
+        ]
+
+    @pytest.mark.asyncio
+    async def test_falls_back_to_secondary_model_when_primary_errors(self, make_settings) -> None:
+        provider = OpenRouterProvider(
+            make_settings(
+                openrouter_api_key="or-key",
+                openrouter_model="google/gemma-4-31b-it:free",
+                openrouter_fallback_models=("google/gemma-4-26b-a4b-it:free",),
+            )
+        )
+        attempted: list[str] = []
+
+        async def fake_stream(model: str, messages):
+            attempted.append(model)
+            if model == "google/gemma-4-31b-it:free":
+                raise RuntimeError("OpenRouter HTTP 429: rate limited")
+            yield "Đáp án "
+            yield "chuẩn THPT"
+
+        provider._stream_single_model = fake_stream  # type: ignore[method-assign]
+        text = await _collect(provider.stream("Hỏi", [_chunk()], None, []))
+        assert attempted == [
+            "google/gemma-4-31b-it:free",
+            "google/gemma-4-26b-a4b-it:free",
+        ]
+        assert text == "Đáp án chuẩn THPT"

@@ -182,11 +182,7 @@ export function ContentViewer({
   }
 
   /* ----------------------------- PDF branch ----------------------------- */
-  if (material.materialType === 'PDF') {
-    if (material.documentUrl === null) {
-      return missingSource();
-    }
-
+  if (material.materialType === 'PDF' && material.documentUrl !== null) {
     return (
       <div className={cn('flex h-full flex-col', className)}>
         <div
@@ -206,6 +202,10 @@ export function ContentViewer({
         {selectionAffordance}
       </div>
     );
+  }
+
+  if (material.materialType === 'PDF' && material.documentUrl === null && !material.textContent) {
+    return missingSource();
   }
 
   /* ------------------------- Document / slides -------------------------- */

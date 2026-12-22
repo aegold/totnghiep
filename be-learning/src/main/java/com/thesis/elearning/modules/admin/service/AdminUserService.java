@@ -7,6 +7,7 @@ import com.thesis.elearning.modules.auth.entity.User;
 import com.thesis.elearning.modules.auth.repository.RoleRepository;
 import com.thesis.elearning.modules.auth.repository.UserRepository;
 import com.thesis.elearning.modules.auth.dto.UserProfileDto;
+import java.util.List;
 import java.util.Set;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -98,6 +99,35 @@ public class AdminUserService {
 
         return UserProfileDto.from(created);
     }
+
+    /** Lists all non-deleted accounts with their roles and active status. */
+    @Transactional(readOnly = true)
+    public List<AdminUserSummary> listUsers() {
+        return userRepository.findAll().stream()
+                .filter(user -> !user.isDeleted())
+                .map(
+                        user ->
+                                new AdminUserSummary(
+                                        user.getUserId(),
+                                        user.getUsername(),
+                                        user.getEmail(),
+                                        user.getFullName(),
+                                        user.isActive(),
+                                        user.getRoles().stream()
+                                                .map(Role::getRoleCode)
+                                                .sorted()
+                                                .toList()))
+                .toList();
+    }
+
+    /** Projection for the admin user management table. */
+    public record AdminUserSummary(
+            Long userId,
+            String username,
+            String email,
+            String fullName,
+            boolean active,
+            List<String> roles) {}
 
     /** Enabled/disabled toggle; disabled accounts cannot sign in. */
     @Transactional

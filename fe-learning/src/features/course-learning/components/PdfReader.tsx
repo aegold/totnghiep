@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, FileWarning, Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { http } from '@/lib/apiClient';
 
 /**
  * PDF reader built on pdf.js.
@@ -54,8 +55,43 @@ interface PdfDocumentProxy {
 
 interface PdfJsModule {
   GlobalWorkerOptions: { workerSrc: string };
-  getDocument: (options: { url: string }) => { promise: Promise<PdfDocumentProxy> };
+  getDocument: (options: { url?: string; data?: Uint8Array }) => {
+    promise: Promise<PdfDocumentProxy>;
+  };
 }
+
+interface InlineFilePayload {
+  fileName: string;
+  contentType: string;
+  base64: string;
+}
+
+const decodeBase64ToBytes = (base64: string): Uint8Array => {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+};
+
+/**
+ * Fetches `/uploads/**` PDFs via the JSON base64 endpoint so browser download
+ * managers (e.g. IDM) never intercept `application/pdf` responses.
+ */
+const fetchPdfBytes = async (src: string): Promise<Uint8Array> => {
+  if (src.startsWith('/uploads/') || src.startsWith('/api/v1/uploads/')) {
+    const payload = await http.get<InlineFilePayload>(
+      `/materials/inline?path=${encodeURIComponent(src)}`,
+    );
+    return decodeBase64ToBytes(payload.base64);
+  }
+  const response = await fetch(src, { headers: { Accept: 'application/pdf' } });
+  if (!response.ok) {
+    throw new Error(`Không tải được tệp PDF (HTTP ${response.status}).`);
+  }
+  return new Uint8Array(await response.arrayBuffer());
+};
 
 /** Lazily loads pdf.js and configures its worker; shared across all readers. */
 let pdfModulePromise: Promise<PdfJsModule> | null = null;
@@ -139,8 +175,10 @@ const renderPage = async (
 ): Promise<PdfPageView> => {
   const page = await doc.getPage(pageNumber);
   const base = page.getViewport({ scale: 1 });
-  /* Cap the width so a wide page does not render a huge canvas. */
-  const scale: number = Math.min(2, 900 / base.width);
+  /* Fit cleanly inside the center reader pane so text is never clipped horizontally. */
+  const containerWidth = canvas.parentElement?.parentElement?.clientWidth ?? 640;
+  const targetWidth = Math.max(360, Math.min(760, containerWidth - 32));
+  const scale: number = Math.min(1.8, targetWidth / base.width);
   const viewport = page.getViewport({ scale });
 
   canvas.width = viewport.width;
@@ -188,6 +226,8 @@ export function PdfReader({
   const docRef = useRef<PdfDocumentProxy | null>(null);
   /** Canvas per page, registered by ref callbacks as pages mount. */
   const canvasRefs = useRef<Map<number, HTMLCanvasElement>>(new Map());
+  /** Tracks pages already rendered or currently rendering to avoid double canvas.render() calls. */
+  const renderedPagesRef = useRef<Set<number>>(new Set());
 
   useEffect(
     () => () => {
@@ -201,10 +241,24 @@ export function PdfReader({
   useEffect(() => {
     let cancelled = false;
 
+    const prevDoc = docRef.current;
+    docRef.current = null;
+    void prevDoc?.destroy().catch(() => undefined);
+
+    canvasRefs.current.clear();
+    renderedPagesRef.current.clear();
+    setNumPages(0);
+    setPageViews(new Map());
+    setCurrentPage(initialPage);
+    setError(null);
+    setIsLoading(true);
+
     const load = async (): Promise<void> => {
       try {
+        const bytes = await fetchPdfBytes(src);
+
         const pdfjs = await loadPdfJs();
-        const doc = await pdfjs.getDocument({ url: src }).promise;
+        const doc = await pdfjs.getDocument({ data: bytes }).promise;
 
         if (cancelled) {
           void doc.destroy();
@@ -227,7 +281,7 @@ export function PdfReader({
     return () => {
       cancelled = true;
     };
-  }, [src]);
+  }, [src, initialPage]);
 
   const goToPage = useCallback(
     (page: number): void => {
@@ -270,12 +324,16 @@ export function PdfReader({
 
       canvasRefs.current.set(pageNumber, node);
 
-      if (pageViews.has(pageNumber)) {
+      if (renderedPagesRef.current.has(pageNumber)) {
         return;
       }
+      renderedPagesRef.current.add(pageNumber);
 
       void renderPage(doc, pageNumber, node)
         .then((view: PdfPageView) => {
+          if (docRef.current !== doc) {
+            return;
+          }
           setPageViews((current) => {
             const next = new Map(current);
             next.set(pageNumber, view);
@@ -283,10 +341,13 @@ export function PdfReader({
           });
         })
         .catch((caught: unknown) => {
-          setError(caught instanceof Error ? caught.message : 'Không hiển thị được trang này.');
+          renderedPagesRef.current.delete(pageNumber);
+          if (docRef.current === doc) {
+            setError(caught instanceof Error ? caught.message : 'Không hiển thị được trang này.');
+          }
         });
     },
-    [pageViews],
+    [],
   );
 
   if (error !== null && pageViews.size === 0) {

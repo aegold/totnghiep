@@ -14,13 +14,15 @@ import os
 from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from services import sse
 from services.config import get_settings
+from services.exam_compiler import compile_exam_questions
+from services.exam_extractor import extract_exam_text
 from services.llm import build_provider_chain, default_circuit_breaker, stream_answer
 from services.rag_service import RagService
 from services.resilience import ResponseCache, SlidingWindowRateLimiter
@@ -101,8 +103,70 @@ async def health() -> dict[str, Any]:
         "service": "ai-tutor",
         "chunks": _rag.chunk_count,
         "providers": providers,
+        "ocrService": settings.ocr_service_url,
+        "localLlm": settings.local_llm_model if settings.local_llm_base_url else None,
         "cache": _response_cache.stats(),
         "circuitBreakers": default_circuit_breaker.snapshot(),
+    }
+
+
+@app.post("/api/v1/ai/exams/parse-file")
+async def parse_exam_file(
+    file: UploadFile = File(...),
+    subjectCode: str = Form("TOAN"),  # noqa: N803
+    ocrMode: str = Form("auto"),  # noqa: N803
+) -> Any:
+    """Extract text (.docx/.pdf/image via PaddleOCR+VietOCR) and compile questions."""
+    raw_bytes = await file.read()
+    if not raw_bytes:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": "Tệp tải lên bị rỗng."},
+        )
+    if len(raw_bytes) > 15 * 1024 * 1024:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": "Kích thước tệp vượt quá 15MB."},
+        )
+
+    try:
+        extracted = await extract_exam_text(
+            filename=file.filename or "exam.pdf",
+            raw_bytes=raw_bytes,
+            subject_code=subjectCode,
+            ocr_mode=ocrMode,
+        )
+    except ValueError as exc:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": str(exc)},
+        )
+
+    if not extracted.text.strip():
+        return JSONResponse(
+            status_code=422,
+            content={
+                "success": False,
+                "message": "Không trích xuất được nội dung văn bản từ tệp này.",
+            },
+        )
+
+    questions, provider = await compile_exam_questions(
+        extracted.text, subject_code=subjectCode
+    )
+    return {
+        "success": True,
+        "data": {
+            "filename": file.filename,
+            "extractionMethod": extracted.extraction_method,
+            "pageCount": extracted.page_count,
+            "ocrPages": extracted.ocr_pages,
+            "warnings": extracted.warnings,
+            "provider": provider,
+            "rawTextPreview": extracted.text[:1200],
+            "questions": questions,
+        },
+        "message": f"Đã biên dịch {len(questions)} câu hỏi từ tệp.",
     }
 
 
@@ -187,16 +251,22 @@ async def chat_stream(request: ChatRequest, raw_request: Request) -> Any:
             generator = stream_answer(
                 request.message, chunks, request.selectedText, request.history, chain
             )
+            pending_task: asyncio.Task[str] | None = None
             while True:
-                try:
-                    piece = await asyncio.wait_for(
-                        generator.__anext__(), timeout=KEEPALIVE_INTERVAL_SECONDS
-                    )
-                except StopAsyncIteration:
-                    break
-                except asyncio.TimeoutError:
+                if pending_task is None:
+                    pending_task = asyncio.create_task(generator.__anext__())
+                done, _ = await asyncio.wait(
+                    {pending_task}, timeout=KEEPALIVE_INTERVAL_SECONDS
+                )
+                if not done:
                     yield sse.keepalive()
                     continue
+                try:
+                    piece = pending_task.result()
+                except StopAsyncIteration:
+                    pending_task = None
+                    break
+                pending_task = None
 
                 now = asyncio.get_event_loop().time()
                 if now - last_beat > KEEPALIVE_INTERVAL_SECONDS:

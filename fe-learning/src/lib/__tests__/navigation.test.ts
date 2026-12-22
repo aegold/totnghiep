@@ -9,9 +9,9 @@ describe('buildNavigation', () => {
     const labels = items.map((item) => item.label);
 
     /* Labels are localized for display; the `to` paths stay English. */
-    expect(labels[0]).toBe('Bảng điều khiển');
+    expect(labels[0]).toBe('Tổng quan học tập');
     expect(labels).toContain('Trợ giảng AI');
-    expect(labels).not.toContain('Sinh viên');
+    expect(labels).not.toContain('Học sinh');
   });
 
   it('merges menus for multi-role principals without duplicating entries', () => {
@@ -20,7 +20,7 @@ describe('buildNavigation', () => {
 
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toContain('/admin/users');
-    expect(paths).toContain('/teacher/grading');
+    expect(paths).toContain('/teacher/analytics');
   });
 
   it('returns an empty menu for a principal with no roles', () => {

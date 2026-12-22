@@ -1,0 +1,646 @@
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle2,
+  FileUp,
+  Loader2,
+  Sparkles,
+  Trash2,
+} from 'lucide-react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactElement } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import {
+  createEmptyResponse,
+  DynamicQuestionRenderer,
+  type AnyQuestionPayload,
+  type QuestionType,
+} from '@/features/question-engine';
+import { http } from '@/lib/apiClient';
+import { getSubjectLabel, QUESTION_TYPE_LABEL } from '@/lib/i18n/labels';
+import { ROUTES } from '@/lib/routes';
+import { alerts } from '@/stores/alertStore';
+
+const AI_BASE_URL: string =
+  (import.meta.env.VITE_AI_BASE_URL as string | undefined) ?? 'http://localhost:8000/api/v1';
+
+interface TeacherCourseDto {
+  courseId: number;
+  code: string;
+  title: string;
+}
+
+interface KnowledgeNodeDto {
+  id: string;
+  title: string;
+  topic?: string;
+}
+
+interface ParsedQuestionDraft {
+  orderIndex: number;
+  questionType: QuestionType;
+  difficultyId: number;
+  points: number;
+  nodeId: number;
+  contentPayload: AnyQuestionPayload;
+  solutionPayload: Record<string, unknown>;
+  warnings: string[];
+}
+
+interface ParseResponseBody {
+  success: boolean;
+  message?: string;
+  data?: {
+    filename: string;
+    extractionMethod: string;
+    pageCount: number;
+    ocrPages: number[];
+    warnings: string[];
+    provider: string;
+    questions: Array<{
+      orderIndex: number;
+      questionType: QuestionType;
+      difficultyId: number;
+      points: number;
+      contentPayload: AnyQuestionPayload;
+      solutionPayload: Record<string, unknown>;
+      warnings: string[];
+    }>;
+  };
+}
+
+const EXTRACTION_LABEL: Readonly<Record<string, string>> = {
+  docx: 'Word (.docx)',
+  pdf_text: 'PDF (Text)',
+  vietocr: 'PaddleOCR + VietOCR',
+  paddle: 'PaddleOCR',
+  hybrid_pdf_ocr: 'PDF + PaddleOCR/VietOCR',
+};
+
+export function TeacherExamImportPage(): ReactElement {
+  const navigate = useNavigate();
+
+  const [courses, setCourses] = useState<TeacherCourseDto[]>([]);
+  const [nodes, setNodes] = useState<KnowledgeNodeDto[]>([]);
+  const [courseId, setCourseId] = useState<number>(0);
+  const [defaultNodeId, setDefaultNodeId] = useState<number>(0);
+
+  const [title, setTitle] = useState<string>('');
+  const [durationMinutes, setDurationMinutes] = useState<number>(45);
+  const [maxAttempts, setMaxAttempts] = useState<number>(3);
+  const [ocrMode, setOcrMode] = useState<'auto' | 'force_ocr' | 'text_only'>('auto');
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+
+  const [parsing, setParsing] = useState<boolean>(false);
+  const [publishing, setPublishing] = useState<boolean>(false);
+  const [publishError, setPublishError] = useState<string | null>(null);
+  const [parseMeta, setParseMeta] = useState<{
+    method: string;
+    pageCount: number;
+    ocrPages: number[];
+    provider: string;
+    warnings: string[];
+  } | null>(null);
+  const [drafts, setDrafts] = useState<ParsedQuestionDraft[]>([]);
+  const [showOnlyWarned, setShowOnlyWarned] = useState<boolean>(false);
+
+  useEffect(() => {
+    let active = true;
+    void Promise.allSettled([
+      http.get<TeacherCourseDto[]>('/teacher/courses/mine'),
+      http.get<KnowledgeNodeDto[]>('/knowledge/nodes'),
+    ]).then(([cRes, nRes]) => {
+      if (!active) return;
+      if (cRes.status === 'fulfilled' && Array.isArray(cRes.value)) {
+        setCourses(cRes.value);
+        if (cRes.value[0]) setCourseId(cRes.value[0].courseId);
+      }
+      if (nRes.status === 'fulfilled' && Array.isArray(nRes.value)) {
+        setNodes(nRes.value);
+        if (nRes.value[0]) setDefaultNodeId(Number(nRes.value[0].id));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const selectedCourse = useMemo(
+    () => courses.find((c) => c.courseId === courseId) ?? courses[0],
+    [courses, courseId],
+  );
+
+  const filteredNodes = useMemo(() => {
+    if (!selectedCourse) return nodes;
+    const subjectLabel = getSubjectLabel(selectedCourse.code).toLowerCase();
+    const matching = nodes.filter(
+      (n) => !n.topic || n.topic.toLowerCase().includes(subjectLabel) || subjectLabel.includes(n.topic.toLowerCase()),
+    );
+    return matching.length > 0 ? matching : nodes;
+  }, [nodes, selectedCourse]);
+
+  useEffect(() => {
+    if (filteredNodes[0] && !filteredNodes.some((n) => Number(n.id) === defaultNodeId)) {
+      setDefaultNodeId(Number(filteredNodes[0].id));
+    }
+  }, [filteredNodes, defaultNodeId]);
+
+  const handleParse = async (e: FormEvent): Promise<void> => {
+    e.preventDefault();
+    if (!selectedFile) {
+      alerts.warning('Chưa chọn tệp', 'Vui lòng chọn tệp Word (.docx), PDF hoặc ảnh đề thi.');
+      return;
+    }
+
+    setParsing(true);
+    setParseMeta(null);
+    try {
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+      formData.append('subjectCode', selectedCourse?.code ?? 'TOAN');
+      formData.append('ocrMode', ocrMode);
+
+      const resp = await fetch(`${AI_BASE_URL}/ai/exams/parse-file`, {
+        method: 'POST',
+        body: formData,
+      });
+      const body = (await resp.json()) as ParseResponseBody;
+      if (!resp.ok || !body.success || !body.data) {
+        throw new Error(body.message || `Không biên dịch được tệp (HTTP ${resp.status}).`);
+      }
+
+      const data = body.data;
+      setParseMeta({
+        method: data.extractionMethod,
+        pageCount: data.pageCount,
+        ocrPages: data.ocrPages,
+        provider: data.provider,
+        warnings: data.warnings ?? [],
+      });
+
+      const fallbackNode = Number(filteredNodes[0]?.id ?? defaultNodeId) || 0;
+      setDrafts(
+        data.questions.map((q) => ({
+          ...q,
+          nodeId: fallbackNode,
+        })),
+      );
+      if (!title.trim()) {
+        const cleanName = selectedFile.name.replace(/\.[^.]+$/, '');
+        setTitle(`Đề ôn tập ${getSubjectLabel(selectedCourse?.code)} — ${cleanName}`);
+      }
+      alerts.success(
+        'Biên dịch đề thành công',
+        `AI đã tách được ${data.questions.length} câu hỏi. Vui lòng rà soát trước khi xuất bản.`,
+      );
+    } catch (cause: unknown) {
+      alerts.error(
+        'Lỗi biên dịch đề thi',
+        cause instanceof Error ? cause.message : 'Không thể xử lý tệp này.',
+      );
+    } finally {
+      setParsing(false);
+    }
+  };
+
+  const hasInvalidQuestion = useMemo(
+    () =>
+      drafts.some((d) => {
+        if (d.questionType === 'MULTIPLE_CHOICE') {
+          const ids = d.solutionPayload['correctOptionIds'];
+          return !Array.isArray(ids) || ids.length === 0;
+        }
+        if (d.questionType === 'FILL_IN_BLANK') {
+          const ans = d.solutionPayload['acceptedAnswers'] as Record<string, string[]> | undefined;
+          return !ans || !Object.values(ans).some((arr) => Array.isArray(arr) && arr.length > 0);
+        }
+        return false;
+      }),
+    [drafts],
+  );
+
+  const updateDraft = (index: number, updater: (prev: ParsedQuestionDraft) => ParsedQuestionDraft) => {
+    setDrafts((curr) => curr.map((item, idx) => (idx === index ? updater(item) : item)));
+  };
+
+  const handlePublish = async (): Promise<void> => {
+    if (!courseId || !title.trim() || drafts.length === 0) return;
+    if (hasInvalidQuestion) {
+      alerts.warning(
+        'Còn câu hỏi chưa có đáp án',
+        'Vui lòng chọn đáp án đúng cho các câu hỏi đang được đánh dấu cảnh báo.',
+      );
+      return;
+    }
+
+    setPublishing(true);
+    setPublishError(null);
+    try {
+      await http.post('/teacher/exams', {
+        courseId,
+        title: title.trim(),
+        durationMinutes,
+        maxAttempts,
+        published: true,
+        questions: drafts.map((d) => ({
+          nodeId: d.nodeId || defaultNodeId,
+          difficultyId: d.difficultyId,
+          questionType: d.questionType,
+          points: d.points,
+          contentPayload: d.contentPayload,
+          solutionPayload: d.solutionPayload,
+        })),
+      });
+      alerts.success('Xuất bản đề thi thành công', `Đã tạo đề "${title.trim()}" với ${drafts.length} câu hỏi.`);
+      navigate(ROUTES.teacher.exams);
+    } catch (cause: unknown) {
+      const msg = cause instanceof Error ? cause.message : 'Đã có lỗi xảy ra khi xuất bản.';
+      setPublishError(msg);
+      alerts.error('Không thể lưu đề thi', msg);
+    } finally {
+      setPublishing(false);
+    }
+  };
+
+  const visibleDrafts = showOnlyWarned
+    ? drafts.filter((d) => d.warnings.length > 0)
+    : drafts;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <Link
+            to={ROUTES.teacher.exams}
+            className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-brand-700"
+          >
+            <ArrowLeft className="size-3.5" aria-hidden="true" />
+            Quay lại Đề thi &amp; Bài nộp
+          </Link>
+          <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight text-slate-900">
+            <Sparkles className="size-5 text-brand-600" aria-hidden="true" />
+            Nhập đề thi từ Word / PDF bằng AI
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Tải lên tệp .docx, .pdf (tự động OCR qua PaddleOCR + VietOCR nếu là bản scan) hoặc ảnh
+            để biên dịch sang đề chuẩn của hệ thống.
+          </p>
+        </div>
+      </div>
+
+      {/* Step 1: Upload & Configuration */}
+      <Card>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base">Bước 1 · Tải tệp &amp; Thiết lập đề thi</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={(e) => void handleParse(e)} className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-slate-700">Khóa học phụ trách</label>
+              <select
+                value={courseId}
+                onChange={(e) => setCourseId(Number(e.target.value))}
+                className="h-10 w-full rounded-[--radius-field] border border-slate-300 bg-white px-3 text-sm text-slate-900"
+              >
+                {courses.map((c) => (
+                  <option key={c.courseId} value={c.courseId}>
+                    {getSubjectLabel(c.code)} — {c.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-slate-700">Chuyên đề kiến thức mặc định</label>
+              <select
+                value={defaultNodeId}
+                onChange={(e) => setDefaultNodeId(Number(e.target.value))}
+                className="h-10 w-full rounded-[--radius-field] border border-slate-300 bg-white px-3 text-sm text-slate-900"
+              >
+                {filteredNodes.map((n) => (
+                  <option key={n.id} value={Number(n.id)}>
+                    {n.topic ? `${n.topic} — ${n.title}` : n.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-slate-700">Tên đề thi</label>
+              <Input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="VD: Đề thi thử THPT Quốc gia — Toán học (Đề 2)"
+              />
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-slate-700">Thời gian (phút)</label>
+                <Input
+                  type="number"
+                  min={5}
+                  max={300}
+                  value={durationMinutes}
+                  onChange={(e) => setDurationMinutes(Number(e.target.value))}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-slate-700">Số lượt tối đa</label>
+                <Input
+                  type="number"
+                  min={1}
+                  max={20}
+                  value={maxAttempts}
+                  onChange={(e) => setMaxAttempts(Number(e.target.value))}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-slate-700">Chế độ OCR</label>
+                <select
+                  value={ocrMode}
+                  onChange={(e) =>
+                    setOcrMode(e.target.value as 'auto' | 'force_ocr' | 'text_only')
+                  }
+                  className="h-10 w-full rounded-[--radius-field] border border-slate-300 bg-white px-2 text-xs text-slate-900"
+                >
+                  <option value="auto">Tự động (Scan → VietOCR)</option>
+                  <option value="force_ocr">Luôn dùng VietOCR</option>
+                  <option value="text_only">Chỉ trích xuất văn bản</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 md:col-span-2">
+              <label className="text-xs font-medium text-slate-700">
+                Chọn tệp đề thi (.docx, .pdf, .png, .jpg — tối đa 15MB, tối đa 20 trang / 50 câu)
+              </label>
+              <div className="flex flex-wrap items-center gap-3 rounded-[--radius-field] border border-dashed border-slate-300 bg-slate-50/70 p-4">
+                <input
+                  type="file"
+                  accept=".docx,.pdf,.png,.jpg,.jpeg,.webp"
+                  onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
+                  className="text-sm text-slate-700 file:mr-3 file:rounded-md file:border file:border-slate-300 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-100"
+                />
+                <Button type="submit" disabled={parsing || !selectedFile} className="ml-auto">
+                  {parsing ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                      Đang trích xuất &amp; biên dịch…
+                    </>
+                  ) : (
+                    <>
+                      <FileUp className="size-4" aria-hidden="true" />
+                      Biên dịch đề bằng AI
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Step 2: Review & Edit */}
+      {parseMeta && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[--radius-card] border border-slate-200 bg-white px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+              <Badge variant="neutral">
+                Trích xuất: {EXTRACTION_LABEL[parseMeta.method] ?? parseMeta.method}
+              </Badge>
+              <Badge variant="neutral">{parseMeta.pageCount} trang</Badge>
+              {parseMeta.ocrPages.length > 0 && (
+                <Badge variant="neutral">OCR trang: {parseMeta.ocrPages.join(', ')}</Badge>
+              )}
+              <Badge variant="neutral">AI: {parseMeta.provider}</Badge>
+              <span className="font-medium text-slate-900">
+                Tổng {drafts.length} câu hỏi
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setShowOnlyWarned((v) => !v)}
+              >
+                {showOnlyWarned ? 'Hiện tất cả câu' : 'Chỉ xem câu cần sửa'}
+              </Button>
+              <Button
+                type="button"
+                disabled={publishing || drafts.length === 0 || hasInvalidQuestion}
+                onClick={() => void handlePublish()}
+              >
+                {publishing ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                    Đang xuất bản…
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="size-4" aria-hidden="true" />
+                    Lưu &amp; Xuất bản đề ({drafts.length} câu)
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+
+          {publishError && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-[--radius-card] border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+            >
+              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-rose-600" aria-hidden="true" />
+              <span>{publishError}</span>
+            </div>
+          )}
+
+          {visibleDrafts.map((draft) => {
+            const realIdx = drafts.indexOf(draft);
+            const isMcq = draft.questionType === 'MULTIPLE_CHOICE';
+            const mcqPayload = isMcq
+              ? (draft.contentPayload as {
+                  prompt: string;
+                  options: Array<{ id: string; text: string }>;
+                  allowMultiple?: boolean;
+                })
+              : null;
+            const correctIds = isMcq
+              ? ((draft.solutionPayload['correctOptionIds'] as string[]) ?? [])
+              : [];
+
+            return (
+              <Card key={realIdx}>
+                <CardHeader className="flex-row items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-semibold text-slate-900">Câu {realIdx + 1}</span>
+                    <Badge variant="neutral">
+                      {QUESTION_TYPE_LABEL[draft.questionType] ?? draft.questionType}
+                    </Badge>
+                    {draft.warnings.length > 0 && (
+                      <Badge variant="warning">
+                        <AlertTriangle className="mr-1 size-3" aria-hidden="true" />
+                        {draft.warnings[0]}
+                      </Badge>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Input
+                      type="number"
+                      step="0.5"
+                      min={0.25}
+                      max={20}
+                      value={draft.points}
+                      onChange={(e) =>
+                        updateDraft(realIdx, (p) => ({
+                          ...p,
+                          points: Number(e.target.value) || 1,
+                        }))
+                      }
+                      className="h-8 w-20 text-xs"
+                      aria-label="Điểm câu hỏi"
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={() => setDrafts((curr) => curr.filter((_, i) => i !== realIdx))}
+                      aria-label="Xóa câu hỏi này"
+                    >
+                      <Trash2 className="size-4 text-rose-600" aria-hidden="true" />
+                    </Button>
+                  </div>
+                </CardHeader>
+
+                <CardContent className="grid gap-6 pt-4 lg:grid-cols-2">
+                  {/* Left: quick editor */}
+                  <div className="space-y-3">
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-slate-600">
+                        Nội dung câu hỏi (hỗ trợ LaTeX $...$)
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={String((draft.contentPayload as { prompt?: string }).prompt ?? '')}
+                        onChange={(e) =>
+                          updateDraft(realIdx, (p) => ({
+                            ...p,
+                            contentPayload: {
+                              ...p.contentPayload,
+                              prompt: e.target.value,
+                            } as AnyQuestionPayload,
+                          }))
+                        }
+                        className="w-full rounded-[--radius-field] border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                      />
+                    </div>
+
+                    {isMcq && mcqPayload && (
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-medium text-slate-600">
+                          {mcqPayload.allowMultiple
+                            ? 'Chọn các đáp án đúng (nhiều lựa chọn)'
+                            : 'Chọn đáp án đúng'}
+                        </label>
+                        {mcqPayload.options.map((opt) => {
+                          const checked = correctIds.includes(opt.id);
+                          const isMulti = Boolean(mcqPayload.allowMultiple);
+                          return (
+                            <label
+                              key={opt.id}
+                              className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-2.5 py-1.5 text-sm hover:bg-slate-50"
+                            >
+                              <input
+                                type={isMulti ? 'checkbox' : 'radio'}
+                                name={isMulti ? undefined : `correct-${realIdx}`}
+                                checked={checked}
+                                onChange={() =>
+                                  updateDraft(realIdx, (p) => {
+                                    const prevIds = (p.solutionPayload['correctOptionIds'] as string[]) ?? [];
+                                    const nextIds = isMulti
+                                      ? checked
+                                        ? prevIds.filter((id) => id !== opt.id)
+                                        : [...prevIds, opt.id]
+                                      : [opt.id];
+                                    return {
+                                      ...p,
+                                      solutionPayload: { correctOptionIds: nextIds },
+                                      warnings: p.warnings.filter(
+                                        (w) => !w.includes('Chưa xác định được đáp án'),
+                                      ),
+                                    };
+                                  })
+                                }
+                              />
+                              <span className="font-semibold uppercase text-slate-500">
+                                {opt.id}.
+                              </span>
+                              <span className="min-w-0 flex-1 truncate">{opt.text}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {draft.questionType === 'FILL_IN_BLANK' && (
+                      <div className="space-y-1">
+                        <label className="text-xs font-medium text-slate-600">
+                          Đáp án đúng (cách nhau bằng dấu phẩy nếu có nhiều biến thể)
+                        </label>
+                        <Input
+                          value={(
+                            ((draft.solutionPayload['acceptedAnswers'] as Record<
+                              string,
+                              string[]
+                            >) ?? {})['b1'] ?? []
+                          ).join(', ')}
+                          onChange={(e) => {
+                            const vals = e.target.value
+                              .split(',')
+                              .map((s) => s.trim())
+                              .filter(Boolean);
+                            updateDraft(realIdx, (p) => ({
+                              ...p,
+                              solutionPayload: { acceptedAnswers: { b1: vals } },
+                              warnings:
+                                vals.length > 0
+                                  ? p.warnings.filter((w) => !w.includes('Chưa có đáp án'))
+                                  : p.warnings,
+                            }));
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right: Live Student Preview */}
+                  <div className="rounded-[--radius-field] border border-slate-200 bg-slate-50/60 p-4">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      Xem trước hiển thị học sinh (KaTeX)
+                    </p>
+                    <DynamicQuestionRenderer
+                      questionType={draft.questionType}
+                      payload={draft.contentPayload}
+                      value={createEmptyResponse(draft.questionType, draft.contentPayload)}
+                      onChange={() => undefined}
+                      disabled
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default TeacherExamImportPage;

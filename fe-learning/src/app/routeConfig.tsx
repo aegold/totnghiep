@@ -1,8 +1,5 @@
 import { BookOpen, ClipboardCheck, FileStack, Gauge, GraduationCap, Settings, TrendingUp, UserCog, Users, type LucideIcon } from 'lucide-react';
 import { lazy, Suspense, type ComponentType } from 'react';
-
-import { PlaceholderPage } from '@/features/shared/PlaceholderPage';
-import { StudentLaunchButton } from '@/features/shared/StudentLaunchButton';
 /**
  * The preview page is lazily loaded because it pulls in KaTeX + react-markdown
  * (~250 kB gzipped). Keeping it out of the initial chunk means the rest of the
@@ -30,11 +27,53 @@ import { RoleType } from '@/types/auth';
 export const StudentDashboard = lazy<ComponentType>(
   () => import('@/features/student/pages/StudentDashboard'),
 );
+export const StudentCoursesPage = lazy<ComponentType>(
+  () => import('@/features/student/pages/StudentCoursesPage'),
+);
+export const StudentExamsPage = lazy<ComponentType>(
+  () => import('@/features/student/pages/StudentExamsPage'),
+);
+export const StudentAiTutorPage = lazy<ComponentType>(
+  () => import('@/features/student/pages/StudentAiTutorPage'),
+);
+export const StudentProgressPage = lazy<ComponentType>(
+  () => import('@/features/student/pages/StudentProgressPage'),
+);
 export const TeacherDashboard = lazy<ComponentType>(
   () => import('@/features/teacher/pages/TeacherDashboard'),
 );
+export const TeacherCoursesPage = lazy<ComponentType>(
+  () => import('@/features/teacher/pages/TeacherCoursesPage'),
+);
+export const TeacherExamsPage = lazy<ComponentType>(
+  () => import('@/features/teacher/pages/TeacherExamsPage'),
+);
+export const TeacherExamImportPage = lazy<ComponentType>(
+  () => import('@/features/teacher/pages/TeacherExamImportPage'),
+);
+export const TeacherExamDetailPage = lazy<ComponentType>(
+  () => import('@/features/teacher/pages/TeacherExamDetailPage'),
+);
+export const TeacherQuestionsPage = lazy<ComponentType>(
+  () => import('@/features/teacher/pages/TeacherQuestionsPage'),
+);
+export const TeacherStudentsPage = lazy<ComponentType>(
+  () => import('@/features/teacher/pages/TeacherStudentsPage'),
+);
+export const TeacherGradingPage = lazy<ComponentType>(
+  () => import('@/features/teacher/pages/TeacherGradingPage'),
+);
 export const AdminDashboard = lazy<ComponentType>(
   () => import('@/features/admin/pages/AdminDashboard'),
+);
+export const AdminUsersPage = lazy<ComponentType>(
+  () => import('@/features/admin/pages/AdminUsersPage'),
+);
+export const AdminCoursesPage = lazy<ComponentType>(
+  () => import('@/features/admin/pages/AdminCoursesPage'),
+);
+export const AdminSettingsPage = lazy<ComponentType>(
+  () => import('@/features/admin/pages/AdminSettingsPage'),
 );
 
 export interface SubtreePage {
@@ -78,58 +117,36 @@ export const STUDENT_SUBTREE: SubtreeConfig = {
       path: ROUTES.student.courses,
       crumb: 'Môn học của tôi',
       render: () => (
-        <PlaceholderPage
-          title="Môn học của tôi"
-          description="Các mô đun đã đăng ký, tiến độ học và gợi ý học tập thích nghi."
-          icon={BookOpen}
-          action={
-            <StudentLaunchButton
-              kind="course"
-              label="Mở không gian học tập"
-              icon={BookOpen}
-            />
-          }
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <StudentCoursesPage />
+        </Suspense>
       ),
     },
     {
       path: ROUTES.student.exams,
       crumb: 'Bài thi của tôi',
       render: () => (
-        <PlaceholderPage
-          title="Bài thi của tôi"
-          description="Các bài đánh giá đã lên lịch, lượt làm bài và kết quả."
-          icon={ClipboardCheck}
-          action={
-            <StudentLaunchButton
-              kind="exam"
-              label="Bắt đầu bài thi mẫu"
-              icon={ClipboardCheck}
-            />
-          }
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <StudentExamsPage />
+        </Suspense>
       ),
     },
     {
       path: ROUTES.student.aiTutor,
       crumb: 'Trợ giảng AI',
       render: () => (
-        <PlaceholderPage
-          title="Trợ giảng AI"
-          description="Trò chuyện gia sư nhận biết ngữ cảnh, dựa trên tài liệu môn học của bạn."
-          icon={GraduationCap}
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <StudentAiTutorPage />
+        </Suspense>
       ),
     },
     {
       path: ROUTES.student.progress,
       crumb: 'Tiến độ',
       render: () => (
-        <PlaceholderPage
-          title="Tiến độ"
-          description="Phân tích mức độ thành thạo và lộ trình học tập thích nghi của bạn."
-          icon={TrendingUp}
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <StudentProgressPage />
+        </Suspense>
       ),
     },
     {
@@ -167,55 +184,82 @@ export const TEACHER_SUBTREE: SubtreeConfig = {
       path: ROUTES.teacher.courses,
       crumb: 'Môn học của tôi',
       render: () => (
-        <PlaceholderPage
-          title="Môn học của tôi"
-          description="Tạo, xuất bản và quản lý tài liệu môn học của bạn."
-          icon={BookOpen}
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherCoursesPage />
+        </Suspense>
       ),
     },
     {
       path: ROUTES.teacher.exams,
       crumb: 'Bài thi',
       render: () => (
-        <PlaceholderPage
-          title="Đánh giá"
-          description="Xây dựng ngân hàng câu hỏi và lên lịch kiểm tra."
-          icon={FileStack}
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherExamsPage />
+        </Suspense>
+      ),
+    },
+    {
+      path: ROUTES.teacher.examImport,
+      crumb: 'Nhập đề AI',
+      render: () => (
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherExamImportPage />
+        </Suspense>
+      ),
+    },
+    {
+      path: ROUTES.teacher.examDetailPattern,
+      crumb: 'Chi tiết đề thi',
+      render: () => (
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherExamDetailPage />
+        </Suspense>
+      ),
+    },
+    {
+      path: ROUTES.teacher.questions,
+      crumb: 'Ngân hàng câu hỏi',
+      render: () => (
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherQuestionsPage />
+        </Suspense>
       ),
     },
     {
       path: ROUTES.teacher.grading,
       crumb: 'Chấm điểm',
       render: () => (
-        <PlaceholderPage
-          title="Hàng đợi chấm điểm"
-          description="Rà soát bài làm và công bố điểm số."
-          icon={Gauge}
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherGradingPage />
+        </Suspense>
       ),
     },
     {
       path: ROUTES.teacher.students,
       crumb: 'Sinh viên',
       render: () => (
-        <PlaceholderPage
-          title="Sinh viên"
-          description="Danh sách lớp, đăng ký học và thông tin chi tiết theo từng người học."
-          icon={Users}
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherStudentsPage />
+        </Suspense>
       ),
     },
     {
       path: ROUTES.teacher.questionBuilder,
       crumb: 'Trình soạn câu hỏi',
-      render: () => <TeacherQuestionBuilderPage />,
+      render: () => (
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherQuestionBuilderPage />
+        </Suspense>
+      ),
     },
     {
       path: ROUTES.teacher.analytics,
       crumb: 'Phân tích',
-      render: () => <TeacherAnalyticsPage />,
+      render: () => (
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherAnalyticsPage />
+        </Suspense>
+      ),
     },
   ],
 };
@@ -230,33 +274,27 @@ export const ADMIN_SUBTREE: SubtreeConfig = {
       path: ROUTES.admin.users,
       crumb: 'Người dùng',
       render: () => (
-        <PlaceholderPage
-          title="Quản lý người dùng"
-          description="Tài khoản, vai trò và kiểm soát truy cập."
-          icon={UserCog}
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <AdminUsersPage />
+        </Suspense>
       ),
     },
     {
       path: ROUTES.admin.courses,
       crumb: 'Môn học',
       render: () => (
-        <PlaceholderPage
-          title="Danh mục môn học"
-          description="Phê duyệt, phân loại và lưu trữ các môn học."
-          icon={BookOpen}
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <AdminCoursesPage />
+        </Suspense>
       ),
     },
     {
       path: ROUTES.admin.settings,
       crumb: 'Cài đặt hệ thống',
       render: () => (
-        <PlaceholderPage
-          title="Cài đặt hệ thống"
-          description="Cấu hình toàn hệ thống và tích hợp."
-          icon={Settings}
-        />
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <AdminSettingsPage />
+        </Suspense>
       ),
     },
   ],

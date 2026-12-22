@@ -55,7 +55,7 @@ function MetricCard({ label, value, hint, icon: Icon, tone }: MetricCardProps): 
     <Card className="p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-slate-500">{label}</p>
+          <p className="text-sm font-medium text-slate-500">{label}</p>
           <p className="mt-1.5 text-2xl font-semibold tracking-tight text-slate-900">{value}</p>
         </div>
         <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl', TONES[tone])}>

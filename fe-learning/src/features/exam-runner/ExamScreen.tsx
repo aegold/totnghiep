@@ -1,14 +1,24 @@
 import {
   AlertTriangle,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Flag,
+  History,
   Loader2,
   Send,
+  XCircle,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
+import { useNavigate } from 'react-router-dom';
 
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { QUESTION_TYPE_LABEL } from '@/lib/i18n/labels';
+import { ROUTES } from '@/lib/routes';
+import type { QuestionType } from '@/features/question-engine';
+import type { SubmitExamResult } from '@/features/exam-runner/types';
 import {
   Dialog,
   DialogContent,
@@ -68,9 +78,12 @@ export function ExamScreen({ session, onExit }: ExamScreenProps): ReactElement {
   const markSubmitted = useExamSessionStore((state) => state.markSubmitted);
   const markFailed = useExamSessionStore((state) => state.markFailed);
 
+  const navigate = useNavigate();
+
   /* ------------------------------ Local UI state ---------------------------- */
   const [isSubmitDialogOpen, setIsSubmitDialogOpen] = useState<boolean>(false);
   const [isForcedSubmit, setIsForcedSubmit] = useState<boolean>(false);
+  const [submitResult, setSubmitResult] = useState<SubmitExamResult | null>(null);
 
   /**
    * Live counters, kept in refs because `performSubmit` must read the newest
@@ -154,16 +167,17 @@ export function ExamScreen({ session, onExit }: ExamScreenProps): ReactElement {
           autoSubmitted: auto,
         });
 
-        await examApi.submitExam(session.examId, payload);
+        const result = await examApi.submitExam(session.examId, payload);
 
         markSubmitted();
         /* Only drop the local cache once the server has acknowledged. */
         clearCache();
+        setIsSubmitDialogOpen(false);
+        setSubmitResult(result);
         alerts.success(
           auto ? 'Hết giờ — bài thi đã được nộp' : 'Đã nộp bài thi',
-          'Các câu trả lời của bạn đã được ghi nhận.',
+          `Kết quả: ${result.totalScore.toFixed(1)}/${result.maxScore.toFixed(1)} điểm (${result.correctCount}/${result.questionCount} câu đúng).`,
         );
-        onExit();
       } catch (error: unknown) {
         markFailed();
         /* Allow a retry — the cache still holds every answer. */
@@ -265,6 +279,88 @@ export function ExamScreen({ session, onExit }: ExamScreenProps): ReactElement {
     }
     toggleFlag(activeQuestion.versionId);
   };
+
+  if (submitResult !== null) {
+    const pct = submitResult.percentage !== null ? Math.round(submitResult.percentage) : 0;
+    return (
+      <div className="min-h-screen bg-canvas px-4 py-10 sm:px-6">
+        <div className="mx-auto max-w-3xl space-y-6">
+          <Card className="border-t-2 border-t-brand-600">
+            <CardHeader className="space-y-1">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                Kết quả bài thi
+              </p>
+              <CardTitle className="text-xl text-slate-900">{session.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-2 divide-y divide-slate-200 rounded-[--radius-field] border border-slate-200 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+                <div className="px-4 py-3">
+                  <p className="text-xs text-slate-500">Tổng điểm</p>
+                  <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">
+                    {submitResult.totalScore.toFixed(1)}/{submitResult.maxScore.toFixed(1)}
+                  </p>
+                </div>
+                <div className="px-4 py-3">
+                  <p className="text-xs text-slate-500">Tỷ lệ đạt</p>
+                  <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">{pct}%</p>
+                </div>
+                <div className="px-4 py-3">
+                  <p className="text-xs text-slate-500">Câu đúng</p>
+                  <p className="mt-1 text-lg font-semibold tabular-nums text-emerald-700">
+                    {submitResult.correctCount}/{submitResult.questionCount}
+                  </p>
+                </div>
+                <div className="px-4 py-3">
+                  <p className="text-xs text-slate-500">Đã trả lời</p>
+                  <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900">
+                    {submitResult.answeredCount}/{submitResult.questionCount}
+                  </p>
+                </div>
+              </div>
+
+              <div className="divide-y divide-slate-100 rounded-[--radius-field] border border-slate-200">
+                {submitResult.results.map((item, idx) => (
+                  <div
+                    key={item.versionId}
+                    className="flex items-center justify-between gap-3 px-4 py-3"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      {item.fullyCorrect ? (
+                        <CheckCircle2 className="size-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                      ) : (
+                        <XCircle className="size-4 shrink-0 text-rose-500" aria-hidden="true" />
+                      )}
+                      <span className="truncate text-sm font-medium text-slate-800">
+                        Câu {item.orderIndex ?? idx + 1} ·{' '}
+                        {QUESTION_TYPE_LABEL[item.questionType as QuestionType] ?? item.questionType}
+                      </span>
+                    </div>
+                    <Badge variant={item.fullyCorrect ? 'success' : 'danger'}>
+                      {item.earnedPoints.toFixed(1)}/{item.maxPoints.toFixed(1)} điểm
+                    </Badge>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-end gap-3">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() => navigate(`${ROUTES.student.exams}?tab=history`)}
+                >
+                  <History className="size-4" aria-hidden="true" />
+                  Xem lịch sử làm bài
+                </Button>
+                <Button type="button" onClick={onExit}>
+                  Quay về danh sách đề
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen w-full flex-col overflow-hidden bg-canvas">

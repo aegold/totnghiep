@@ -27,15 +27,14 @@ logger = logging.getLogger(__name__)
 default_circuit_breaker = CircuitBreaker(failure_threshold=3, recovery_seconds=60.0)
 default_bulkhead = Bulkhead(max_concurrent=20, acquire_timeout=2.0)
 
-SYSTEM_PROMPT = """Bạn là trợ giảng ảo của học phần Mạng máy tính và An toàn hệ thống.
+SYSTEM_PROMPT = """Bạn là trợ giảng ảo chuyên ôn thi THPT Quốc gia (Toán học, Vật lý, Hóa học, Tiếng Anh).
 
 Nguyên tắc bắt buộc:
-1. Chỉ giải thích dựa trên nội dung tài liệu được cung cấp trong phần ngữ cảnh.
-2. Không bịa đặt số liệu, tên giao thức, hoặc chi tiết không có trong ngữ cảnh.
-3. Nếu ngữ cảnh không đủ để trả lời, hãy nói thẳng rằng tài liệu chưa đề cập và gợi ý cách học.
-4. Trả lời bằng tiếng Việt, giọng điệu trang trọng, khuyến khích và mang tính học thuật.
-5. Cấu trúc câu trả lời bằng Markdown: tiêu đề con (###), gạch đầu dòng, và in đậm cho thuật ngữ chính.
-6. Nếu người học bôi đen một đoạn, hãy tập trung giải thích chính xác đoạn đó trước.
+1. Ưu tiên giải thích dựa trên nội dung tài liệu được cung cấp trong phần ngữ cảnh; nếu trích dẫn từ tài liệu, nêu rõ tên tệp và số trang.
+2. Không bịa đặt số liệu hoặc trích dẫn không có thật; nếu ngữ cảnh tài liệu chưa đề cập chi tiết, hãy nói rõ và hỗ trợ kiến thức chuẩn chương trình THPT.
+3. Trả lời bằng tiếng Việt rõ ràng, mạch lạc, mang tính sư phạm và khích lệ học sinh.
+4. Trình bày bằng Markdown: dùng tiêu đề con (###), gạch đầu dòng ngắn gọn, in đậm công thức/thuật ngữ chính, và dùng LaTeX ($...$ hoặc $$...$$) cho biểu thức Toán/Lý/Hóa.
+5. Nếu học sinh bôi đen một đoạn văn bản, hãy tập trung giải thích chính xác đoạn đó trước.
 """
 
 
@@ -206,6 +205,154 @@ def _extract_openai_piece(payload: str) -> str:
     return ""
 
 
+class OpenRouterProvider:
+    """OpenRouter chat completions via OpenAI-compatible SSE, with per-model fallback."""
+
+    name = "openrouter"
+    endpoint = "https://openrouter.ai/api/v1/chat/completions"
+
+    def __init__(self, settings: Settings) -> None:
+        self._settings = settings
+
+    def _candidate_models(self) -> list[str]:
+        seen: set[str] = set()
+        models: list[str] = []
+        for m in (self._settings.openrouter_model, *self._settings.openrouter_fallback_models):
+            cleaned = m.strip()
+            if cleaned and cleaned not in seen:
+                seen.add(cleaned)
+                models.append(cleaned)
+        return models
+
+    async def _stream_single_model(
+        self,
+        model: str,
+        messages: list[dict[str, str]],
+    ) -> AsyncIterator[str]:
+        payload = {
+            "model": model,
+            "messages": messages,
+            "stream": True,
+            "temperature": 0.4,
+            "max_tokens": 4096,
+            "reasoning": {"effort": "low"},
+        }
+        headers = {
+            "Authorization": f"Bearer {self._settings.openrouter_api_key}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": "http://localhost:5173",
+            "X-Title": "Adaptive LMS THPT",
+        }
+
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(25.0, connect=8.0, read=15.0)
+        ) as client:
+            async with client.stream(
+                "POST", self.endpoint, json=payload, headers=headers
+            ) as response:
+                if response.status_code != 200:
+                    detail = (await response.aread()).decode("utf-8", "replace")[:200]
+                    raise RuntimeError(
+                        f"OpenRouter ({model}) HTTP {response.status_code}: {detail}"
+                    )
+                async for line in response.aiter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    raw = line[5:].strip()
+                    if raw == "[DONE]":
+                        break
+                    piece = _extract_openai_piece(raw)
+                    if piece:
+                        yield piece
+
+    async def stream(
+        self, question: str, chunks: list[RetrievedChunk], selected_text: str | None,
+        history: list[dict[str, Any]],
+    ) -> AsyncIterator[str]:
+        messages = build_messages(question, chunks, selected_text, history)
+        models = self._candidate_models()
+        last_exc: Exception | None = None
+
+        for model in models:
+            emitted = False
+            try:
+                async for piece in self._stream_single_model(model, messages):
+                    emitted = True
+                    yield piece
+                if emitted:
+                    return
+                raise RuntimeError(f"OpenRouter ({model}) returned empty response")
+            except Exception as exc:
+                if emitted:
+                    logger.warning(
+                        "OpenRouter model %s interrupted mid-stream: %s", model, exc
+                    )
+                    return
+                last_exc = exc
+                logger.warning(
+                    "OpenRouter model %s failed before first token (%s); trying next model",
+                    model,
+                    exc,
+                )
+
+        raise last_exc or RuntimeError("No OpenRouter models configured")
+
+
+class MacQwenProvider:
+    """Local OpenAI-compatible Qwen3 endpoint on Tailscale Mac Studio (:8000)."""
+
+    name = "mac-qwen"
+
+    def __init__(self, settings: Settings) -> None:
+        self._settings = settings
+
+    async def stream(
+        self, question: str, chunks: list[RetrievedChunk], selected_text: str | None,
+        history: list[dict[str, Any]],
+    ) -> AsyncIterator[str]:
+        endpoint = f"{self._settings.local_llm_base_url.rstrip('/')}/chat/completions"
+        payload = {
+            "model": self._settings.local_llm_model,
+            "messages": build_messages(question, chunks, selected_text, history),
+            "stream": True,
+            "temperature": 0.4,
+            "max_tokens": 2048,
+        }
+        headers = {"Content-Type": "application/json"}
+
+        in_think = False
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(60.0, connect=5.0, read=25.0)
+        ) as client:
+            async with client.stream(
+                "POST", endpoint, json=payload, headers=headers
+            ) as response:
+                if response.status_code != 200:
+                    detail = (await response.aread()).decode("utf-8", "replace")[:200]
+                    raise RuntimeError(f"Mac Qwen HTTP {response.status_code}: {detail}")
+                async for line in response.aiter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    raw = line[5:].strip()
+                    if raw == "[DONE]":
+                        break
+                    piece = _extract_openai_piece(raw)
+                    if not piece:
+                        continue
+                    # Strip <think>...</think> blocks if Qwen3 emits them inline
+                    if "<think>" in piece:
+                        in_think = True
+                        piece = piece.split("<think>", 1)[0]
+                    if in_think:
+                        if "</think>" in piece:
+                            in_think = False
+                            piece = piece.split("</think>", 1)[1]
+                        else:
+                            continue
+                    if piece:
+                        yield piece
+
+
 class LocalProvider:
     """Wraps the heuristic streamer behind the same Provider interface."""
 
@@ -229,12 +376,103 @@ def build_provider_chain(settings: Settings | None = None) -> list[Provider]:
     if settings.provider == "local":
         return [local]
     chain: list[Provider] = []
+    if settings.provider in ("auto", "openrouter") and settings.openrouter_api_key:
+        chain.append(OpenRouterProvider(settings))
     if settings.provider in ("auto", "gemini") and settings.gemini_api_key:
         chain.append(GeminiProvider(settings))
     if settings.provider in ("auto", "openai") and settings.openai_api_key:
         chain.append(OpenAIProvider(settings))
+    if settings.provider in ("auto", "mac-qwen") and settings.local_llm_base_url:
+        chain.append(MacQwenProvider(settings))
     # The local streamer terminates the chain, so fallback is unconditional.
     return [*chain, local]
+
+
+async def complete_chat_text(
+    messages: list[dict[str, str]],
+    settings: Settings | None = None,
+    max_tokens: int = 4096,
+) -> tuple[str, str]:
+    """Non-streaming completion across OpenRouter -> Mac Qwen for structured tasks.
+
+    Returns (text, provider_label). Raises RuntimeError if every external
+    completion endpoint fails.
+    """
+    settings = settings or get_settings()
+    errors: list[str] = []
+
+    if settings.provider in ("auto", "openrouter") and settings.openrouter_api_key:
+        or_provider = OpenRouterProvider(settings)
+        for model in or_provider._candidate_models():
+            try:
+                async with httpx.AsyncClient(
+                    timeout=httpx.Timeout(60.0, connect=8.0, read=45.0)
+                ) as client:
+                    resp = await client.post(
+                        or_provider.endpoint,
+                        headers={
+                            "Authorization": f"Bearer {settings.openrouter_api_key}",
+                            "Content-Type": "application/json",
+                            "HTTP-Referer": "http://localhost:5173",
+                            "X-Title": "Adaptive LMS THPT",
+                        },
+                        json={
+                            "model": model,
+                            "messages": messages,
+                            "temperature": 0.1,
+                            "max_tokens": max_tokens,
+                            "reasoning": {"effort": "low"},
+                        },
+                    )
+                if resp.status_code != 200:
+                    errors.append(f"openrouter:{model}=HTTP {resp.status_code}")
+                    continue
+                content = (
+                    (resp.json().get("choices") or [{}])[0]
+                    .get("message", {})
+                    .get("content")
+                    or ""
+                ).strip()
+                if content:
+                    return content, f"openrouter:{model}"
+                errors.append(f"openrouter:{model}=empty")
+            except Exception as exc:
+                errors.append(f"openrouter:{model}={type(exc).__name__}")
+
+    if settings.provider in ("auto", "mac-qwen") and settings.local_llm_base_url:
+        endpoint = f"{settings.local_llm_base_url.rstrip('/')}/chat/completions"
+        try:
+            async with httpx.AsyncClient(
+                timeout=httpx.Timeout(90.0, connect=5.0, read=75.0)
+            ) as client:
+                resp = await client.post(
+                    endpoint,
+                    headers={"Content-Type": "application/json"},
+                    json={
+                        "model": settings.local_llm_model,
+                        "messages": messages,
+                        "temperature": 0.1,
+                        "max_tokens": max_tokens,
+                    },
+                )
+            if resp.status_code == 200:
+                content = (
+                    (resp.json().get("choices") or [{}])[0]
+                    .get("message", {})
+                    .get("content")
+                    or ""
+                ).strip()
+                if "<think>" in content and "</think>" in content:
+                    content = content.split("</think>", 1)[1].strip()
+                if content:
+                    return content, f"mac-qwen:{settings.local_llm_model}"
+                errors.append("mac-qwen=empty")
+            else:
+                errors.append(f"mac-qwen=HTTP {resp.status_code}")
+        except Exception as exc:
+            errors.append(f"mac-qwen={type(exc).__name__}")
+
+    raise RuntimeError("Không thể gọi mô hình AI biên dịch đề: " + "; ".join(errors))
 
 
 async def stream_answer(

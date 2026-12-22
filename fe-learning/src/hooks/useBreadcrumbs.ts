@@ -15,14 +15,14 @@ export interface Crumb {
  * anything else falls back to sentence-casing the slug.
  */
 const SEGMENT_LABEL: Readonly<Record<string, string>> = {
-  student: 'Sinh viên',
-  teacher: 'Giảng viên',
+  student: 'Học sinh',
+  teacher: 'Giáo viên',
   admin: 'Quản trị',
   dashboard: 'Bảng điều khiển',
   courses: 'Môn học',
   exams: 'Kỳ thi',
   grading: 'Chấm điểm',
-  students: 'Sinh viên',
+  students: 'Học sinh',
   users: 'Người dùng',
   settings: 'Cài đặt',
   progress: 'Tiến độ',

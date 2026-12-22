@@ -1,15 +1,15 @@
 import {
+  BarChart3,
   BookOpen,
-  BrainCircuit,
   ClipboardCheck,
+  FilePlus2,
   FileStack,
-  FlaskConical,
   GraduationCap,
   LayoutDashboard,
+  MessageSquare,
   Network,
   Settings,
   ShieldCheck,
-  TrendingUp,
   UserCog,
   Users,
   type LucideIcon,
@@ -29,25 +29,25 @@ export interface NavigationItem {
 /** Per-role navigation. Order here is the order shown in the sidebar. */
 const NAVIGATION_BY_ROLE: Readonly<Record<RoleType, readonly NavigationItem[]>> = {
   [RoleType.STUDENT]: [
-    { label: 'Bảng điều khiển', to: ROUTES.student.dashboard, icon: LayoutDashboard, showInSidebar: true },
-    { label: 'Môn học của tôi', to: ROUTES.student.courses, icon: BookOpen, showInSidebar: true },
-    { label: 'Kỳ thi của tôi', to: ROUTES.student.exams, icon: ClipboardCheck, showInSidebar: true },
-    { label: 'Trợ giảng AI', to: ROUTES.student.aiTutor, icon: BrainCircuit, showInSidebar: true },
-    { label: 'Tiến độ học tập', to: ROUTES.student.progress, icon: TrendingUp, showInSidebar: true },
-    { label: 'Cây tri thức thích ứng', to: ROUTES.student.skills, icon: Network, showInSidebar: true },
-    { label: 'Trình soạn câu hỏi', to: ROUTES.student.enginePreview, icon: FlaskConical, showInSidebar: true },
+    { label: 'Tổng quan học tập', to: ROUTES.student.dashboard, icon: LayoutDashboard, showInSidebar: true },
+    { label: 'Khóa học & Tài liệu', to: ROUTES.student.courses, icon: BookOpen, showInSidebar: true },
+    { label: 'Luyện đề & Lịch sử', to: ROUTES.student.exams, icon: ClipboardCheck, showInSidebar: true },
+    { label: 'Trợ giảng AI', to: ROUTES.student.aiTutor, icon: MessageSquare, showInSidebar: true },
+    { label: 'Lộ trình tri thức', to: ROUTES.student.skills, icon: Network, showInSidebar: true },
   ],
   [RoleType.TEACHER]: [
-    { label: 'Bảng điều khiển', to: ROUTES.teacher.dashboard, icon: LayoutDashboard, showInSidebar: true },
-    { label: 'Môn học của tôi', to: ROUTES.teacher.courses, icon: BookOpen, showInSidebar: true },
-    { label: 'Kỳ thi', to: ROUTES.teacher.exams, icon: FileStack, showInSidebar: true },
-    { label: 'Chấm điểm', to: ROUTES.teacher.grading, icon: ClipboardCheck, showInSidebar: true },
-    { label: 'Sinh viên', to: ROUTES.teacher.students, icon: Users, showInSidebar: true },
+    { label: 'Tổng quan lớp học', to: ROUTES.teacher.dashboard, icon: LayoutDashboard, showInSidebar: true },
+    { label: 'Môn học & Học liệu', to: ROUTES.teacher.courses, icon: BookOpen, showInSidebar: true },
+    { label: 'Ngân hàng câu hỏi', to: ROUTES.teacher.questions, icon: FilePlus2, showInSidebar: true },
+    { label: 'Đề thi & Bài làm', to: ROUTES.teacher.exams, icon: FileStack, showInSidebar: true },
+    { label: 'Kết quả & Chấm điểm', to: ROUTES.teacher.grading, icon: ClipboardCheck, showInSidebar: true },
+    { label: 'Học sinh', to: ROUTES.teacher.students, icon: Users, showInSidebar: true },
+    { label: 'Phân tích học tập', to: ROUTES.teacher.analytics, icon: BarChart3, showInSidebar: true },
   ],
   [RoleType.ADMIN]: [
-    { label: 'Bảng điều khiển', to: ROUTES.admin.dashboard, icon: LayoutDashboard, showInSidebar: true },
-    { label: 'Người dùng', to: ROUTES.admin.users, icon: UserCog, showInSidebar: true },
-    { label: 'Môn học', to: ROUTES.admin.courses, icon: GraduationCap, showInSidebar: true },
+    { label: 'Tổng quan hệ thống', to: ROUTES.admin.dashboard, icon: LayoutDashboard, showInSidebar: true },
+    { label: 'Quản lý người dùng', to: ROUTES.admin.users, icon: UserCog, showInSidebar: true },
+    { label: 'Danh mục môn học', to: ROUTES.admin.courses, icon: GraduationCap, showInSidebar: true },
     { label: 'Cài đặt hệ thống', to: ROUTES.admin.settings, icon: Settings, showInSidebar: true },
   ],
 };
@@ -93,7 +93,7 @@ export const ROLE_ICON: Readonly<Record<RoleType, LucideIcon>> = {
 };
 
 export const ROLE_LABEL: Readonly<Record<RoleType, string>> = {
-  [RoleType.ADMIN]: 'Administrator',
-  [RoleType.TEACHER]: 'Teacher',
-  [RoleType.STUDENT]: 'Student',
+  [RoleType.ADMIN]: 'Quản trị viên',
+  [RoleType.TEACHER]: 'Giáo viên',
+  [RoleType.STUDENT]: 'Học sinh',
 };

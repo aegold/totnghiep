@@ -1,5 +1,7 @@
-import { ArrowDown, ArrowUp, GripVertical } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, GripVertical } from 'lucide-react';
 import { useState, type DragEvent, type ReactElement } from 'react';
+
+import { Button } from '@/components/ui/button';
 
 import { RichText } from '@/features/question-engine/components/RichText';
 import type {
@@ -190,6 +192,27 @@ export function OrderingRenderer({
           );
         })}
       </ol>
+
+      {!disabled && (
+        <div className="flex items-center justify-between gap-3 pt-1">
+          {value.submittedOrder.length === 0 ? (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => emitOrder(currentOrder)}
+            >
+              <Check className="size-4" aria-hidden="true" />
+              Xác nhận thứ tự hiện tại
+            </Button>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+              <Check className="size-3.5" aria-hidden="true" />
+              Đã ghi nhận thứ tự trả lời
+            </span>
+          )}
+        </div>
+      )}
 
       {payload.hint !== undefined && <p className="text-xs text-slate-500">{payload.hint}</p>}
     </div>

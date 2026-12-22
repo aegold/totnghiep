@@ -1,15 +1,10 @@
-import { BookOpen, ChevronRight, FileText, Video } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChevronRight, FileText, Loader2, Video } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
 import { ChatSidebar } from '@/features/course-learning/ai-tutor/ChatSidebar';
 import { ContentViewer } from '@/features/course-learning/components/ContentViewer';
 import { WorkspaceLayout } from '@/features/course-learning/WorkspaceLayout';
-import {
-  MOCK_COURSE,
-  MOCK_PROGRESS,
-  MOCK_SUGGESTIONS,
-} from '@/features/course-learning/mock/mockCourse';
 import { useSSEChat } from '@/hooks/useSSEChat';
 import type {
   CourseMaterial,
@@ -17,8 +12,11 @@ import type {
   MaterialProgress,
   MaterialSelection,
   MaterialType,
+  TutorSuggestion,
 } from '@/features/course-learning/types';
 import { http } from '@/lib/apiClient';
+import { getSubjectLabel } from '@/lib/i18n/labels';
+import { ROUTES } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 
 interface BackendCourseOutline {
@@ -57,6 +55,24 @@ const TYPE_ICON = {
   SLIDES: FileText,
 } as const;
 
+const TUTOR_SUGGESTIONS: readonly TutorSuggestion[] = [
+  {
+    id: 'summary',
+    label: 'Tóm tắt trọng tâm',
+    prompt: 'Tóm tắt các ý chính và công thức trọng tâm trong bài học này.',
+  },
+  {
+    id: 'example',
+    label: 'Bài tập ví dụ',
+    prompt: 'Cho tôi một câu hỏi trắc nghiệm ôn tập kèm giải thích từng bước.',
+  },
+  {
+    id: 'explain',
+    label: 'Giải thích dễ hiểu',
+    prompt: 'Giải thích nội dung bài học này bằng ví dụ dễ hiểu hơn.',
+  },
+];
+
 /**
  * The interactive learning workspace.
  *
@@ -66,18 +82,19 @@ const TYPE_ICON = {
 export function CourseWorkspacePage(): ReactElement {
   const params = useParams<{ courseId: string }>();
   const parsedId: number = Number.parseInt(params['courseId'] ?? '1', 10);
-  const targetCourseId: number = Number.isInteger(parsedId) ? parsedId : MOCK_COURSE.courseId;
+  const targetCourseId: number = Number.isInteger(parsedId) ? parsedId : 1;
 
-  const [course, setCourse] = useState<CourseOutline>(() => ({
-    ...MOCK_COURSE,
-    courseId: targetCourseId,
-  }));
+  const [course, setCourse] = useState<CourseOutline | null>(null);
   const [lessonByMaterial, setLessonByMaterial] = useState<Record<number, number>>({});
-  const [activeMaterialId, setActiveMaterialId] = useState<number>(101);
-  const [progressMap, setProgressMap] = useState<Record<number, MaterialProgress>>(MOCK_PROGRESS);
+  const [activeMaterialId, setActiveMaterialId] = useState<number>(0);
+  const [progressMap, setProgressMap] = useState<Record<number, MaterialProgress>>({});
+  const [loading, setLoading] = useState<boolean>(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
+    setLoadError(null);
     void http
       .get<BackendCourseOutline>(`/student/courses/${targetCourseId}/outline`)
       .then((dto) => {
@@ -114,27 +131,36 @@ export function CourseWorkspacePage(): ReactElement {
           courseId: dto.courseId,
           code: dto.code || `COURSE-${dto.courseId}`,
           title: dto.title,
-          term: dto.term || 'Học kỳ hiện tại',
+          term: dto.term || 'Ôn thi THPT Quốc gia',
           modules,
         });
         if (firstMat) {
           setActiveMaterialId(firstMat.materialId);
-          setProgressMap({});
+        }
+        setProgressMap({});
+      })
+      .catch((cause: unknown) => {
+        if (active) {
+          setLoadError(
+            cause instanceof Error ? cause.message : 'Không tải được nội dung khóa học.',
+          );
         }
       })
-      .catch(() => {
-        // Offline/mock fallback keeps demo usable when backend has no matching course.
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
       });
     return () => {
       active = false;
     };
   }, [targetCourseId]);
 
-  const chat = useSSEChat({ courseId: course.courseId });
+  const chat = useSSEChat({ courseId: course?.courseId ?? targetCourseId });
 
   const activeMaterial: CourseMaterial | undefined = useMemo(
     () =>
-      course.modules
+      (course?.modules ?? [])
         .flatMap((module) => module.materials)
         .find((material) => material.materialId === activeMaterialId),
     [course, activeMaterialId],
@@ -155,9 +181,9 @@ export function CourseWorkspacePage(): ReactElement {
       const lessonId = lessonByMaterial[activeMaterialId];
       if (lessonId !== undefined) {
         void http
-          .post(`/student/lessons/${lessonId}/progress`, {
+          .put(`/student/lessons/${lessonId}/progress`, {
             lastWatchedSeconds: Math.max(0, Math.round(update.lastWatchedSeconds)),
-            completed: update.percentComplete >= 0.99 ? 1 : 0,
+            completed: update.percentComplete >= 0.99,
           })
           .catch(() => undefined);
       }
@@ -174,11 +200,18 @@ export function CourseWorkspacePage(): ReactElement {
     [chat],
   );
 
-  const outline = (
+  const outline = course ? (
     <nav className="w-full space-y-4 overflow-y-auto p-4" aria-label="Danh sách nội dung môn học">
       <div>
+        <Link
+          to={ROUTES.student.courses}
+          className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-brand-700"
+        >
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          Danh sách khóa học
+        </Link>
         <p className="text-[0.7rem] font-semibold uppercase tracking-wide text-slate-400">
-          {course.code} · {course.term}
+          {getSubjectLabel(course.code)} · {course.term}
         </p>
         <h1 className="mt-0.5 text-sm font-semibold text-slate-900">{course.title}</h1>
       </div>
@@ -224,12 +257,29 @@ export function CourseWorkspacePage(): ReactElement {
         </div>
       ))}
     </nav>
-  );
+  ) : null;
+
+  if (loading) {
+    return (
+      <div className="flex h-screen items-center justify-center gap-2 text-sm text-slate-500">
+        <Loader2 className="size-5 animate-spin text-brand-600" aria-hidden="true" />
+        Đang tải nội dung môn học…
+      </div>
+    );
+  }
+
+  if (loadError !== null || course === null) {
+    return (
+      <div className="flex h-screen items-center justify-center p-6 text-center text-sm text-rose-700">
+        {loadError ?? 'Không tìm thấy khóa học này.'}
+      </div>
+    );
+  }
 
   if (activeMaterial === undefined) {
     return (
-      <div className="flex h-full items-center justify-center text-sm text-slate-500">
-        Hãy chọn một tài liệu để bắt đầu học.
+      <div className="flex h-screen items-center justify-center text-sm text-slate-500">
+        Môn học này chưa có tài liệu bài giảng nào.
       </div>
     );
   }
@@ -269,7 +319,7 @@ export function CourseWorkspacePage(): ReactElement {
           isStreaming={chat.isStreaming}
           error={chat.error}
           selectionContext={chat.activeSelection}
-          suggestions={MOCK_SUGGESTIONS}
+          suggestions={TUTOR_SUGGESTIONS}
           onSend={(prompt: string) => void chat.send(prompt)}
           onStop={chat.abort}
           onClear={chat.clear}

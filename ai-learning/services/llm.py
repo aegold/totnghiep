@@ -391,7 +391,7 @@ def build_provider_chain(settings: Settings | None = None) -> list[Provider]:
 async def complete_chat_text(
     messages: list[dict[str, str]],
     settings: Settings | None = None,
-    max_tokens: int = 4096,
+    max_tokens: int = 8192,
 ) -> tuple[str, str]:
     """Non-streaming completion across OpenRouter -> Mac Qwen for structured tasks.
 
@@ -406,7 +406,7 @@ async def complete_chat_text(
         for model in or_provider._candidate_models():
             try:
                 async with httpx.AsyncClient(
-                    timeout=httpx.Timeout(60.0, connect=8.0, read=45.0)
+                    timeout=httpx.Timeout(90.0, connect=8.0, read=75.0)
                 ) as client:
                     resp = await client.post(
                         or_provider.endpoint,
@@ -421,7 +421,7 @@ async def complete_chat_text(
                             "messages": messages,
                             "temperature": 0.1,
                             "max_tokens": max_tokens,
-                            "reasoning": {"effort": "low"},
+                            "reasoning": {"enabled": False},
                         },
                     )
                 if resp.status_code != 200:
@@ -441,6 +441,14 @@ async def complete_chat_text(
 
     if settings.provider in ("auto", "mac-qwen") and settings.local_llm_base_url:
         endpoint = f"{settings.local_llm_base_url.rstrip('/')}/chat/completions"
+        no_think_messages = [
+            (
+                {**m, "content": f"/no_think\n{m['content']}"}
+                if i == 0 and m.get("role") == "system"
+                else m
+            )
+            for i, m in enumerate(messages)
+        ]
         try:
             async with httpx.AsyncClient(
                 timeout=httpx.Timeout(90.0, connect=5.0, read=75.0)
@@ -450,9 +458,10 @@ async def complete_chat_text(
                     headers={"Content-Type": "application/json"},
                     json={
                         "model": settings.local_llm_model,
-                        "messages": messages,
+                        "messages": no_think_messages,
                         "temperature": 0.1,
                         "max_tokens": max_tokens,
+                        "chat_template_kwargs": {"enable_thinking": False},
                     },
                 )
             if resp.status_code == 200:
@@ -471,6 +480,48 @@ async def complete_chat_text(
                 errors.append(f"mac-qwen=HTTP {resp.status_code}")
         except Exception as exc:
             errors.append(f"mac-qwen={type(exc).__name__}")
+
+    if settings.provider in ("auto", "local-vl") and settings.vl_ocr_base_url:
+        endpoint = f"{settings.vl_ocr_base_url.rstrip('/')}/chat/completions"
+        no_think_messages = [
+            (
+                {**m, "content": f"/no_think\n{m['content']}"}
+                if i == 0 and m.get("role") == "system"
+                else m
+            )
+            for i, m in enumerate(messages)
+        ]
+        try:
+            async with httpx.AsyncClient(
+                timeout=httpx.Timeout(120.0, connect=5.0, read=110.0)
+            ) as client:
+                resp = await client.post(
+                    endpoint,
+                    headers={"Content-Type": "application/json"},
+                    json={
+                        "model": settings.vl_ocr_model,
+                        "messages": no_think_messages,
+                        "temperature": 0.1,
+                        "max_tokens": max_tokens,
+                        "chat_template_kwargs": {"enable_thinking": False},
+                    },
+                )
+            if resp.status_code == 200:
+                content = (
+                    (resp.json().get("choices") or [{}])[0]
+                    .get("message", {})
+                    .get("content")
+                    or ""
+                ).strip()
+                if "<think>" in content and "</think>" in content:
+                    content = content.split("</think>", 1)[1].strip()
+                if content:
+                    return content, f"local-vl:{settings.vl_ocr_model}"
+                errors.append("local-vl=empty")
+            else:
+                errors.append(f"local-vl=HTTP {resp.status_code}")
+        except Exception as exc:
+            errors.append(f"local-vl={type(exc).__name__}")
 
     raise RuntimeError("Không thể gọi mô hình AI biên dịch đề: " + "; ".join(errors))
 

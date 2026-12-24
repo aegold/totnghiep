@@ -1,4 +1,4 @@
-import { BarChart3, Clock, Eye, FileStack, Loader2, RotateCcw, Sparkles } from 'lucide-react';
+import { BarChart3, Clock, Eye, FileStack, Loader2, PenLine, RotateCcw, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
@@ -92,12 +92,20 @@ export function TeacherExamsPage(): ReactElement {
         description="Danh sách toàn bộ bài thi thuộc các môn học bạn đang giảng dạy."
         icon={FileStack}
         actions={
-          <Button asChild>
-            <Link to={ROUTES.teacher.examImport}>
-              <Sparkles className="size-4" aria-hidden="true" />
-              Nhập đề từ Word/PDF (AI)
-            </Link>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button asChild variant="secondary">
+              <Link to={ROUTES.teacher.examCreate}>
+                <PenLine className="size-4" aria-hidden="true" />
+                Tạo đề thủ công
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link to={ROUTES.teacher.examImport}>
+                <Sparkles className="size-4" aria-hidden="true" />
+                Nhập đề từ Word/PDF (AI)
+              </Link>
+            </Button>
+          </div>
         }
       />
 

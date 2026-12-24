@@ -48,6 +48,9 @@ export const TeacherCoursesPage = lazy<ComponentType>(
 export const TeacherExamsPage = lazy<ComponentType>(
   () => import('@/features/teacher/pages/TeacherExamsPage'),
 );
+export const TeacherExamCreatePage = lazy<ComponentType>(
+  () => import('@/features/teacher/pages/TeacherExamCreatePage'),
+);
 export const TeacherExamImportPage = lazy<ComponentType>(
   () => import('@/features/teacher/pages/TeacherExamImportPage'),
 );
@@ -195,6 +198,15 @@ export const TEACHER_SUBTREE: SubtreeConfig = {
       render: () => (
         <Suspense fallback={<EnginePreviewSkeleton />}>
           <TeacherExamsPage />
+        </Suspense>
+      ),
+    },
+    {
+      path: ROUTES.teacher.examCreate,
+      crumb: 'Tạo đề thủ công',
+      render: () => (
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <TeacherExamCreatePage />
         </Suspense>
       ),
     },

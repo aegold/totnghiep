@@ -39,8 +39,11 @@ class Settings:
     openrouter_api_key: str = ""
     openrouter_model: str = "google/gemma-4-31b-it:free"
     openrouter_fallback_models: tuple[str, ...] = ("google/gemma-4-26b-a4b-it:free",)
-    ocr_service_url: str = "http://100.117.83.71:8005"
+    ocr_service_url: str = "http://100.117.83.71:8006"
     ocr_timeout_seconds: float = 60.0
+    vl_ocr_base_url: str = "http://100.117.83.71:11435/v1"
+    vl_ocr_model: str = "qwen3-vl:8b-instruct-q4_K_M"
+    vl_ocr_timeout_seconds: float = 120.0
     local_llm_base_url: str = ""
     local_llm_model: str = "qwen3-30b-a3b"
 
@@ -73,8 +76,11 @@ def get_settings() -> Settings:
         openrouter_fallback_models=_parse_csv(
             os.getenv("OPENROUTER_FALLBACK_MODELS", "google/gemma-4-26b-a4b-it:free")
         ),
-        ocr_service_url=os.getenv("OCR_SERVICE_URL", "http://100.117.83.71:8005").strip().rstrip("/"),
+        ocr_service_url=os.getenv("OCR_SERVICE_URL", "http://100.117.83.71:8006").strip().rstrip("/"),
         ocr_timeout_seconds=float(os.getenv("OCR_TIMEOUT_SECONDS", "60")),
+        vl_ocr_base_url=os.getenv("VL_OCR_BASE_URL", "http://100.117.83.71:11435/v1").strip().rstrip("/"),
+        vl_ocr_model=os.getenv("VL_OCR_MODEL", "qwen3-vl:8b-instruct-q4_K_M").strip(),
+        vl_ocr_timeout_seconds=float(os.getenv("VL_OCR_TIMEOUT_SECONDS", "120")),
         local_llm_base_url=os.getenv("LOCAL_LLM_BASE_URL", "http://100.108.55.115:8000/v1").strip().rstrip("/"),
         local_llm_model=os.getenv("LOCAL_LLM_MODEL", "qwen3-30b-a3b").strip(),
     )

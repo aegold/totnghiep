@@ -54,7 +54,7 @@ export function AppLayout(): ReactElement {
   }, [isDesktop, isMobileSidebarOpen, setMobileSidebarOpen]);
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-canvas">
+    <div className="flex h-dvh w-full overflow-hidden bg-canvas">
       {/* Desktop sidebar */}
       {isDesktop && (
         <aside className="shrink-0">
@@ -78,7 +78,7 @@ export function AppLayout(): ReactElement {
       )}
 
       {/* Main column */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <AppHeader isDesktop={isDesktop} />
 
         <main

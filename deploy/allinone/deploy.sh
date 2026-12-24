@@ -17,7 +17,7 @@ set +a
 HOST_PORT="${HOST_PORT:-18080}"
 
 echo "[deploy] Đang build image totnghiep-lms:latest (1 container duy nhất)..."
-docker build -f "${ROOT_DIR}/Dockerfile.allinone" -t totnghiep-lms:latest "$ROOT_DIR"
+docker build --target runtime -f "${ROOT_DIR}/Dockerfile.allinone" -t totnghiep-lms:latest "$ROOT_DIR"
 
 docker rm -f lms-allinone lms-dev >/dev/null 2>&1 || true
 

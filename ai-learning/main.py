@@ -9,19 +9,23 @@ through `useSSEChat` / `SSEParser`. The wire contract is documented in
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import os
+import re
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, AsyncIterator
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from services import sse
 from services.config import get_settings
-from services.exam_compiler import compile_exam_questions
+from services.exam_compiler import compile_exam_questions, extract_answers_and_explanations
 from services.exam_extractor import extract_exam_text
 from services.llm import build_provider_chain, default_circuit_breaker, stream_answer
 from services.rag_service import RagService
@@ -86,6 +90,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=r"^https?://.*$",
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
@@ -108,6 +113,56 @@ async def health() -> dict[str, Any]:
         "cache": _response_cache.stats(),
         "circuitBreakers": default_circuit_breaker.snapshot(),
     }
+
+
+DEBUG_IMPORT_DIR = Path("/data/debug_imports") if Path("/data").exists() else Path("./data/debug_imports")
+
+
+def _save_debug_import(
+    filename: str,
+    extracted_text: str,
+    extraction_method: str,
+    cleaned_noise_count: int,
+    questions: list[dict[str, Any]],
+) -> str | None:
+    """Save a temporary JSON comparison file of the import run (keeps latest 20)."""
+    try:
+        DEBUG_IMPORT_DIR.mkdir(parents=True, exist_ok=True)
+        ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+        safe_stem = re.sub(r"[^a-zA-Z0-9._-]+", "_", Path(filename).stem)[:40] or "exam"
+        out_name = f"{ts}_{safe_stem}.json"
+        answers, explanations = extract_answers_and_explanations(extracted_text)
+        payload = {
+            "filename": filename,
+            "timestampUtc": ts,
+            "extractionMethod": extraction_method,
+            "cleanedNoiseCount": cleaned_noise_count,
+            "detectedAnswerKey": answers,
+            "detectedExplanations": explanations,
+            "questionCount": len(questions),
+            "cleanedText": extracted_text,
+            "compiledQuestions": questions,
+        }
+        (DEBUG_IMPORT_DIR / out_name).write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        files = sorted(DEBUG_IMPORT_DIR.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        for old in files[20:]:
+            old.unlink(missing_ok=True)
+        return out_name
+    except Exception as exc:
+        logger.warning("Failed to save debug import file: %s", exc)
+        return None
+
+
+@app.get("/api/v1/ai/exams/debug/{debug_name}")
+async def download_debug_import(debug_name: str) -> Any:
+    """Download a temporary JSON comparison file produced during exam import."""
+    safe = Path(debug_name).name
+    target = DEBUG_IMPORT_DIR / safe
+    if not safe.endswith(".json") or not target.is_file():
+        return JSONResponse(status_code=404, content={"success": False, "message": "Không tìm thấy file đối chiếu."})
+    return FileResponse(path=str(target), media_type="application/json", filename=safe)
 
 
 @app.post("/api/v1/ai/exams/parse-file")
@@ -151,8 +206,32 @@ async def parse_exam_file(
             },
         )
 
-    questions, provider = await compile_exam_questions(
-        extracted.text, subject_code=subjectCode
+    try:
+        questions, provider = await compile_exam_questions(
+            extracted.text, subject_code=subjectCode
+        )
+    except Exception as exc:
+        logger.exception("compile_exam_questions failed: %s", exc)
+        return JSONResponse(
+            status_code=500,
+            content={
+                "success": False,
+                "message": f"Lỗi biên dịch câu hỏi bằng AI: {exc}",
+            },
+        )
+    answered_count = sum(1 for q in questions if q.get("hasAnswer"))
+    missing_answer_count = len(questions) - answered_count
+    group_ids = {
+        q["contentPayload"].get("groupId")
+        for q in questions
+        if isinstance(q.get("contentPayload"), dict) and q["contentPayload"].get("groupId")
+    }
+    debug_file = _save_debug_import(
+        filename=file.filename or "exam.pdf",
+        extracted_text=extracted.text,
+        extraction_method=extracted.extraction_method,
+        cleaned_noise_count=extracted.cleaned_noise_count,
+        questions=questions,
     )
     return {
         "success": True,
@@ -163,11 +242,149 @@ async def parse_exam_file(
             "ocrPages": extracted.ocr_pages,
             "warnings": extracted.warnings,
             "provider": provider,
+            "hasAnswerKey": answered_count > 0,
+            "answeredCount": answered_count,
+            "missingAnswerCount": missing_answer_count,
+            "groupCount": len(group_ids),
+            "cleanedNoiseCount": extracted.cleaned_noise_count,
+            "debugFile": debug_file,
             "rawTextPreview": extracted.text[:1200],
             "questions": questions,
         },
         "message": f"Đã biên dịch {len(questions)} câu hỏi từ tệp.",
     }
+
+
+@app.post("/api/v1/ai/exams/parse-file-stream")
+async def parse_exam_file_stream(
+    file: UploadFile = File(...),
+    subjectCode: str = Form("TOAN"),  # noqa: N803
+    ocrMode: str = Form("auto"),  # noqa: N803
+) -> Any:
+    """Stream real-time extraction/OCR and LLM compilation progress as SSE."""
+    raw_bytes = await file.read()
+    filename = file.filename or "exam.pdf"
+    if not raw_bytes:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": "Tệp tải lên bị rỗng."},
+        )
+    if len(raw_bytes) > 15 * 1024 * 1024:
+        return JSONResponse(
+            status_code=400,
+            content={"success": False, "message": "Kích thước tệp vượt quá 15MB."},
+        )
+
+    queue: asyncio.Queue[tuple[str, dict[str, Any]] | None] = asyncio.Queue()
+
+    async def on_extract_progress(current: int, total: int, message: str) -> None:
+        max_extract_pct = 40 if ocrMode in ("vl_ocr", "force_ocr") else 12
+        pct = 3 + int((current / max(1, total)) * max_extract_pct)
+        await queue.put(
+            ("progress", {"stage": "extract", "current": current, "total": total, "percent": pct, "message": message})
+        )
+
+    async def on_compile_progress(current: int, total: int, message: str, explicit_pct: int | None = None) -> None:
+        pct = explicit_pct if explicit_pct is not None else (15 + int((current / max(1, total)) * 80))
+        await queue.put(
+            ("progress", {"stage": "compile", "current": current, "total": total, "percent": pct, "message": message})
+        )
+
+    async def worker() -> None:
+        try:
+            await queue.put(
+                ("progress", {"stage": "extract", "current": 0, "total": 1, "percent": 3, "message": "Đang khởi tạo trình trích xuất…"})
+            )
+            extracted = await extract_exam_text(
+                filename=filename,
+                raw_bytes=raw_bytes,
+                subject_code=subjectCode,
+                ocr_mode=ocrMode,
+                on_progress=on_extract_progress,
+            )
+            if not extracted.text.strip():
+                await queue.put(
+                    ("error", {"success": False, "message": "Không trích xuất được nội dung văn bản từ tệp này."})
+                )
+                return
+
+            await queue.put(
+                ("progress", {"stage": "compile", "current": 0, "total": 1, "percent": 15, "message": "Đang phân tích cấu trúc & biên dịch câu hỏi…"})
+            )
+            questions, provider = await compile_exam_questions(
+                extracted.text,
+                subject_code=subjectCode,
+                on_progress=on_compile_progress,
+            )
+            answered_count = sum(1 for q in questions if q.get("hasAnswer"))
+            missing_answer_count = len(questions) - answered_count
+            group_ids = {
+                q["contentPayload"].get("groupId")
+                for q in questions
+                if isinstance(q.get("contentPayload"), dict) and q["contentPayload"].get("groupId")
+            }
+            debug_file = _save_debug_import(
+                filename=filename,
+                extracted_text=extracted.text,
+                extraction_method=extracted.extraction_method,
+                cleaned_noise_count=extracted.cleaned_noise_count,
+                questions=questions,
+            )
+            await queue.put(
+                (
+                    "result",
+                    {
+                        "success": True,
+                        "data": {
+                            "filename": filename,
+                            "extractionMethod": extracted.extraction_method,
+                            "pageCount": extracted.page_count,
+                            "ocrPages": extracted.ocr_pages,
+                            "warnings": extracted.warnings,
+                            "provider": provider,
+                            "hasAnswerKey": answered_count > 0,
+                            "answeredCount": answered_count,
+                            "missingAnswerCount": missing_answer_count,
+                            "groupCount": len(group_ids),
+                            "cleanedNoiseCount": extracted.cleaned_noise_count,
+                            "debugFile": debug_file,
+                            "rawTextPreview": extracted.text[:1200],
+                            "questions": questions,
+                        },
+                        "message": f"Đã biên dịch {len(questions)} câu hỏi từ tệp.",
+                    },
+                )
+            )
+        except Exception as exc:
+            logger.exception("parse_exam_file_stream failed: %s", exc)
+            await queue.put(
+                ("error", {"success": False, "message": f"Lỗi biên dịch đề thi: {exc}"})
+            )
+        finally:
+            await queue.put(None)
+
+    async def event_stream() -> AsyncIterator[str]:
+        task = asyncio.create_task(worker())
+        try:
+            while True:
+                item = await queue.get()
+                if item is None:
+                    break
+                event_name, payload = item
+                yield f"event: {event_name}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+        finally:
+            if not task.done():
+                task.cancel()
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 
 @app.post("/api/v1/ai/tutor/chat-stream")

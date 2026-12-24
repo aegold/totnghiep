@@ -1,6 +1,10 @@
 import { HelpCircle, type LucideIcon } from 'lucide-react';
 import type { ComponentType, ReactElement } from 'react';
 
+import {
+  extractPassageMeta,
+  PassageBox,
+} from '@/features/question-engine/components/PassageBox';
 import { FillInBlankRenderer } from '@/features/question-engine/renderers/FillInBlankRenderer';
 import { MatchingRenderer } from '@/features/question-engine/renderers/MatchingRenderer';
 import { MultipleChoiceRenderer } from '@/features/question-engine/renderers/MultipleChoiceRenderer';
@@ -114,6 +118,8 @@ export interface DynamicQuestionRendererProps {
   disabled?: boolean;
   /** Namespaces generated DOM ids when several questions share a page. */
   idPrefix?: string;
+  /** Suppresses the shared passage block when the parent already renders it once for a group. */
+  hidePassage?: boolean;
   className?: string;
 }
 
@@ -243,7 +249,14 @@ export function DynamicQuestionRenderer(props: DynamicQuestionRendererProps): Re
     return <UnsupportedQuestion questionType={questionType} className={className} />;
   }
 
-  return <div className={className}>{rendered}</div>;
+  const passageMeta = props.hidePassage ? null : extractPassageMeta(props.payload);
+
+  return (
+    <div className={className}>
+      {passageMeta && <PassageBox meta={passageMeta} />}
+      {rendered}
+    </div>
+  );
 }
 
 export default DynamicQuestionRenderer;

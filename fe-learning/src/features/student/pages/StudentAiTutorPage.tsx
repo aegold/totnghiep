@@ -76,7 +76,7 @@ export function StudentAiTutorPage(): ReactElement {
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [chat.messages, chat.streamingContent]);
+  }, [chat.messages, chat.streamingContent, chat.isStreaming]);
 
   const prompts =
     PROMPTS_BY_SUBJECT[selectedCourse?.code ?? ''] ?? [
@@ -152,7 +152,7 @@ export function StudentAiTutorPage(): ReactElement {
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
             Đang tải ngữ cảnh môn học…
           </div>
-        ) : chat.messages.length === 0 && !chat.streamingContent ? (
+        ) : chat.messages.length === 0 && !chat.streamingContent && !chat.isStreaming ? (
           <div className="mx-auto flex h-full max-w-xl flex-col justify-center gap-5">
             <div className="text-center">
               <p className="text-base font-semibold text-slate-900">
@@ -196,9 +196,30 @@ export function StudentAiTutorPage(): ReactElement {
               </div>
             ))}
 
+            {chat.isStreaming && !chat.streamingContent && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex items-center gap-2.5 rounded-[--radius-card] border border-brand-200 bg-brand-50/60 px-4 py-3 text-sm text-brand-800"
+              >
+                <Loader2 className="size-4 shrink-0 animate-spin text-brand-600" aria-hidden="true" />
+                <span>AI đang suy nghĩ và tìm kiếm tài liệu liên quan…</span>
+              </div>
+            )}
+
             {chat.streamingContent && (
               <div className="rounded-[--radius-card] border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900">
-                <TutorMarkdown content={chat.streamingContent} />
+                <TutorMarkdown content={chat.streamingContent} isStreaming={chat.isStreaming} />
+                {chat.isStreaming && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="mt-2 flex items-center gap-1.5 text-xs font-medium text-brand-600"
+                  >
+                    <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                    <span>AI đang trả lời…</span>
+                  </div>
+                )}
               </div>
             )}
 

@@ -41,7 +41,8 @@ public class CorsConfig implements WebMvcConfigurer {
     public UrlBasedCorsConfigurationSource corsConfigurationSource() {
         final CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(properties.allowedOrigins());
+        // Support localhost:5173, localhost:18080, 127.0.0.1:*, and Tailscale/LAN origins with credentials
+        configuration.setAllowedOriginPatterns(List.of("http://*", "https://*"));
         configuration.setAllowedMethods(properties.allowedMethods());
         configuration.setAllowedHeaders(properties.allowedHeaders());
         configuration.setExposedHeaders(properties.exposedHeaders());
@@ -57,7 +58,7 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(final CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins(properties.allowedOrigins().toArray(String[]::new))
+                .allowedOriginPatterns("http://*", "https://*")
                 .allowedMethods(properties.allowedMethods().toArray(String[]::new))
                 .allowedHeaders(properties.allowedHeaders().toArray(String[]::new))
                 .exposedHeaders(properties.exposedHeaders().toArray(String[]::new))

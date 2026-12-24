@@ -35,6 +35,7 @@ export const ROUTES = {
     dashboard: '/teacher/dashboard',
     courses: '/teacher/courses',
     exams: '/teacher/exams',
+    examCreate: '/teacher/exams/new',
     examDetailPattern: '/teacher/exams/:examId',
     examDetail: (examId: number | string): string => `/teacher/exams/${examId}`,
     examImport: '/teacher/exams/import',

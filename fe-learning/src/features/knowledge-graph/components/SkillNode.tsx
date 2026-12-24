@@ -1,108 +1,43 @@
 import { Handle, Position, type NodeProps } from '@xyflow/react';
-import { Check, Lock } from 'lucide-react';
+import { BookOpen, Check, Lock, Sparkles } from 'lucide-react';
 import { memo, type ReactElement } from 'react';
 
 import { MASTERY_THRESHOLD } from '@/features/knowledge-graph/types';
 import type {
   KnowledgeNodeStatus,
-  /* Aliased: the component below shares the `SkillNode` name. */
   SkillNode as SkillNodeType,
 } from '@/features/knowledge-graph/types';
+import { getSubjectTheme } from '@/features/knowledge-graph/utils/subjectTheme';
 import { cn } from '@/lib/utils';
 
-/**
- * Visual language for the three mastery states.
- *
- * Colour is never the ONLY signal: each state also carries a distinct icon
- * (lock / pulse / check) and a text label, so the map works with any form of
- * colour vision and is announced correctly to screen readers.
- */
 export interface NodeVisuals {
   container: string;
   title: string;
   badge: string;
-  /** Accessible label prefix, e.g. "Locked". */
   label: string;
 }
 
 export const NODE_VISUALS: Readonly<Record<KnowledgeNodeStatus, NodeVisuals>> = {
   LOCKED: {
-    container: 'bg-slate-100 border-slate-200',
-    title: 'text-slate-500',
-    badge: 'bg-slate-200 text-slate-500',
-    label: 'Locked',
+    container: 'border-slate-300 border-dashed bg-slate-50/95',
+    title: 'text-slate-600',
+    badge: 'bg-slate-200/80 text-slate-500',
+    label: 'Chưa mở khóa',
   },
   IN_PROGRESS: {
-    container: 'bg-white border-amber-300',
+    container: 'border-amber-300 bg-white shadow-sm',
     title: 'text-slate-900',
     badge: 'bg-amber-100 text-amber-700',
-    label: 'In progress',
+    label: 'Đang học',
   },
   MASTERED: {
-    container: 'bg-white border-emerald-300',
+    container: 'border-emerald-300 bg-gradient-to-b from-emerald-50/70 to-white shadow-sm',
     title: 'text-slate-900',
     badge: 'bg-emerald-100 text-emerald-700',
-    label: 'Mastered',
+    label: 'Đã thành thạo',
   },
 };
 
-/** Circular progress ring showing mastery toward the 80% threshold. */
-function ProgressRing({
-  score,
-  isSelected,
-}: {
-  score: number;
-  isSelected: boolean;
-}): ReactElement {
-  const radius: number = 15;
-  const circumference: number = 2 * Math.PI * radius;
-  /* Progress is measured toward the threshold, not toward 100. */
-  const fraction: number = Math.max(0, Math.min(1, score / MASTERY_THRESHOLD));
-  const dash: number = circumference * fraction;
-
-  return (
-    <svg
-      className="size-9 shrink-0 -rotate-90"
-      viewBox="0 0 36 36"
-      role="img"
-      aria-label={`${score}% mastery, ${MASTERY_THRESHOLD}% required`}
-    >
-      <circle
-        cx="18"
-        cy="18"
-        r={radius}
-        fill="none"
-        strokeWidth="3"
-        className={isSelected ? 'stroke-amber-100' : 'stroke-slate-100'}
-      />
-      <circle
-        cx="18"
-        cy="18"
-        r={radius}
-        fill="none"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeDasharray={`${dash} ${circumference}`}
-        className="stroke-amber-500 transition-[stroke-dasharray] duration-500"
-      />
-    </svg>
-  );
-}
-
-/**
- * Custom React Flow node for one skill.
- *
- * ## Handle conventions
- * `target` sits on TOP and `source` on the BOTTOM so edges flow downward from
- * prerequisite to dependent, matching dagre's `'TB'` rank direction.
- *
- * Both handles are `opacity-0`, never `display: none` — React Flow cannot route
- * an edge to a handle that is not laid out, and `display: none` removes it.
- *
- * Memoised because React Flow re-renders every node whenever any node's
- * selection changes; at 50+ nodes that is the difference between a smooth map
- * and a stuttering one.
- */
 export const SkillNode = memo(function SkillNode({
   data,
   selected,
@@ -111,112 +46,136 @@ export const SkillNode = memo(function SkillNode({
     (data['derivedStatus'] as KnowledgeNodeStatus | undefined) ??
     (data.status as KnowledgeNodeStatus);
 
+  const rankDir = (data['rankDir'] as 'TB' | 'LR' | undefined) ?? 'TB';
+  const targetPos = rankDir === 'LR' ? Position.Left : Position.Top;
+  const sourcePos = rankDir === 'LR' ? Position.Right : Position.Bottom;
+
   const visuals: NodeVisuals = NODE_VISUALS[status];
+  const theme = getSubjectTheme(data.topic);
   const isLocked: boolean = status === 'LOCKED';
   const score: number = Number.isFinite(data.masteryScore) ? data.masteryScore : 0;
+  const progressPct = Math.max(0, Math.min(100, Math.round((score / MASTERY_THRESHOLD) * 100)));
 
   return (
     <div
       className={cn(
-        /* `nodrag` stops a click-drag from moving a computed node. */
-        'nodrag nopan w-[220px] rounded-[--radius-card] border-2 p-3 shadow-subtle transition-all',
+        'nodrag nopan w-[256px] rounded-xl border border-t-4 p-3.5 transition-all duration-150',
         visuals.container,
-        selected === true && 'ring-2 ring-brand-500 ring-offset-2',
-        /* Desaturation reads as "not yet available". */
-        isLocked && 'opacity-75 saturate-0',
+        theme.topBorder,
+        selected === true && 'ring-2 ring-brand-500 ring-offset-2 shadow-md',
+        !isLocked && 'hover:-translate-y-0.5 hover:shadow-md',
       )}
-      aria-label={`${visuals.label}: ${data.title}, mastery ${score}%`}
+      aria-label={`${visuals.label}: ${data.title}, thành thạo ${score}%`}
     >
-      {/* Incoming prerequisite edge. */}
       <Handle
         type="target"
-        position={Position.Top}
+        position={targetPos}
         isConnectable={false}
-        className="!size-2.5 !border-2 !border-white !bg-slate-300 opacity-0"
+        className="!size-2.5 !border-2 !border-white !bg-slate-400 opacity-0"
       />
 
-      <div className="flex items-start gap-2.5">
-        <div className="min-w-0 flex-1">
-          <p className="text-[0.65rem] font-medium uppercase tracking-wide text-slate-400">
-            {data.topic}
-          </p>
-          <p
-            className={cn(
-              'mt-0.5 line-clamp-2 text-sm font-semibold leading-snug',
-              visuals.title,
-            )}
-          >
-            {data.title}
-          </p>
-        </div>
+      {/* Top row: Subject badge + Status icon */}
+      <div className="flex items-center justify-between gap-2">
+        <span
+          className={cn(
+            'inline-flex max-w-[165px] items-center gap-1.5 truncate rounded-full border px-2 py-0.5 text-[0.65rem] font-semibold',
+            isLocked ? 'border-slate-200 bg-slate-100 text-slate-500' : theme.pill,
+          )}
+        >
+          <span
+            className="size-1.5 shrink-0 rounded-full"
+            style={{ backgroundColor: isLocked ? '#94a3b8' : theme.dot }}
+            aria-hidden="true"
+          />
+          <span className="truncate">{theme.shortLabel}</span>
+        </span>
 
-        {/* Status affordance — a distinct icon per state. */}
         {status === 'MASTERED' && (
           <span
             className={cn('flex size-6 shrink-0 items-center justify-center rounded-full', visuals.badge)}
-            aria-hidden="true"
+            title="Đã thành thạo"
           >
-            <Check className="size-3.5" strokeWidth={3} />
+            <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
           </span>
         )}
 
         {status === 'LOCKED' && (
           <span
             className={cn('flex size-6 shrink-0 items-center justify-center rounded-full', visuals.badge)}
-            aria-hidden="true"
+            title="Chưa mở khóa"
           >
-            <Lock className="size-3" />
+            <Lock className="size-3" aria-hidden="true" />
           </span>
         )}
 
         {status === 'IN_PROGRESS' && (
           <span
-            className="relative flex shrink-0 items-center justify-center"
-            aria-hidden="true"
+            className="relative flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600"
+            title="Đang học"
           >
-            {/* Pulsing halo communicates "actively working on this". */}
-            <span className="absolute size-6 animate-ping rounded-full bg-amber-400 opacity-40" />
-            <span
-              className={cn('relative flex size-6 items-center justify-center rounded-full', visuals.badge)}
-            >
-              <span className="size-2 rounded-full bg-amber-500" />
-            </span>
+            <Sparkles className="size-3.5" aria-hidden="true" />
           </span>
         )}
       </div>
 
-      {/* Progress + footer */}
-      <div className="mt-2.5 flex items-center gap-2">
-        {status === 'IN_PROGRESS' && <ProgressRing score={score} isSelected={selected === true} />}
+      {/* Title */}
+      <p
+        className={cn(
+          'mt-2 line-clamp-2 min-h-[2.4rem] text-sm font-semibold leading-snug',
+          visuals.title,
+        )}
+      >
+        {data.title}
+      </p>
 
-        <div className="min-w-0 flex-1">
-          <p
+      {/* Progress bar & footer */}
+      <div className="mt-2.5 space-y-1.5">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+          <div
             className={cn(
-              'truncate text-[0.65rem] font-medium',
-              isLocked ? 'text-slate-400' : 'text-slate-500',
+              'h-full rounded-full transition-all duration-500',
+              status === 'MASTERED'
+                ? 'bg-emerald-500'
+                : status === 'IN_PROGRESS'
+                  ? 'bg-amber-500'
+                  : 'bg-slate-300',
+            )}
+            style={{ width: `${isLocked ? 0 : status === 'MASTERED' ? 100 : Math.max(8, progressPct)}%` }}
+          />
+        </div>
+
+        <div className="flex items-center justify-between gap-2 text-[0.68rem]">
+          <span
+            className={cn(
+              'font-medium tabular-nums',
+              status === 'MASTERED'
+                ? 'text-emerald-700'
+                : status === 'IN_PROGRESS'
+                  ? 'text-amber-700'
+                  : 'text-slate-400',
             )}
           >
             {status === 'MASTERED'
-              ? `Mastered · ${score}%`
-              : status === 'LOCKED'
-                ? visuals.label
-                : `${score}% of ${MASTERY_THRESHOLD}%`}
-          </p>
+              ? `Đạt ${score}%`
+              : status === 'IN_PROGRESS'
+                ? `${score}% / ${MASTERY_THRESHOLD}%`
+                : 'Cần học tiền kiến'}
+          </span>
 
           {data.relatedLessonCount > 0 && (
-            <p className="truncate text-[0.6rem] text-slate-400">
-              {data.relatedLessonCount} lesson{data.relatedLessonCount === 1 ? '' : 's'}
-            </p>
+            <span className="inline-flex items-center gap-1 text-slate-400">
+              <BookOpen className="size-3" aria-hidden="true" />
+              {data.relatedLessonCount} bài
+            </span>
           )}
         </div>
       </div>
 
-      {/* Outgoing dependent edges. */}
       <Handle
         type="source"
-        position={Position.Bottom}
+        position={sourcePos}
         isConnectable={false}
-        className="!size-2.5 !border-2 !border-white !bg-brand-400 opacity-0"
+        className="!size-2.5 !border-2 !border-white !bg-brand-500 opacity-0"
       />
     </div>
   );

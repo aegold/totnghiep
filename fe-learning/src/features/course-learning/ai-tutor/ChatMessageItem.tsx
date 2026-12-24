@@ -1,4 +1,4 @@
-import { BookMarked, Bot, ChevronDown, Copy, RefreshCw, User } from 'lucide-react';
+import { BookMarked, Bot, ChevronDown, Copy, Loader2, RefreshCw, User } from 'lucide-react';
 import { memo, useState, type ReactElement } from 'react';
 
 import { TutorMarkdown } from '@/components/markdown/TutorMarkdown';
@@ -120,23 +120,17 @@ export const ChatMessageItem = memo(function ChatMessageItem({
             <TutorMarkdown content={message.content} isStreaming={isStreaming} />
           ) : (
             /* Waiting for the first token. */
-            <div className="flex items-center gap-1.5 py-1" role="status">
-              <span className="sr-only">Trợ giảng đang suy nghĩ…</span>
-              {[0, 1, 2].map((dot: number) => (
-                <span
-                  key={dot}
-                  className="size-1.5 animate-bounce rounded-full bg-slate-300"
-                  style={{ animationDelay: `${dot * 120}ms` }}
-                />
-              ))}
+            <div className="flex items-center gap-2 py-0.5 text-xs text-slate-600" role="status" aria-live="polite">
+              <Loader2 className="size-3.5 shrink-0 animate-spin text-brand-600" aria-hidden="true" />
+              <span>AI đang suy nghĩ…</span>
             </div>
           )}
 
           {isStreaming && hasContent && (
-            <span
-              className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-brand-500 align-text-bottom"
-              aria-hidden="true"
-            />
+            <div className="mt-1.5 flex items-center gap-1.5 text-[0.7rem] font-medium text-brand-600" role="status">
+              <Loader2 className="size-3 animate-spin" aria-hidden="true" />
+              <span>Đang trả lời…</span>
+            </div>
           )}
         </div>
 

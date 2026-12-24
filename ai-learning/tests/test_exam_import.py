@@ -86,3 +86,74 @@ def test_sanitize_question_flags_missing_answer() -> None:
     assert q is not None
     assert q["questionType"] == "MULTIPLE_CHOICE"
     assert "Chưa xác định được đáp án đúng." in q["warnings"]
+
+
+def test_clean_exam_pages_removes_websites_and_repeated_headers_footers() -> None:
+    from services.exam_extractor import clean_exam_pages
+
+    pages = [
+        "--- Trang 1 ---\nthuvienhoclieu.com\nSỞ GD&ĐT HÀ NỘI\nQuestion 1. Hello?\nA. Yes  B. No\nTrang 1/3\nTải tài liệu miễn phí tại: thuvienhoclieu.com",
+        "--- Trang 2 ---\nthuvienhoclieu.com\nSỞ GD&ĐT HÀ NỘI\nQuestion 2. World?\nA. One  B. Two\nTrang 2/3\nTải tài liệu miễn phí tại: thuvienhoclieu.com",
+        "--- Trang 3 ---\nthuvienhoclieu.com\nSỞ GD&ĐT HÀ NỘI\nQuestion 3. End?\nA. Up  B. Down\nTrang 3/3\n--- HẾT ---",
+    ]
+    cleaned, removed = clean_exam_pages(pages)
+    joined = "\n".join(cleaned)
+    assert removed >= 9
+    assert "thuvienhoclieu" not in joined.lower()
+    assert "SỞ GD&ĐT HÀ NỘI" not in joined
+    assert "Question 1." in joined and "Question 2." in joined and "Question 3." in joined
+
+
+def test_extract_answer_key_map_supports_horizontal_and_multicolumn_tables() -> None:
+    from services.exam_compiler import extract_answer_key_map
+
+    text = """Question 1. A?
+A. 1 B. 2 C. 3 D. 4
+Question 2. B?
+A. 1 B. 2 C. 3 D. 4
+Question 3. C?
+A. 1 B. 2 C. 3 D. 4
+Question 4. D?
+A. 1 B. 2 C. 3 D. 4
+
+ĐÁP ÁN ĐỀ THI
+| Câu | 1 | 2 | 3 |
+| Đáp án | B | D | A |
+4. Chọn C
+"""
+    ans = extract_answer_key_map(text)
+    assert ans == {1: "b", 2: "d", 3: "a", 4: "c"}, ans
+
+
+def test_extract_answers_and_explanations_populates_grading_note() -> None:
+    from services.exam_compiler import extract_answers_and_explanations
+
+    text = """Question 1. Arrange:
+a. First.
+b. Second.
+A. a - b  B. b - a
+
+HƯỚNG DẪN GIẢI CHI TIẾT
+Câu 1: Chọn A. Vì First đứng trước Second theo trình tự thời gian.
+"""
+    ans, exp = extract_answers_and_explanations(text)
+    assert ans == {1: "a"}
+    assert "First đứng trước Second" in exp[1]
+    q = sanitize_question(
+        {
+            "sourceNumber": 1,
+            "questionType": "MULTIPLE_CHOICE",
+            "contentPayload": {
+                "prompt": "Arrange:\na. First.\nb. Second.",
+                "options": [{"id": "a", "text": "a - b"}, {"id": "b", "text": "b - a"}],
+            },
+            "solutionPayload": {"correctOptionIds": []},
+        },
+        1,
+        answer_key_map=ans,
+        explanation_map=exp,
+    )
+    assert q is not None and q["hasAnswer"] is True
+    assert q["solutionPayload"]["correctOptionIds"] == ["a"]
+    assert "First đứng trước Second" in q["solutionPayload"]["gradingNote"]
+

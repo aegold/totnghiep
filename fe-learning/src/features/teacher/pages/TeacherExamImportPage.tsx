@@ -20,6 +20,10 @@ import {
   type AnyQuestionPayload,
   type QuestionType,
 } from '@/features/question-engine';
+import {
+  extractPassageMeta,
+  PassageBox,
+} from '@/features/question-engine/components/PassageBox';
 import { http } from '@/lib/apiClient';
 import { getSubjectLabel, QUESTION_TYPE_LABEL } from '@/lib/i18n/labels';
 import { ROUTES } from '@/lib/routes';
@@ -61,11 +65,18 @@ interface ParseResponseBody {
     ocrPages: number[];
     warnings: string[];
     provider: string;
+    hasAnswerKey?: boolean;
+    answeredCount?: number;
+    missingAnswerCount?: number;
+    groupCount?: number;
+    cleanedNoiseCount?: number;
+    debugFile?: string | null;
     questions: Array<{
       orderIndex: number;
       questionType: QuestionType;
       difficultyId: number;
       points: number;
+      hasAnswer?: boolean;
       contentPayload: AnyQuestionPayload;
       solutionPayload: Record<string, unknown>;
       warnings: string[];
@@ -76,10 +87,32 @@ interface ParseResponseBody {
 const EXTRACTION_LABEL: Readonly<Record<string, string>> = {
   docx: 'Word (.docx)',
   pdf_text: 'PDF (Text)',
+  vl_ocr: 'Qwen-VL 8B (Vision-Language)',
+  hybrid_pdf_vl_ocr: 'PDF + Qwen-VL 8B',
   vietocr: 'PaddleOCR + VietOCR',
   paddle: 'PaddleOCR',
   hybrid_pdf_ocr: 'PDF + PaddleOCR/VietOCR',
 };
+
+function isDraftMissingAnswer(d: ParsedQuestionDraft): boolean {
+  if (d.questionType === 'MULTIPLE_CHOICE') {
+    const ids = d.solutionPayload['correctOptionIds'];
+    return !Array.isArray(ids) || ids.length === 0;
+  }
+  if (d.questionType === 'FILL_IN_BLANK') {
+    const ans = d.solutionPayload['acceptedAnswers'] as Record<string, string[]> | undefined;
+    return !ans || !Object.values(ans).some((arr) => Array.isArray(arr) && arr.length > 0);
+  }
+  if (d.questionType === 'ORDERING') {
+    const order = d.solutionPayload['correctOrder'];
+    return !Array.isArray(order) || order.length === 0;
+  }
+  if (d.questionType === 'MATCHING') {
+    const pairs = d.solutionPayload['correctPairs'] as Record<string, string> | undefined;
+    return !pairs || Object.keys(pairs).length === 0;
+  }
+  return false;
+}
 
 export function TeacherExamImportPage(): ReactElement {
   const navigate = useNavigate();
@@ -92,10 +125,15 @@ export function TeacherExamImportPage(): ReactElement {
   const [title, setTitle] = useState<string>('');
   const [durationMinutes, setDurationMinutes] = useState<number>(45);
   const [maxAttempts, setMaxAttempts] = useState<number>(3);
-  const [ocrMode, setOcrMode] = useState<'auto' | 'force_ocr' | 'text_only'>('auto');
+  const [ocrMode, setOcrMode] = useState<'auto' | 'vl_ocr' | 'force_ocr' | 'text_only'>('auto');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
   const [parsing, setParsing] = useState<boolean>(false);
+  const [parseProgress, setParseProgress] = useState<{
+    percent: number;
+    stage: string;
+    message: string;
+  } | null>(null);
   const [publishing, setPublishing] = useState<boolean>(false);
   const [publishError, setPublishError] = useState<string | null>(null);
   const [parseMeta, setParseMeta] = useState<{
@@ -103,6 +141,10 @@ export function TeacherExamImportPage(): ReactElement {
     pageCount: number;
     ocrPages: number[];
     provider: string;
+    hasAnswerKey: boolean;
+    groupCount: number;
+    cleanedNoiseCount: number;
+    debugFile: string | null;
     warnings: string[];
   } | null>(null);
   const [drafts, setDrafts] = useState<ParsedQuestionDraft[]>([]);
@@ -158,20 +200,77 @@ export function TeacherExamImportPage(): ReactElement {
 
     setParsing(true);
     setParseMeta(null);
+    setParseProgress({ percent: 3, stage: 'extract', message: 'Đang tải tệp lên máy chủ AI…' });
     try {
       const formData = new FormData();
       formData.append('file', selectedFile);
       formData.append('subjectCode', selectedCourse?.code ?? 'TOAN');
       formData.append('ocrMode', ocrMode);
 
-      const resp = await fetch(`${AI_BASE_URL}/ai/exams/parse-file`, {
+      const resp = await fetch(`${AI_BASE_URL}/ai/exams/parse-file-stream`, {
         method: 'POST',
         body: formData,
       });
-      const body = (await resp.json()) as ParseResponseBody;
-      if (!resp.ok || !body.success || !body.data) {
-        throw new Error(body.message || `Không biên dịch được tệp (HTTP ${resp.status}).`);
+
+      if (!resp.ok) {
+        const errText = await resp.text();
+        let errMsg = `Không biên dịch được tệp (HTTP ${resp.status}).`;
+        try {
+          const parsedErr = JSON.parse(errText) as { message?: string };
+          if (parsedErr.message) errMsg = parsedErr.message;
+        } catch {
+          if (errText) errMsg = `${errMsg} ${errText.slice(0, 140)}`;
+        }
+        throw new Error(errMsg);
       }
+
+      if (!resp.body) {
+        throw new Error('Trình duyệt không hỗ trợ đọc luồng tiến trình.');
+      }
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder('utf-8');
+      let buffer = '';
+      let body: ParseResponseBody | null = null;
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        const frames = buffer.split('\n\n');
+        buffer = frames.pop() ?? '';
+
+        for (const frame of frames) {
+          let eventName = 'message';
+          let dataLine = '';
+          for (const line of frame.split('\n')) {
+            if (line.startsWith('event:')) {
+              eventName = line.slice(6).trim();
+            } else if (line.startsWith('data:')) {
+              dataLine += line.slice(5).trim();
+            }
+          }
+          if (!dataLine) continue;
+          const payload = JSON.parse(dataLine) as Record<string, unknown>;
+          if (eventName === 'progress') {
+            setParseProgress({
+              percent: Number(payload['percent'] ?? 0),
+              stage: String(payload['stage'] ?? 'extract'),
+              message: String(payload['message'] ?? 'Đang xử lý…'),
+            });
+          } else if (eventName === 'error') {
+            throw new Error(String(payload['message'] ?? 'Lỗi biên dịch đề thi.'));
+          } else if (eventName === 'result') {
+            body = payload as unknown as ParseResponseBody;
+          }
+        }
+      }
+
+      if (!body || !body.success || !body.data) {
+        throw new Error(body?.message || 'Không nhận được kết quả biên dịch từ AI.');
+      }
+      setParseProgress({ percent: 100, stage: 'done', message: 'Hoàn tất biên dịch đề thi!' });
 
       const data = body.data;
       setParseMeta({
@@ -179,6 +278,10 @@ export function TeacherExamImportPage(): ReactElement {
         pageCount: data.pageCount,
         ocrPages: data.ocrPages,
         provider: data.provider,
+        hasAnswerKey: Boolean(data.hasAnswerKey),
+        groupCount: data.groupCount ?? 0,
+        cleanedNoiseCount: data.cleanedNoiseCount ?? 0,
+        debugFile: data.debugFile ?? null,
         warnings: data.warnings ?? [],
       });
 
@@ -204,24 +307,15 @@ export function TeacherExamImportPage(): ReactElement {
       );
     } finally {
       setParsing(false);
+      setParseProgress(null);
     }
   };
 
-  const hasInvalidQuestion = useMemo(
-    () =>
-      drafts.some((d) => {
-        if (d.questionType === 'MULTIPLE_CHOICE') {
-          const ids = d.solutionPayload['correctOptionIds'];
-          return !Array.isArray(ids) || ids.length === 0;
-        }
-        if (d.questionType === 'FILL_IN_BLANK') {
-          const ans = d.solutionPayload['acceptedAnswers'] as Record<string, string[]> | undefined;
-          return !ans || !Object.values(ans).some((arr) => Array.isArray(arr) && arr.length > 0);
-        }
-        return false;
-      }),
+  const missingAnswerCount = useMemo(
+    () => drafts.filter((d) => isDraftMissingAnswer(d)).length,
     [drafts],
   );
+  const hasInvalidQuestion = missingAnswerCount > 0;
 
   const updateDraft = (index: number, updater: (prev: ParsedQuestionDraft) => ParsedQuestionDraft) => {
     setDrafts((curr) => curr.map((item, idx) => (idx === index ? updater(item) : item)));
@@ -267,7 +361,7 @@ export function TeacherExamImportPage(): ReactElement {
   };
 
   const visibleDrafts = showOnlyWarned
-    ? drafts.filter((d) => d.warnings.length > 0)
+    ? drafts.filter((d) => isDraftMissingAnswer(d) || d.warnings.length > 0)
     : drafts;
 
   return (
@@ -364,12 +458,13 @@ export function TeacherExamImportPage(): ReactElement {
                 <select
                   value={ocrMode}
                   onChange={(e) =>
-                    setOcrMode(e.target.value as 'auto' | 'force_ocr' | 'text_only')
+                    setOcrMode(e.target.value as 'auto' | 'vl_ocr' | 'force_ocr' | 'text_only')
                   }
                   className="h-10 w-full rounded-[--radius-field] border border-slate-300 bg-white px-2 text-xs text-slate-900"
                 >
-                  <option value="auto">Tự động (Scan → VietOCR)</option>
-                  <option value="force_ocr">Luôn dùng VietOCR</option>
+                  <option value="auto">Tự động (Scan → Qwen-VL / OCR)</option>
+                  <option value="vl_ocr">Qwen-VL 8B (giữ đậm/gạch chân &amp; bài đọc)</option>
+                  <option value="force_ocr">Luôn dùng PaddleOCR / VietOCR</option>
                   <option value="text_only">Chỉ trích xuất văn bản</option>
                 </select>
               </div>
@@ -402,6 +497,30 @@ export function TeacherExamImportPage(): ReactElement {
               </div>
             </div>
           </form>
+
+          {parsing && parseProgress && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-4 space-y-2 rounded-lg border border-brand-200 bg-brand-50/60 p-4"
+            >
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 font-medium text-brand-900">
+                  <Loader2 className="size-3.5 animate-spin text-brand-600" aria-hidden="true" />
+                  <span>{parseProgress.message}</span>
+                </div>
+                <span className="font-semibold tabular-nums text-brand-700">
+                  {parseProgress.percent}%
+                </span>
+              </div>
+              <div className="h-2 w-full overflow-hidden rounded-full bg-brand-100">
+                <div
+                  className="h-full rounded-full bg-brand-600 transition-[width] duration-300"
+                  style={{ width: `${Math.max(3, Math.min(100, parseProgress.percent))}%` }}
+                />
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -418,6 +537,22 @@ export function TeacherExamImportPage(): ReactElement {
                 <Badge variant="neutral">OCR trang: {parseMeta.ocrPages.join(', ')}</Badge>
               )}
               <Badge variant="neutral">AI: {parseMeta.provider}</Badge>
+              {parseMeta.groupCount > 0 && (
+                <Badge variant="neutral">{parseMeta.groupCount} nhóm bài đọc</Badge>
+              )}
+              {parseMeta.cleanedNoiseCount > 0 && (
+                <Badge variant="neutral">Đã lọc {parseMeta.cleanedNoiseCount} dòng watermark/footer</Badge>
+              )}
+              {parseMeta.debugFile && (
+                <a
+                  href={`${AI_BASE_URL}/ai/exams/debug/${encodeURIComponent(parseMeta.debugFile)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[0.7rem] font-medium text-brand-700 hover:bg-brand-50"
+                >
+                  Tải file đối chiếu (JSON)
+                </a>
+              )}
               <span className="font-medium text-slate-900">
                 Tổng {drafts.length} câu hỏi
               </span>
@@ -430,12 +565,21 @@ export function TeacherExamImportPage(): ReactElement {
                 size="sm"
                 onClick={() => setShowOnlyWarned((v) => !v)}
               >
-                {showOnlyWarned ? 'Hiện tất cả câu' : 'Chỉ xem câu cần sửa'}
+                {showOnlyWarned
+                  ? 'Hiện tất cả câu'
+                  : missingAnswerCount > 0
+                    ? `Chỉ xem câu thiếu đáp án (${missingAnswerCount})`
+                    : 'Chỉ xem câu cần sửa'}
               </Button>
               <Button
                 type="button"
                 disabled={publishing || drafts.length === 0 || hasInvalidQuestion}
                 onClick={() => void handlePublish()}
+                title={
+                  hasInvalidQuestion
+                    ? `Còn ${missingAnswerCount} câu chưa có đáp án`
+                    : 'Lưu và xuất bản đề thi'
+                }
               >
                 {publishing ? (
                   <>
@@ -452,6 +596,36 @@ export function TeacherExamImportPage(): ReactElement {
             </div>
           </div>
 
+          {/* Answer-key detection status banner */}
+          {missingAnswerCount > 0 ? (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-[--radius-card] border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900"
+            >
+              <div className="flex items-start gap-2">
+                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden="true" />
+                <span>
+                  {parseMeta.hasAnswerKey
+                    ? `Phát hiện đáp án một phần trong tệp gốc (${drafts.length - missingAnswerCount}/${drafts.length} câu). `
+                    : 'Tệp đề thi gốc không chứa bảng đáp án. '}
+                  <strong>
+                    Còn {missingAnswerCount} câu chưa có đáp án — Giáo viên bắt buộc gán đáp án đúng
+                    cho toàn bộ câu hỏi mới có thể xuất bản đề thi.
+                  </strong>
+                </span>
+              </div>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 rounded-[--radius-card] border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-800">
+              <CheckCircle2 className="size-4 shrink-0 text-emerald-600" aria-hidden="true" />
+              <span>
+                {parseMeta.hasAnswerKey
+                  ? `Đã tự động phát hiện bảng đáp án và điền đủ ${drafts.length}/${drafts.length} câu hỏi. Bạn có thể rà soát và xuất bản đề thi ngay.`
+                  : `Đã có đầy đủ đáp án cho ${drafts.length}/${drafts.length} câu hỏi. Bạn có thể rà soát và xuất bản đề thi ngay.`}
+              </span>
+            </div>
+          )}
+
           {publishError && (
             <div
               role="alert"
@@ -462,8 +636,15 @@ export function TeacherExamImportPage(): ReactElement {
             </div>
           )}
 
-          {visibleDrafts.map((draft) => {
+          {visibleDrafts.map((draft, visibleIdx) => {
             const realIdx = drafts.indexOf(draft);
+            const passageMeta = extractPassageMeta(draft.contentPayload);
+            const prevDraft = visibleIdx > 0 ? visibleDrafts[visibleIdx - 1] : null;
+            const prevGroupId = prevDraft ? extractPassageMeta(prevDraft.contentPayload)?.groupId : undefined;
+            const showGroupHeader = Boolean(
+              passageMeta && (!passageMeta.groupId || passageMeta.groupId !== prevGroupId),
+            );
+            const missingAns = isDraftMissingAnswer(draft);
             const isMcq = draft.questionType === 'MULTIPLE_CHOICE';
             const mcqPayload = isMcq
               ? (draft.contentPayload as {
@@ -477,18 +658,25 @@ export function TeacherExamImportPage(): ReactElement {
               : [];
 
             return (
-              <Card key={realIdx}>
+              <div key={realIdx} className="space-y-3">
+                {showGroupHeader && passageMeta && <PassageBox meta={passageMeta} />}
+                <Card className={missingAns ? 'border-amber-300' : undefined}>
                 <CardHeader className="flex-row items-center justify-between gap-2 border-b border-slate-100 pb-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold text-slate-900">Câu {realIdx + 1}</span>
                     <Badge variant="neutral">
                       {QUESTION_TYPE_LABEL[draft.questionType] ?? draft.questionType}
                     </Badge>
-                    {draft.warnings.length > 0 && (
+                    {passageMeta?.groupTitle && (
+                      <Badge variant="neutral">{passageMeta.groupTitle}</Badge>
+                    )}
+                    {missingAns ? (
                       <Badge variant="warning">
                         <AlertTriangle className="mr-1 size-3" aria-hidden="true" />
-                        {draft.warnings[0]}
+                        Chưa gán đáp án
                       </Badge>
+                    ) : (
+                      <Badge variant="success">Đã có đáp án</Badge>
                     )}
                   </div>
                   <div className="flex items-center gap-2">
@@ -571,7 +759,10 @@ export function TeacherExamImportPage(): ReactElement {
                                       : [opt.id];
                                     return {
                                       ...p,
-                                      solutionPayload: { correctOptionIds: nextIds },
+                                      solutionPayload: {
+                                        ...p.solutionPayload,
+                                        correctOptionIds: nextIds,
+                                      },
                                       warnings: p.warnings.filter(
                                         (w) => !w.includes('Chưa xác định được đáp án'),
                                       ),
@@ -608,7 +799,7 @@ export function TeacherExamImportPage(): ReactElement {
                               .filter(Boolean);
                             updateDraft(realIdx, (p) => ({
                               ...p,
-                              solutionPayload: { acceptedAnswers: { b1: vals } },
+                              solutionPayload: { ...p.solutionPayload, acceptedAnswers: { b1: vals } },
                               warnings:
                                 vals.length > 0
                                   ? p.warnings.filter((w) => !w.includes('Chưa có đáp án'))
@@ -630,11 +821,33 @@ export function TeacherExamImportPage(): ReactElement {
                       payload={draft.contentPayload}
                       value={createEmptyResponse(draft.questionType, draft.contentPayload)}
                       onChange={() => undefined}
+                      hidePassage
                       disabled
                     />
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-slate-600">
+                        Giải thích đáp án (tùy chọn — tự động lấy từ lời giải nếu có)
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={String(draft.solutionPayload['gradingNote'] ?? '')}
+                        onChange={(e) =>
+                          updateDraft(realIdx, (p) => ({
+                            ...p,
+                            solutionPayload: {
+                              ...p.solutionPayload,
+                              gradingNote: e.target.value,
+                            },
+                          }))
+                        }
+                        placeholder="Nhập hoặc chỉnh sửa giải thích cho câu hỏi này…"
+                        className="w-full rounded-[--radius-field] border border-slate-200 bg-slate-50/50 p-2 text-xs text-slate-800"
+                      />
+                    </div>
                   </div>
                 </CardContent>
               </Card>
+              </div>
             );
           })}
         </div>

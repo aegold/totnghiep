@@ -7,6 +7,7 @@ import type {
   KnowledgeNodeDetail,
   KnowledgeNodeStatus,
 } from '@/features/knowledge-graph/types';
+import { getSubjectTheme } from '@/features/knowledge-graph/utils/subjectTheme';
 import { resolveFirstPublishedId } from '@/features/shared/StudentLaunchButton';
 import { http } from '@/lib/apiClient';
 import { ROUTES } from '@/lib/routes';
@@ -28,6 +29,29 @@ interface GraphResponseDto {
   }>;
 }
 
+interface StudentCourseDto {
+  courseId: number;
+  code: string;
+  title: string;
+}
+
+/** Match a node's topic (e.g. "Toán học THPT") to the student's matching courseId. */
+function findCourseIdForTopic(
+  topic: string,
+  courses: readonly StudentCourseDto[],
+): number | null {
+  if (courses.length === 0) return null;
+  const label = getSubjectTheme(topic).shortLabel.toLowerCase();
+  const topicLower = topic.toLowerCase();
+  const match = courses.find(
+    (c) =>
+      c.title.toLowerCase().includes(label) ||
+      topicLower.includes(c.code.toLowerCase()) ||
+      c.title.toLowerCase().includes(topicLower),
+  );
+  return match?.courseId ?? courses[0]?.courseId ?? null;
+}
+
 /**
  * Route wrapper for the Skill Tree.
  *
@@ -40,13 +64,26 @@ export function SkillTreePage(): ReactElement {
   const [edges, setEdges] = useState<Array<{ source: string; target: string }> | undefined>(
     undefined,
   );
+  const [courses, setCourses] = useState<StudentCourseDto[]>([]);
 
   useEffect(() => {
     let active = true;
-    void http
-      .get<GraphResponseDto>('/knowledge/graph')
-      .then((res) => {
-        if (!active || !res.nodes || res.nodes.length === 0) return;
+    void Promise.allSettled([
+      http.get<GraphResponseDto>('/knowledge/graph'),
+      http.get<StudentCourseDto[]>('/student/courses'),
+    ]).then(([graphRes, coursesRes]) => {
+      if (!active) return;
+
+      if (coursesRes.status === 'fulfilled' && Array.isArray(coursesRes.value)) {
+        setCourses(coursesRes.value);
+      }
+
+      if (
+        graphRes.status === 'fulfilled' &&
+        graphRes.value.nodes &&
+        graphRes.value.nodes.length > 0
+      ) {
+        const res = graphRes.value;
         const statusMap = new Map(res.statuses.map((s) => [s.nodeId, s]));
         const mappedNodes: KnowledgeNodeData[] = res.nodes.map((n) => {
           const st = statusMap.get(n.id);
@@ -66,10 +103,8 @@ export function SkillTreePage(): ReactElement {
         );
         setNodes(mappedNodes);
         setEdges(mappedEdges);
-      })
-      .catch(() => {
-        // Keep undefined so KnowledgeGraphView falls back cleanly when offline.
-      });
+      }
+    });
     return () => {
       active = false;
     };
@@ -80,6 +115,12 @@ export function SkillTreePage(): ReactElement {
       nodes={nodes}
       prerequisiteEdges={edges}
       onContinueLesson={(detail: KnowledgeNodeDetail) => {
+        const matchedCourseId = findCourseIdForTopic(detail.topic, courses);
+        if (matchedCourseId !== null) {
+          void navigate(ROUTES.student.learn(matchedCourseId));
+          alerts.info('Đang mở bài học', `Đang tải tài liệu cho "${detail.title}".`);
+          return;
+        }
         void resolveFirstPublishedId('course').then((courseId) => {
           void navigate(ROUTES.student.learn(courseId ?? 1));
           alerts.info('Đang mở bài học', `Đang tải tài liệu cho "${detail.title}".`);

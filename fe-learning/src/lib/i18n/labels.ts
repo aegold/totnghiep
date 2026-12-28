@@ -67,13 +67,17 @@ export const getRoleLabel = (code: string): string => ROLE_CODE_LABEL[code] ?? c
 
 export const SUBJECT_LABEL: Readonly<Record<string, string>> = {
   TOAN: 'Toán học',
-  VATLY: 'Vật lý',
-  HOA: 'Hóa học',
-  ANH: 'Tiếng Anh',
-  SINH: 'Sinh học',
+  NGUVAN: 'Ngữ văn',
   VAN: 'Ngữ văn',
+  ANH: 'Tiếng Anh',
+  VATLY: 'Vật lí',
+  HOA: 'Hóa học',
+  SINH: 'Sinh học',
+  LICHSU: 'Lịch sử',
   SU: 'Lịch sử',
-  DIA: 'Địa lý',
+  DIALI: 'Địa lí',
+  DIA: 'Địa lí',
+  GDKTPL: 'GDKT & Pháp luật',
 };
 
 export const getSubjectLabel = (code?: string | null): string => {

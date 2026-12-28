@@ -53,8 +53,13 @@ export function AppLayout(): ReactElement {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isDesktop, isMobileSidebarOpen, setMobileSidebarOpen]);
 
+  /* Ensure window-level scroll never shifts the full-viewport shell off-screen. */
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-canvas">
+    <div className="fixed inset-0 flex w-full overflow-hidden bg-canvas">
       {/* Desktop sidebar */}
       {isDesktop && (
         <aside className="shrink-0">

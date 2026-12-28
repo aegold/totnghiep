@@ -1,0 +1,2240 @@
+{
+  "subject": {
+    "code": "ANH",
+    "name": "Tiếng Anh THPT",
+    "description": "Ngữ pháp trọng tâm, Collocations, Phrasal Verbs, Cloze Test, Sắp xếp đoạn văn và Đọc hiểu theo cấu trúc đề thi THPT 2025 - 2026.",
+    "teacherUsername": "teacher1"
+  },
+  "nodes": [
+    {
+      "key": "anh_thi",
+      "name": "Tenses & Sequence of Tenses",
+      "description": "Các thì cơ bản, phối hợp thì với when/while/by the time."
+    },
+    {
+      "key": "anh_dk",
+      "name": "Conditionals & Inversion",
+      "description": "Câu điều kiện loại 1, 2, 3, hỗn hợp và các cấu trúc đảo ngữ."
+    },
+    {
+      "key": "anh_mdqh",
+      "name": "Relative Clauses & Reduction",
+      "description": "Đại từ quan hệ và rút gọn V-ing, V3/ed, to-V."
+    },
+    {
+      "key": "anh_phrasal",
+      "name": "Phrasal Verbs & Collocations",
+      "description": "Cụm động từ, collocations và giới từ thường gặp trong đề thi."
+    },
+    {
+      "key": "anh_arrange",
+      "name": "Sentence & Paragraph Arrangement",
+      "description": "Sắp xếp hội thoại, lá thư và đoạn văn logic theo chuẩn đề 2025."
+    },
+    {
+      "key": "anh_reading",
+      "name": "Reading Comprehension & Inference",
+      "description": "Kỹ năng tìm ý chính, từ tham chiếu, paraphrase và suy luận."
+    }
+  ],
+  "prerequisites": [
+    {
+      "from": "anh_thi",
+      "to": "anh_dk"
+    },
+    {
+      "from": "anh_thi",
+      "to": "anh_mdqh"
+    },
+    {
+      "from": "anh_mdqh",
+      "to": "anh_phrasal"
+    },
+    {
+      "from": "anh_dk",
+      "to": "anh_arrange"
+    },
+    {
+      "from": "anh_phrasal",
+      "to": "anh_reading"
+    },
+    {
+      "from": "anh_arrange",
+      "to": "anh_reading"
+    }
+  ],
+  "course": {
+    "title": "Tiếng Anh 12 — Chinh phục Đề thi Mới 2025–2026",
+    "description": "Luyện chắc ngữ pháp, từ vựng học thuật, dạng bài Cloze Test, sắp xếp đoạn văn và đọc hiểu chuyên sâu."
+  },
+  "chapters": [
+    {
+      "title": "Chương 1: Grammar Foundations (Tenses, Conditionals, Clauses)",
+      "lessons": [
+        {
+          "title": "Lesson 1.1: Tenses & Sequence of Tenses",
+          "nodeKey": "anh_thi",
+          "materials": [
+            {
+              "type": "PDF",
+              "title": "Sổ tay Trọng tâm Tiếng Anh 12 (PDF)",
+              "fileUrl": "/uploads/materials/tieng_anh_12_chuyen_de.pdf",
+              "totalSlides": 14,
+              "textContent": "Tổng hợp ngữ pháp, collocations, phrasal verbs và kỹ năng đọc hiểu THPT Quốc gia."
+            },
+            {
+              "type": "DOCUMENT",
+              "title": "Sequence of Tenses Cheat Sheet",
+              "textContent": "- **Past Continuous + when + Past Simple:** I was reading when he called.\n- **By the time + Past Simple, Past Perfect:** By the time we arrived, the train had left.\n- **Since + Past Simple, Present Perfect:** She has lived here since 2020."
+            }
+          ]
+        },
+        {
+          "title": "Lesson 1.2: Conditionals & Inversion",
+          "nodeKey": "anh_dk",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Inversion of Conditionals",
+              "textContent": "- Type 1: `Should + S + V, S + will + V`\n- Type 2: `Were + S + (to V), S + would + V`\n- Type 3: `Had + S + (not) + V3/ed, S + would have + V3/ed`"
+            }
+          ]
+        },
+        {
+          "title": "Lesson 1.3: Relative Clauses & Reduction",
+          "nodeKey": "anh_mdqh",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Reducing Relative Clauses",
+              "textContent": "- Active meaning $\\rightarrow$ **V-ing**: *The students studying in the library...*\n- Passive meaning $\\rightarrow$ **V3/ed**: *The book written by Orwell...*\n- After ordinal numbers (*first, second, only*) $\\rightarrow$ **to-V**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2: Vocabulary, Phrasal Verbs & Collocations",
+      "lessons": [
+        {
+          "title": "Lesson 2.1: High-Frequency Phrasal Verbs",
+          "nodeKey": "anh_phrasal",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Top Exam Phrasal Verbs",
+              "textContent": "- **put off** = postpone/delay\n- **call off** = cancel\n- **turn down** = reject\n- **take after** = resemble\n- **look forward to + V-ing** = eagerly await\n- **carry out** = conduct"
+            }
+          ]
+        },
+        {
+          "title": "Lesson 2.2: Essential Collocations (Make / Do / Take)",
+          "nodeKey": "anh_phrasal",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Make, Do, Take Collocations",
+              "textContent": "- **make**: a decision, an effort, a difference, progress\n- **do**: research, harm, your best, a favor\n- **take**: responsibility, advantage of, place, part in"
+            }
+          ]
+        },
+        {
+          "title": "Lesson 2.3: Word Order & Quantifiers in Cloze Tests",
+          "nodeKey": "anh_phrasal",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "OSASCOMP & Quantifiers",
+              "textContent": "- Adjective order: Opinion – Size – Age – Shape – Color – Origin – Material – Purpose.\n- `a number of + N(pl) + V(pl)` vs. `the number of + N(pl) + V(sg)`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3: Discourse Coherence & Arrangement",
+      "lessons": [
+        {
+          "title": "Lesson 3.1: Ordering Dialogues & Letters",
+          "nodeKey": "anh_arrange",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Connectors & Reference Clues",
+              "textContent": "Look for opening greetings/topics, pronouns (*he, she, this, these*), and transition signals (*First, However, Furthermore, Therefore, Finally*)."
+            }
+          ]
+        },
+        {
+          "title": "Lesson 3.2: Paragraph Coherence Techniques",
+          "nodeKey": "anh_arrange",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Building Logical Flow",
+              "textContent": "Topic sentence $\\rightarrow$ Supporting explanation $\\rightarrow$ Specific example $\\rightarrow$ Concluding remark or contrast."
+            }
+          ]
+        },
+        {
+          "title": "Lesson 3.3: Practice Set for Arrangement",
+          "nodeKey": "anh_arrange",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Common Traps in Arrangement",
+              "textContent": "Avoid placing sentences that start with *However*, *Therefore*, or *In addition* as the very first sentence of a paragraph."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 4: Reading Comprehension Mastery",
+      "lessons": [
+        {
+          "title": "Lesson 4.1: Skimming for Main Ideas",
+          "nodeKey": "anh_reading",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "How to Identify the Best Title",
+              "textContent": "Read the first and last sentences of each paragraph. Eliminate options that are **too narrow** (one detail) or **too broad** (not covered)."
+            }
+          ]
+        },
+        {
+          "title": "Lesson 4.2: Reference, Vocabulary & Paraphrase",
+          "nodeKey": "anh_reading",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Context Clue Strategies",
+              "textContent": "For pronoun references (*they, it, those*), scan 1–2 sentences earlier and match singular/plural grammar and logical meaning."
+            }
+          ]
+        },
+        {
+          "title": "Lesson 4.3: Inference & NOT TRUE / EXCEPT Questions",
+          "nodeKey": "anh_reading",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Elimination Method",
+              "textContent": "Verify each option against the passage. Watch out for extreme qualifiers (*only, never, always, all*) that distort the author's meaning."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Tiếng Anh (Mã đề 101)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "anh_thi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "When I arrived at the station last night, the train ______ already ______.",
+            "options": [
+              {
+                "id": "a",
+                "text": "has / left"
+              },
+              {
+                "id": "b",
+                "text": "had / left"
+              },
+              {
+                "id": "c",
+                "text": "was / leaving"
+              },
+              {
+                "id": "d",
+                "text": "is / leaving"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Hành động xảy ra trước một mốc/hành động khác trong quá khứ dùng thì quá khứ hoàn thành (had + V3/ed)."
+          }
+        },
+        {
+          "nodeKey": "anh_dk",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "______ you studied harder for the entrance exam, you would have passed with flying colors.",
+            "options": [
+              {
+                "id": "a",
+                "text": "If"
+              },
+              {
+                "id": "b",
+                "text": "Were"
+              },
+              {
+                "id": "c",
+                "text": "Had"
+              },
+              {
+                "id": "d",
+                "text": "Should"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Đảo ngữ câu điều kiện loại 3: Had + S + V3/ed, S + would have + V3/ed."
+          }
+        },
+        {
+          "nodeKey": "anh_mdqh",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The students ______ in the library right now are preparing for the national exam.",
+            "options": [
+              {
+                "id": "a",
+                "text": "studied"
+              },
+              {
+                "id": "b",
+                "text": "studying"
+              },
+              {
+                "id": "c",
+                "text": "to study"
+              },
+              {
+                "id": "d",
+                "text": "study"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Rút gọn mệnh đề quan hệ mang nghĩa chủ động dùng hiện tại phân từ V-ing."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Due to the heavy rain, the school had to ______ the outdoor football match until next week.",
+            "options": [
+              {
+                "id": "a",
+                "text": "put off"
+              },
+              {
+                "id": "b",
+                "text": "put out"
+              },
+              {
+                "id": "c",
+                "text": "turn on"
+              },
+              {
+                "id": "d",
+                "text": "take after"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "put off = trì hoãn; put out = dập lửa; turn on = bật; take after = giống ai đó."
+          }
+        },
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "According to the passage, which of the following is NOT mentioned as a benefit of urban green spaces?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Reducing air pollution"
+              },
+              {
+                "id": "b",
+                "text": "Lowering summer temperatures"
+              },
+              {
+                "id": "c",
+                "text": "Increasing property tax revenue"
+              },
+              {
+                "id": "d",
+                "text": "Supporting better mental health"
+              }
+            ],
+            "passage": "Urban green spaces play a vital role in improving the quality of life in modern cities. Parks, community gardens, and tree-lined streets help reduce air pollution, lower summer temperatures, and offer residents a calm place to exercise and relax. Recent studies also show that people who spend at least two hours a week in nature report lower stress levels and better overall mental health. However, as cities expand rapidly, planners must ensure that these spaces remain accessible to all neighbourhoods rather than becoming a privilege for wealthy districts."
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Đoạn văn nhắc đến giảm ô nhiễm, hạ nhiệt độ mùa hè và sức khỏe tinh thần, KHÔNG nhắc đến thuế bất động sản."
+          }
+        },
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The word **vital** in sentence 1 is closest in meaning to ______.",
+            "options": [
+              {
+                "id": "a",
+                "text": "unnecessary"
+              },
+              {
+                "id": "b",
+                "text": "essential"
+              },
+              {
+                "id": "c",
+                "text": "temporary"
+              },
+              {
+                "id": "d",
+                "text": "minor"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "vital = essential (thiết yếu, quan trọng)."
+          }
+        },
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The phrase **these spaces** in the last sentence refers to ______.",
+            "options": [
+              {
+                "id": "a",
+                "text": "modern cities"
+              },
+              {
+                "id": "b",
+                "text": "urban green spaces"
+              },
+              {
+                "id": "c",
+                "text": "recent studies"
+              },
+              {
+                "id": "d",
+                "text": "stress levels"
+              }
+            ],
+            "passage": "Urban green spaces play a vital role in improving the quality of life in modern cities. Parks, community gardens, and tree-lined streets help reduce air pollution, lower summer temperatures, and offer residents a calm place to exercise and relax. Recent studies also show that people who spend at least two hours a week in nature report lower stress levels and better overall mental health. However, as cities expand rapidly, planners must ensure that these spaces remain accessible to all neighbourhoods rather than becoming a privilege for wealthy districts."
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Thay thế cho 'urban green spaces' được đề cập ở đầu đoạn."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "She always ______ an effort to help classmates who struggle with English.",
+            "options": [
+              {
+                "id": "a",
+                "text": "makes"
+              },
+              {
+                "id": "b",
+                "text": "does"
+              },
+              {
+                "id": "c",
+                "text": "takes"
+              },
+              {
+                "id": "d",
+                "text": "gives"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Collocation: make an effort (nỗ lực)."
+          }
+        },
+        {
+          "nodeKey": "anh_thi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "By the time we get to the airport, the plane ______ off.",
+            "options": [
+              {
+                "id": "a",
+                "text": "takes"
+              },
+              {
+                "id": "b",
+                "text": "will have taken"
+              },
+              {
+                "id": "c",
+                "text": "took"
+              },
+              {
+                "id": "d",
+                "text": "was taking"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "By the time + Hiện tại đơn, Tương lai hoàn thành (will have + V3/ed)."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Fill in the correct preposition: I am really looking forward {{b1}} hearing from you soon.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "to"
+              ]
+            },
+            "explanation": "Cấu trúc cố định: look forward to + V-ing / N."
+          }
+        },
+        {
+          "nodeKey": "anh_arrange",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Arrange the sentences to form a coherent short paragraph:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "First, set clear daily goals for each subject."
+              },
+              {
+                "id": "s2",
+                "text": "Second, review your mistakes carefully after every practice test."
+              },
+              {
+                "id": "s3",
+                "text": "Finally, get enough sleep so your mind stays sharp."
+              },
+              {
+                "id": "s4",
+                "text": "Preparing effectively for the national exam requires a smart plan."
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s4",
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "explanation": "Câu mở đầu giới thiệu chủ đề (s4), sau đó lần lượt First (s1) → Second (s2) → Finally (s3)."
+          }
+        },
+        {
+          "nodeKey": "anh_mdqh",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Arrange the phrases to form a grammatically correct sentence:",
+            "items": [
+              {
+                "id": "w1",
+                "text": "The book"
+              },
+              {
+                "id": "w2",
+                "text": "that I bought yesterday"
+              },
+              {
+                "id": "w3",
+                "text": "is very useful for my exam."
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "w1",
+              "w2",
+              "w3"
+            ],
+            "explanation": "Mệnh đề quan hệ 'that I bought yesterday' bổ nghĩa ngay sau 'The book'."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Tiếng Anh (Mã đề 102 - AI & Education)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "What is the main idea of the passage?",
+            "options": [
+              {
+                "id": "a",
+                "text": "AI will completely replace teachers soon."
+              },
+              {
+                "id": "b",
+                "text": "AI supports personalized learning while keeping teachers essential."
+              },
+              {
+                "id": "c",
+                "text": "Students should never use digital platforms."
+              },
+              {
+                "id": "d",
+                "text": "Grading exams takes too much time."
+              }
+            ],
+            "passage": "Artificial intelligence is transforming classrooms around the world. Adaptive learning platforms can identify each student's strengths and weaknesses within minutes and adjust exercises accordingly. Instead of replacing teachers, AI frees them from repetitive grading so they can focus more on mentoring, critical thinking, and emotional support. Nevertheless, educators warn that over-reliance on automated tools may weaken students' independent problem-solving skills if they are not guided carefully."
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Đoạn văn cân bằng giữa lợi ích cá nhân hóa của AI và vai trò không thể thay thế của giáo viên."
+          }
+        },
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The word **them** in sentence 3 refers to ______.",
+            "options": [
+              {
+                "id": "a",
+                "text": "platforms"
+              },
+              {
+                "id": "b",
+                "text": "students"
+              },
+              {
+                "id": "c",
+                "text": "teachers"
+              },
+              {
+                "id": "d",
+                "text": "weaknesses"
+              }
+            ],
+            "passage": "Artificial intelligence is transforming classrooms around the world. Adaptive learning platforms can identify each student's strengths and weaknesses within minutes and adjust exercises accordingly. Instead of replacing teachers, AI frees them from repetitive grading so they can focus more on mentoring, critical thinking, and emotional support. Nevertheless, educators warn that over-reliance on automated tools may weaken students' independent problem-solving skills if they are not guided carefully."
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "'AI frees them from repetitive grading' — 'them' chỉ teachers."
+          }
+        },
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "What concern do educators express about automated tools?",
+            "options": [
+              {
+                "id": "a",
+                "text": "They are too expensive to install."
+              },
+              {
+                "id": "b",
+                "text": "Over-reliance may weaken independent problem-solving skills."
+              },
+              {
+                "id": "c",
+                "text": "They cannot grade multiple-choice questions."
+              },
+              {
+                "id": "d",
+                "text": "They slow down classroom speed."
+              }
+            ],
+            "passage": "Artificial intelligence is transforming classrooms around the world. Adaptive learning platforms can identify each student's strengths and weaknesses within minutes and adjust exercises accordingly. Instead of replacing teachers, AI frees them from repetitive grading so they can focus more on mentoring, critical thinking, and emotional support. Nevertheless, educators warn that over-reliance on automated tools may weaken students' independent problem-solving skills if they are not guided carefully."
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Nêu trực tiếp trong câu cuối của đoạn văn."
+          }
+        },
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The word **repetitive** is closest in meaning to ______.",
+            "options": [
+              {
+                "id": "a",
+                "text": "creative"
+              },
+              {
+                "id": "b",
+                "text": "done many times in the same way"
+              },
+              {
+                "id": "c",
+                "text": "unexpected"
+              },
+              {
+                "id": "d",
+                "text": "exciting"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "repetitive = lặp đi lặp lại."
+          }
+        },
+        {
+          "nodeKey": "anh_dk",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "If I ______ you, I would start revising vocabulary right now.",
+            "options": [
+              {
+                "id": "a",
+                "text": "am"
+              },
+              {
+                "id": "b",
+                "text": "was"
+              },
+              {
+                "id": "c",
+                "text": "were"
+              },
+              {
+                "id": "d",
+                "text": "had been"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Câu điều kiện loại 2 giả định trái với hiện tại dùng 'were' cho mọi chủ ngữ."
+          }
+        },
+        {
+          "nodeKey": "anh_mdqh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Neil Armstrong was the first person ______ on the moon.",
+            "options": [
+              {
+                "id": "a",
+                "text": "walk"
+              },
+              {
+                "id": "b",
+                "text": "walking"
+              },
+              {
+                "id": "c",
+                "text": "to walk"
+              },
+              {
+                "id": "d",
+                "text": "walked"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Sau số thứ tự (the first), rút gọn mệnh đề quan hệ bằng to-V."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "They decided to ______ the meeting because the director was sick.",
+            "options": [
+              {
+                "id": "a",
+                "text": "call off"
+              },
+              {
+                "id": "b",
+                "text": "take off"
+              },
+              {
+                "id": "c",
+                "text": "put on"
+              },
+              {
+                "id": "d",
+                "text": "look up"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "call off = cancel (hủy bỏ)."
+          }
+        },
+        {
+          "nodeKey": "anh_thi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Not until I read the report ______ how serious the problem was.",
+            "options": [
+              {
+                "id": "a",
+                "text": "I realized"
+              },
+              {
+                "id": "b",
+                "text": "did I realize"
+              },
+              {
+                "id": "c",
+                "text": "I had realized"
+              },
+              {
+                "id": "d",
+                "text": "was I realize"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Cấu trúc đảo ngữ với Not until + mệnh đề, trợ động từ + S + V."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Parents should take ______ for their children's online safety.",
+            "options": [
+              {
+                "id": "a",
+                "text": "decision"
+              },
+              {
+                "id": "b",
+                "text": "responsibility"
+              },
+              {
+                "id": "c",
+                "text": "advantage"
+              },
+              {
+                "id": "d",
+                "text": "effort"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Collocation: take responsibility for (chịu trách nhiệm về)."
+          }
+        },
+        {
+          "nodeKey": "anh_dk",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Complete the inversion: {{b1}} she known the truth earlier, she wouldn't have made that mistake.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "Had",
+                "had"
+              ]
+            },
+            "explanation": "Đảo ngữ điều kiện loại 3: Had + S + V3/ed."
+          }
+        },
+        {
+          "nodeKey": "anh_arrange",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Arrange the conversation logically:",
+            "items": [
+              {
+                "id": "a",
+                "text": "Hi Nam! Have you finished the English mock test?"
+              },
+              {
+                "id": "b",
+                "text": "Yes, I just submitted it and scored 8.5."
+              },
+              {
+                "id": "c",
+                "text": "That's awesome! Which part was the hardest?"
+              },
+              {
+                "id": "d",
+                "text": "Definitely the reading inference questions."
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "explanation": "Hội thoại hỏi thăm kết quả bài thi theo trình tự tự nhiên."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Match each phrasal verb with its correct meaning:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "turn down"
+              },
+              {
+                "id": "l2",
+                "text": "carry out"
+              },
+              {
+                "id": "l3",
+                "text": "give up"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "stop trying"
+              },
+              {
+                "id": "r2",
+                "text": "reject an offer"
+              },
+              {
+                "id": "r3",
+                "text": "conduct a study"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Các cụm động từ tần suất cao trong đề thi THPT."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Tiếng Anh (Mã đề 103 - Grammar Focus)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "anh_thi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "She ______ in Hanoi since she graduated from university in 2019.",
+            "options": [
+              {
+                "id": "a",
+                "text": "lives"
+              },
+              {
+                "id": "b",
+                "text": "lived"
+              },
+              {
+                "id": "c",
+                "text": "has lived"
+              },
+              {
+                "id": "d",
+                "text": "is living"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Có 'since + mốc quá khứ' dùng thì hiện tại hoàn thành."
+          }
+        },
+        {
+          "nodeKey": "anh_thi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "While my mother ______ dinner, the power suddenly went out.",
+            "options": [
+              {
+                "id": "a",
+                "text": "cooked"
+              },
+              {
+                "id": "b",
+                "text": "was cooking"
+              },
+              {
+                "id": "c",
+                "text": "has cooked"
+              },
+              {
+                "id": "d",
+                "text": "cooks"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Hành động đang diễn ra (Past Continuous) bị hành động khác xen vào (Past Simple)."
+          }
+        },
+        {
+          "nodeKey": "anh_dk",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "______ you need any further information, please feel free to contact us.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Should"
+              },
+              {
+                "id": "b",
+                "text": "Had"
+              },
+              {
+                "id": "c",
+                "text": "Were"
+              },
+              {
+                "id": "d",
+                "text": "Did"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đảo ngữ câu điều kiện loại 1: Should + S + V nguyên mẫu."
+          }
+        },
+        {
+          "nodeKey": "anh_mdqh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The essays ______ by our teacher last week have already been returned.",
+            "options": [
+              {
+                "id": "a",
+                "text": "grading"
+              },
+              {
+                "id": "b",
+                "text": "graded"
+              },
+              {
+                "id": "c",
+                "text": "to grade"
+              },
+              {
+                "id": "d",
+                "text": "grade"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Mang nghĩa bị động → rút gọn bằng quá khứ phân từ V3/ed."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "A large number of students ______ participating in the green campaign this year.",
+            "options": [
+              {
+                "id": "a",
+                "text": "is"
+              },
+              {
+                "id": "b",
+                "text": "are"
+              },
+              {
+                "id": "c",
+                "text": "was"
+              },
+              {
+                "id": "d",
+                "text": "has"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "'A number of + N(số nhiều)' đi với động từ số nhiều."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The company needs to ______ more research before launching the new product.",
+            "options": [
+              {
+                "id": "a",
+                "text": "make"
+              },
+              {
+                "id": "b",
+                "text": "do"
+              },
+              {
+                "id": "c",
+                "text": "take"
+              },
+              {
+                "id": "d",
+                "text": "get"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Collocation: do research (thực hiện nghiên cứu)."
+          }
+        },
+        {
+          "nodeKey": "anh_dk",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hardly ______ the house when it began to pour with rain.",
+            "options": [
+              {
+                "id": "a",
+                "text": "we had left"
+              },
+              {
+                "id": "b",
+                "text": "had we left"
+              },
+              {
+                "id": "c",
+                "text": "we left"
+              },
+              {
+                "id": "d",
+                "text": "did we left"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Đảo ngữ: Hardly + had + S + V3/ed + when + S + V2/ed."
+          }
+        },
+        {
+          "nodeKey": "anh_mdqh",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "That is the engineer ______ design won the national innovation award.",
+            "options": [
+              {
+                "id": "a",
+                "text": "who"
+              },
+              {
+                "id": "b",
+                "text": "whom"
+              },
+              {
+                "id": "c",
+                "text": "whose"
+              },
+              {
+                "id": "d",
+                "text": "which"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Chỉ sở hữu trước danh từ 'design' dùng 'whose'."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Please remember to ______ the lights before leaving the classroom.",
+            "options": [
+              {
+                "id": "a",
+                "text": "turn off"
+              },
+              {
+                "id": "b",
+                "text": "put off"
+              },
+              {
+                "id": "c",
+                "text": "give off"
+              },
+              {
+                "id": "d",
+                "text": "take off"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "turn off = tắt thiết bị điện."
+          }
+        },
+        {
+          "nodeKey": "anh_mdqh",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Fill in the relative pronoun: The village in {{b1}} I grew up is surrounded by green hills.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "which"
+              ]
+            },
+            "explanation": "Sau giới từ 'in' chỉ nơi chốn dùng 'which'."
+          }
+        },
+        {
+          "nodeKey": "anh_dk",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Unless we protect endangered species, they ______ extinct in the near future.",
+            "options": [
+              {
+                "id": "a",
+                "text": "become"
+              },
+              {
+                "id": "b",
+                "text": "will become"
+              },
+              {
+                "id": "c",
+                "text": "would become"
+              },
+              {
+                "id": "d",
+                "text": "became"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Unless = If ... not (điều kiện loại 1)."
+          }
+        },
+        {
+          "nodeKey": "anh_arrange",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Arrange the email sentences logically:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Dear Ms. Lan,"
+              },
+              {
+                "id": "s2",
+                "text": "I am writing to apply for the volunteer tutor position."
+              },
+              {
+                "id": "s3",
+                "text": "I look forward to hearing from you soon."
+              },
+              {
+                "id": "s4",
+                "text": "Best regards, Minh."
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "Cấu trúc chuẩn của thư xin việc/tình nguyện."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Tiếng Anh (Mã đề 104 - Cloze & Vocabulary)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "To save energy, residents should switch to ______ appliances.",
+            "options": [
+              {
+                "id": "a",
+                "text": "energy-efficient"
+              },
+              {
+                "id": "b",
+                "text": "energy-efficiency"
+              },
+              {
+                "id": "c",
+                "text": "efficiently"
+              },
+              {
+                "id": "d",
+                "text": "energy"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cần tính từ ghép đứng trước danh từ 'appliances'."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "We bought a ______ table at the antique market yesterday.",
+            "options": [
+              {
+                "id": "a",
+                "text": "wooden round small"
+              },
+              {
+                "id": "b",
+                "text": "small round wooden"
+              },
+              {
+                "id": "c",
+                "text": "round wooden small"
+              },
+              {
+                "id": "d",
+                "text": "small wooden round"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Theo trật tự OSASCOMP: Size (small) → Shape (round) → Material (wooden)."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "He really ______ his father; they share the same sense of humor.",
+            "options": [
+              {
+                "id": "a",
+                "text": "looks after"
+              },
+              {
+                "id": "b",
+                "text": "takes after"
+              },
+              {
+                "id": "c",
+                "text": "gets over"
+              },
+              {
+                "id": "d",
+                "text": "runs out of"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "take after = giống ai đó về ngoại hình hoặc tính cách."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "We need to ______ a quick decision before the deadline passes.",
+            "options": [
+              {
+                "id": "a",
+                "text": "do"
+              },
+              {
+                "id": "b",
+                "text": "make"
+              },
+              {
+                "id": "c",
+                "text": "give"
+              },
+              {
+                "id": "d",
+                "text": "bring"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Collocation: make a decision."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The amount of plastic waste ______ into the ocean every year is alarming.",
+            "options": [
+              {
+                "id": "a",
+                "text": "dumping"
+              },
+              {
+                "id": "b",
+                "text": "dumped"
+              },
+              {
+                "id": "c",
+                "text": "to dump"
+              },
+              {
+                "id": "d",
+                "text": "dumps"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Rút gọn mệnh đề bị động: which is dumped → dumped."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Many young people are keen ______ learning foreign languages online.",
+            "options": [
+              {
+                "id": "a",
+                "text": "in"
+              },
+              {
+                "id": "b",
+                "text": "at"
+              },
+              {
+                "id": "c",
+                "text": "on"
+              },
+              {
+                "id": "d",
+                "text": "of"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "keen on + V-ing / N (yêu thích, say mê)."
+          }
+        },
+        {
+          "nodeKey": "anh_thi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Listen! Someone ______ at the front door.",
+            "options": [
+              {
+                "id": "a",
+                "text": "knocks"
+              },
+              {
+                "id": "b",
+                "text": "is knocking"
+              },
+              {
+                "id": "c",
+                "text": "knocked"
+              },
+              {
+                "id": "d",
+                "text": "has knocked"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Dấu hiệu 'Listen!' dùng thì hiện tại tiếp diễn."
+          }
+        },
+        {
+          "nodeKey": "anh_dk",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "I wish I ______ more time to check my answers during the exam.",
+            "options": [
+              {
+                "id": "a",
+                "text": "have"
+              },
+              {
+                "id": "b",
+                "text": "had"
+              },
+              {
+                "id": "c",
+                "text": "will have"
+              },
+              {
+                "id": "d",
+                "text": "am having"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Câu ước ở hiện tại dùng quá khứ đơn."
+          }
+        },
+        {
+          "nodeKey": "anh_mdqh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "People ______ live in glass houses shouldn't throw stones.",
+            "options": [
+              {
+                "id": "a",
+                "text": "which"
+              },
+              {
+                "id": "b",
+                "text": "who"
+              },
+              {
+                "id": "c",
+                "text": "whose"
+              },
+              {
+                "id": "d",
+                "text": "whom"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Thay thế cho danh từ chỉ người 'People' làm chủ ngữ → who."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Fill in one word: Don't forget to take advantage {{b1}} the library's free resources.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "of"
+              ]
+            },
+            "explanation": "Cụm từ: take advantage of (tận dụng)."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Match each verb with its collocation:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "make"
+              },
+              {
+                "id": "l2",
+                "text": "do"
+              },
+              {
+                "id": "l3",
+                "text": "take"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "harm"
+              },
+              {
+                "id": "r2",
+                "text": "part in"
+              },
+              {
+                "id": "r3",
+                "text": "progress"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r3",
+              "l2": "r1",
+              "l3": "r2"
+            },
+            "explanation": "make progress, do harm, take part in."
+          }
+        },
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "In reading tests, a statement with extreme words like 'always' or 'never' is often ______.",
+            "options": [
+              {
+                "id": "a",
+                "text": "an exact paraphrase"
+              },
+              {
+                "id": "b",
+                "text": "a distractor to check carefully"
+              },
+              {
+                "id": "c",
+                "text": "the main title"
+              },
+              {
+                "id": "d",
+                "text": "a synonym"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Các từ cực đoan thường là bẫy trong câu hỏi suy luận."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Tiếng Anh (Mã đề 105 - Comprehensive Mock)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "anh_thi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "By next June, the students ______ all twelve units of the syllabus.",
+            "options": [
+              {
+                "id": "a",
+                "text": "will finish"
+              },
+              {
+                "id": "b",
+                "text": "will have finished"
+              },
+              {
+                "id": "c",
+                "text": "finish"
+              },
+              {
+                "id": "d",
+                "text": "finished"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "By + mốc tương lai dùng thì tương lai hoàn thành."
+          }
+        },
+        {
+          "nodeKey": "anh_dk",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Were it not for your generous support, we ______ succeeded.",
+            "options": [
+              {
+                "id": "a",
+                "text": "wouldn't"
+              },
+              {
+                "id": "b",
+                "text": "wouldn't have"
+              },
+              {
+                "id": "c",
+                "text": "won't"
+              },
+              {
+                "id": "d",
+                "text": "haven't"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Điều kiện hỗn hợp (hiện tại - quá khứ): Were it not for..., S + wouldn't have + V3/ed."
+          }
+        },
+        {
+          "nodeKey": "anh_mdqh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The museum, ______ was built in 1920, attracts thousands of visitors daily.",
+            "options": [
+              {
+                "id": "a",
+                "text": "that"
+              },
+              {
+                "id": "b",
+                "text": "which"
+              },
+              {
+                "id": "c",
+                "text": "who"
+              },
+              {
+                "id": "d",
+                "text": "where"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Mệnh đề quan hệ không xác định (có dấu phẩy) không dùng 'that', dùng 'which'."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Our car ______ of petrol halfway up the mountain pass.",
+            "options": [
+              {
+                "id": "a",
+                "text": "ran out"
+              },
+              {
+                "id": "b",
+                "text": "got over"
+              },
+              {
+                "id": "c",
+                "text": "put up"
+              },
+              {
+                "id": "d",
+                "text": "turned up"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "run out of = hết, cạn kiệt."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "The government is trying to raise public ______ of climate change.",
+            "options": [
+              {
+                "id": "a",
+                "text": "aware"
+              },
+              {
+                "id": "b",
+                "text": "awareness"
+              },
+              {
+                "id": "c",
+                "text": "awaken"
+              },
+              {
+                "id": "d",
+                "text": "awarely"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Sau tính từ 'public' cần danh từ 'awareness'."
+          }
+        },
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Based on the passage about urban green spaces, what can be inferred about city planners?",
+            "options": [
+              {
+                "id": "a",
+                "text": "They should distribute parks fairly across all neighbourhoods."
+              },
+              {
+                "id": "b",
+                "text": "They should stop building parks completely."
+              },
+              {
+                "id": "c",
+                "text": "Only wealthy districts benefit from clean air."
+              },
+              {
+                "id": "d",
+                "text": "Nature has no effect on stress."
+              }
+            ],
+            "passage": "Urban green spaces play a vital role in improving the quality of life in modern cities. Parks, community gardens, and tree-lined streets help reduce air pollution, lower summer temperatures, and offer residents a calm place to exercise and relax. Recent studies also show that people who spend at least two hours a week in nature report lower stress levels and better overall mental health. However, as cities expand rapidly, planners must ensure that these spaces remain accessible to all neighbourhoods rather than becoming a privilege for wealthy districts."
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Suy ra từ câu cuối về việc đảm bảo khả năng tiếp cận công bằng."
+          }
+        },
+        {
+          "nodeKey": "anh_reading",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "According to the AI passage, AI platforms help teachers by ______.",
+            "options": [
+              {
+                "id": "a",
+                "text": "taking over repetitive grading tasks"
+              },
+              {
+                "id": "b",
+                "text": "removing all homework"
+              },
+              {
+                "id": "c",
+                "text": "writing emotional advice automatically"
+              },
+              {
+                "id": "d",
+                "text": "reducing school hours to zero"
+              }
+            ],
+            "passage": "Artificial intelligence is transforming classrooms around the world. Adaptive learning platforms can identify each student's strengths and weaknesses within minutes and adjust exercises accordingly. Instead of replacing teachers, AI frees them from repetitive grading so they can focus more on mentoring, critical thinking, and emotional support. Nevertheless, educators warn that over-reliance on automated tools may weaken students' independent problem-solving skills if they are not guided carefully."
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đề cập trực tiếp trong đoạn văn."
+          }
+        },
+        {
+          "nodeKey": "anh_dk",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Only after checking twice ______ the calculation error.",
+            "options": [
+              {
+                "id": "a",
+                "text": "she spotted"
+              },
+              {
+                "id": "b",
+                "text": "did she spot"
+              },
+              {
+                "id": "c",
+                "text": "she had spotted"
+              },
+              {
+                "id": "d",
+                "text": "does she spot"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Đảo ngữ với 'Only after' ở đầu câu."
+          }
+        },
+        {
+          "nodeKey": "anh_phrasal",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "It is essential that every citizen ______ the traffic laws.",
+            "options": [
+              {
+                "id": "a",
+                "text": "obeys"
+              },
+              {
+                "id": "b",
+                "text": "obey"
+              },
+              {
+                "id": "c",
+                "text": "obeyed"
+              },
+              {
+                "id": "d",
+                "text": "obeying"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Thức giả định (Subjunctive): It is essential that + S + V(nguyên mẫu)."
+          }
+        },
+        {
+          "nodeKey": "anh_thi",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Use the correct form: When I got home, my brother was {{b1}} (watch) a documentary.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "watching"
+              ]
+            },
+            "explanation": "Thì quá khứ tiếp diễn: was/were + V-ing."
+          }
+        },
+        {
+          "nodeKey": "anh_arrange",
+          "difficultyId": 3,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Arrange the sentences into a logical paragraph about lifelong learning:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "As technology evolves rapidly, school knowledge alone is no longer enough."
+              },
+              {
+                "id": "s2",
+                "text": "In today's fast-changing world, lifelong learning has become essential."
+              },
+              {
+                "id": "s3",
+                "text": "Therefore, continuously updating skills keeps workers adaptable."
+              },
+              {
+                "id": "s4",
+                "text": "For instance, online courses allow adults to study flexibly after work."
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s2",
+              "s1",
+              "s4",
+              "s3"
+            ],
+            "explanation": "Topic sentence (s2) → Reason (s1) → Example (s4) → Conclusion (s3)."
+          }
+        },
+        {
+          "nodeKey": "anh_mdqh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Avoid ______ too much caffeine late at night if you want better sleep.",
+            "options": [
+              {
+                "id": "a",
+                "text": "drink"
+              },
+              {
+                "id": "b",
+                "text": "to drink"
+              },
+              {
+                "id": "c",
+                "text": "drinking"
+              },
+              {
+                "id": "d",
+                "text": "drunk"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Cấu trúc: avoid + V-ing."
+          }
+        }
+      ]
+    }
+  ]
+}

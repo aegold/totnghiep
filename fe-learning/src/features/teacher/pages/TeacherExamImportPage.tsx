@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   FileUp,
+  ImagePlus,
   Loader2,
   Sparkles,
   Trash2,
@@ -14,9 +15,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { RichFormulaTextarea } from '@/components/ui/RichFormulaTextarea';
 import {
   createEmptyResponse,
   DynamicQuestionRenderer,
+  RichText,
   type AnyQuestionPayload,
   type QuestionType,
 } from '@/features/question-engine';
@@ -70,6 +73,8 @@ interface ParseResponseBody {
     missingAnswerCount?: number;
     groupCount?: number;
     cleanedNoiseCount?: number;
+    importId?: string;
+    mediaCount?: number;
     debugFile?: string | null;
     questions: Array<{
       orderIndex: number;
@@ -93,6 +98,25 @@ const EXTRACTION_LABEL: Readonly<Record<string, string>> = {
   paddle: 'PaddleOCR',
   hybrid_pdf_ocr: 'PDF + PaddleOCR/VietOCR',
 };
+
+function extractMarkdownImages(text: string): Array<{ full: string; url: string }> {
+  const matches: Array<{ full: string; url: string }> = [];
+  const rx = /!\[[^\]]*\]\(([^)]+)\)/g;
+  let m: RegExpExecArray | null;
+  while ((m = rx.exec(text)) !== null) {
+    if (m[1]) {
+      matches.push({ full: m[0], url: m[1] });
+    }
+  }
+  return matches;
+}
+
+function stripMarkdownImage(text: string, targetFull: string): string {
+  return text
+    .replace(targetFull, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
 
 function isDraftMissingAnswer(d: ParsedQuestionDraft): boolean {
   if (d.questionType === 'MULTIPLE_CHOICE') {
@@ -136,6 +160,7 @@ export function TeacherExamImportPage(): ReactElement {
   } | null>(null);
   const [publishing, setPublishing] = useState<boolean>(false);
   const [publishError, setPublishError] = useState<string | null>(null);
+  const [importId, setImportId] = useState<string>('');
   const [parseMeta, setParseMeta] = useState<{
     method: string;
     pageCount: number;
@@ -273,6 +298,7 @@ export function TeacherExamImportPage(): ReactElement {
       setParseProgress({ percent: 100, stage: 'done', message: 'Hoàn tất biên dịch đề thi!' });
 
       const data = body.data;
+      setImportId(data.importId ?? '');
       setParseMeta({
         method: data.extractionMethod,
         pageCount: data.pageCount,
@@ -319,6 +345,72 @@ export function TeacherExamImportPage(): ReactElement {
 
   const updateDraft = (index: number, updater: (prev: ParsedQuestionDraft) => ParsedQuestionDraft) => {
     setDrafts((curr) => curr.map((item, idx) => (idx === index ? updater(item) : item)));
+  };
+
+  const handleUploadQuestionImage = async (realIdx: number, file: File): Promise<void> => {
+    const fd = new FormData();
+    fd.append('file', file);
+    if (importId) fd.append('importId', importId);
+    try {
+      const resp = await fetch(`${AI_BASE_URL}/ai/exams/media/upload`, { method: 'POST', body: fd });
+      const body = (await resp.json()) as {
+        success?: boolean;
+        message?: string;
+        data?: { importId?: string; url?: string };
+      };
+      if (!resp.ok || !body.success || !body.data?.url) {
+        throw new Error(body.message || 'Không tải lên được ảnh.');
+      }
+      if (!importId && body.data.importId) setImportId(body.data.importId);
+      const imageUrl = body.data.url;
+      updateDraft(realIdx, (p) => {
+        const curPrompt = String((p.contentPayload as { prompt?: string }).prompt ?? '').trim();
+        return {
+          ...p,
+          contentPayload: {
+            ...p.contentPayload,
+            prompt: `${curPrompt}\n\n![Hình minh họa](${imageUrl})`.trim(),
+          } as AnyQuestionPayload,
+        };
+      });
+    } catch (cause: unknown) {
+      alerts.error(
+        'Lỗi tải ảnh minh họa',
+        cause instanceof Error ? cause.message : 'Không thể tải ảnh lên.',
+      );
+    }
+  };
+
+  const handleMoveImageToQuestion = (
+    fromIdx: number,
+    toIdx: number,
+    imgMarkdown: string,
+  ): void => {
+    if (fromIdx === toIdx) return;
+    setDrafts((curr) =>
+      curr.map((item, idx) => {
+        const curPrompt = String((item.contentPayload as { prompt?: string }).prompt ?? '');
+        if (idx === fromIdx) {
+          return {
+            ...item,
+            contentPayload: {
+              ...item.contentPayload,
+              prompt: stripMarkdownImage(curPrompt, imgMarkdown),
+            } as AnyQuestionPayload,
+          };
+        }
+        if (idx === toIdx) {
+          return {
+            ...item,
+            contentPayload: {
+              ...item.contentPayload,
+              prompt: `${curPrompt.trim()}\n\n${imgMarkdown}`.trim(),
+            } as AnyQuestionPayload,
+          };
+        }
+        return item;
+      }),
+    );
   };
 
   const handlePublish = async (): Promise<void> => {
@@ -714,21 +806,98 @@ export function TeacherExamImportPage(): ReactElement {
                       <label className="text-xs font-medium text-slate-600">
                         Nội dung câu hỏi (hỗ trợ LaTeX $...$)
                       </label>
-                      <textarea
+                      <RichFormulaTextarea
                         rows={3}
                         value={String((draft.contentPayload as { prompt?: string }).prompt ?? '')}
-                        onChange={(e) =>
+                        onChange={(nextPrompt) =>
                           updateDraft(realIdx, (p) => ({
                             ...p,
                             contentPayload: {
                               ...p.contentPayload,
-                              prompt: e.target.value,
+                              prompt: nextPrompt,
                             } as AnyQuestionPayload,
                           }))
                         }
-                        className="w-full rounded-[--radius-field] border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
                       />
                     </div>
+
+                    {(() => {
+                      const promptStr = String((draft.contentPayload as { prompt?: string }).prompt ?? '');
+                      const attachedImages = extractMarkdownImages(promptStr);
+                      return (
+                        <div className="space-y-2 rounded-[--radius-field] border border-slate-200 bg-slate-50/70 p-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                              Hình minh họa ({attachedImages.length})
+                            </span>
+                            <label className="inline-flex cursor-pointer items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
+                              <ImagePlus className="size-3.5" aria-hidden="true" />
+                              Thêm ảnh
+                              <input
+                                type="file"
+                                accept="image/png,image/jpeg,image/webp,image/bmp"
+                                className="hidden"
+                                onChange={(e) => {
+                                  const f = e.target.files?.[0];
+                                  if (f) void handleUploadQuestionImage(realIdx, f);
+                                  e.currentTarget.value = '';
+                                }}
+                              />
+                            </label>
+                          </div>
+                          {attachedImages.length > 0 && (
+                            <div className="space-y-1.5">
+                              {attachedImages.map((img, imgIdx) => (
+                                <div
+                                  key={`${img.url}-${imgIdx}`}
+                                  className="flex flex-wrap items-center gap-2 rounded border border-slate-200 bg-white p-1.5"
+                                >
+                                  <img
+                                    src={img.url}
+                                    alt={`Ảnh câu ${realIdx + 1}`}
+                                    className="h-12 w-16 rounded border border-slate-200 object-contain"
+                                  />
+                                  <select
+                                    value={realIdx}
+                                    onChange={(e) =>
+                                      handleMoveImageToQuestion(realIdx, Number(e.target.value), img.full)
+                                    }
+                                    aria-label="Chuyển ảnh sang câu khác"
+                                    className="h-7 rounded border border-slate-300 bg-white px-1.5 text-xs text-slate-700"
+                                  >
+                                    {drafts.map((_, qIdx) => (
+                                      <option key={qIdx} value={qIdx}>
+                                        {qIdx === realIdx ? `Ở Câu ${qIdx + 1}` : `Chuyển → Câu ${qIdx + 1}`}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="sm"
+                                    className="ml-auto h-7 px-2 text-xs text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                                    onClick={() =>
+                                      updateDraft(realIdx, (p) => ({
+                                        ...p,
+                                        contentPayload: {
+                                          ...p.contentPayload,
+                                          prompt: stripMarkdownImage(
+                                            String((p.contentPayload as { prompt?: string }).prompt ?? ''),
+                                            img.full,
+                                          ),
+                                        } as AnyQuestionPayload,
+                                      }))
+                                    }
+                                  >
+                                    Xóa ảnh
+                                  </Button>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
 
                     {isMcq && mcqPayload && (
                       <div className="space-y-1.5">
@@ -773,7 +942,7 @@ export function TeacherExamImportPage(): ReactElement {
                               <span className="font-semibold uppercase text-slate-500">
                                 {opt.id}.
                               </span>
-                              <span className="min-w-0 flex-1 truncate">{opt.text}</span>
+                              <RichText content={opt.text} className="min-w-0 flex-1 [&>p]:my-0" />
                             </label>
                           );
                         })}
@@ -828,21 +997,29 @@ export function TeacherExamImportPage(): ReactElement {
                       <label className="text-xs font-medium text-slate-600">
                         Giải thích đáp án (tùy chọn — tự động lấy từ lời giải nếu có)
                       </label>
-                      <textarea
+                      <RichFormulaTextarea
                         rows={2}
                         value={String(draft.solutionPayload['gradingNote'] ?? '')}
-                        onChange={(e) =>
+                        onChange={(nextNote) =>
                           updateDraft(realIdx, (p) => ({
                             ...p,
                             solutionPayload: {
                               ...p.solutionPayload,
-                              gradingNote: e.target.value,
+                              gradingNote: nextNote,
                             },
                           }))
                         }
                         placeholder="Nhập hoặc chỉnh sửa giải thích cho câu hỏi này…"
-                        className="w-full rounded-[--radius-field] border border-slate-200 bg-slate-50/50 p-2 text-xs text-slate-800"
+                        className="border-slate-200 bg-slate-50/50 p-2 text-xs text-slate-800"
                       />
+                      {String(draft.solutionPayload['gradingNote'] ?? '').trim() && (
+                        <div className="rounded border border-slate-200 bg-white px-2.5 py-1.5">
+                          <RichText
+                            content={String(draft.solutionPayload['gradingNote'])}
+                            className="text-xs text-slate-700"
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
                 </CardContent>

@@ -1,0 +1,2211 @@
+{
+  "subject": {
+    "code": "HOA",
+    "name": "Hóa học THPT",
+    "description": "Ester - Lipid, Carbohydrate, Amine - Amino acid - Peptide, Polymer, Pin điện - Điện phân và Đại cương Kim loại (GDPT 2018).",
+    "teacherUsername": "teacher1"
+  },
+  "nodes": [
+    {
+      "key": "hoa_este",
+      "name": "Ester - Lipid & Xà phòng hóa",
+      "description": "Danh pháp IUPAC, tính chất hóa học ester và chất béo triglyceride."
+    },
+    {
+      "key": "hoa_carb",
+      "name": "Carbohydrate",
+      "description": "Glucose, fructose, saccharose, tinh bột và cellulose."
+    },
+    {
+      "key": "hoa_amin",
+      "name": "Amine, Amino acid & Peptide",
+      "description": "Tính base của amine, tính lưỡng tính amino acid và phản ứng màu biuret."
+    },
+    {
+      "key": "hoa_polime",
+      "name": "Polymer & Vật liệu polymer",
+      "description": "Phản ứng trùng hợp, trùng ngưng, chất dẻo, tơ và cao su."
+    },
+    {
+      "key": "hoa_pin",
+      "name": "Pin điện hóa & Điện phân",
+      "description": "Thế điện cực chuẩn, pin Galvani và định luật Faraday trong điện phân."
+    },
+    {
+      "key": "hoa_kimloai",
+      "name": "Đại cương Kim loại & Ăn mòn",
+      "description": "Dãy điện hóa, ăn mòn điện hóa, phương pháp điều chế và nước cứng."
+    },
+    {
+      "key": "hoa_phuc",
+      "name": "Kim loại IA/IIA & Phức chất",
+      "description": "Tính chất kim loại kiềm, kiềm thổ, kim loại chuyển tiếp và phức chất."
+    }
+  ],
+  "prerequisites": [
+    {
+      "from": "hoa_este",
+      "to": "hoa_carb"
+    },
+    {
+      "from": "hoa_carb",
+      "to": "hoa_amin"
+    },
+    {
+      "from": "hoa_amin",
+      "to": "hoa_polime"
+    },
+    {
+      "from": "hoa_kimloai",
+      "to": "hoa_pin"
+    },
+    {
+      "from": "hoa_kimloai",
+      "to": "hoa_phuc"
+    },
+    {
+      "from": "hoa_pin",
+      "to": "hoa_phuc"
+    }
+  ],
+  "course": {
+    "title": "Hóa học 12 — Tổng ôn Hữu cơ, Điện hóa & Vô cơ (IUPAC)",
+    "description": "Chuẩn hóa danh pháp IUPAC GDPT 2018, phản ứng đặc trưng, bài toán điện phân và 5 đề thi thử THPT Quốc gia."
+  },
+  "chapters": [
+    {
+      "title": "Chương 1: Ester - Lipid & Carbohydrate",
+      "lessons": [
+        {
+          "title": "Bài 1.1: Ester & Phản ứng xà phòng hóa",
+          "nodeKey": "hoa_este",
+          "materials": [
+            {
+              "type": "PDF",
+              "title": "Sổ tay Trọng tâm Hóa học 12 (PDF)",
+              "fileUrl": "/uploads/materials/hoa_hoc_12_chuyen_de.pdf",
+              "totalSlides": 16,
+              "textContent": "Tổng hợp Hữu cơ, Pin điện, Điện phân và Kim loại theo danh pháp IUPAC GDPT 2018."
+            },
+            {
+              "type": "DOCUMENT",
+              "title": "Tính chất trọng tâm của Ester",
+              "textContent": "Ester no, đơn chức, mạch hở có công thức chung $\\text{C}_n\\text{H}_{2n}\\text{O}_2$ ($n \\ge 2$).\n$$\\text{RCOOR'} + \\text{NaOH} \\xrightarrow{t^{\\circ}} \\text{RCOONa} + \\text{R'OH}$$"
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.2: Chất béo (Triglyceride)",
+          "nodeKey": "hoa_este",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Xà phòng hóa & Hydrogen hóa chất béo",
+              "textContent": "Chất béo là triester của glycerol với acid béo. Thủy phân chất béo trong $\\text{NaOH}$ thu được **glycerol** và muối của acid béo (xà phòng)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.3: Glucose, Saccharose, Tinh bột & Cellulose",
+          "nodeKey": "hoa_carb",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Phản ứng nhận biết Carbohydrate",
+              "textContent": "- **Glucose & Fructose:** Tráng bạc (Tollens) tạo $2\\text{Ag}$, hòa tan $\\text{Cu(OH)}_2$ tạo phức xanh lam.\n- **Saccharose:** KHÔNG tráng bạc.\n- **Tinh bột:** Tạo màu xanh tím với dung dịch iodine ($\\text{I}_2$)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2: Amine, Amino acid, Peptide & Polymer",
+      "lessons": [
+        {
+          "title": "Bài 2.1: Tính chất của Amine & Aniline",
+          "nodeKey": "hoa_amin",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Tính base và phản ứng đặc trưng",
+              "textContent": "Alkylamine (methylamine, ethylamine) làm xanh quỳ tím ẩm. **Aniline** ($\\text{C}_6\\text{H}_5\\text{NH}_2$) tính base rất yếu, **không đổi màu quỳ**, tạo kết tủa trắng với nước $\\text{Br}_2$."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.2: Amino acid & Phản ứng màu Biuret",
+          "nodeKey": "hoa_amin",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Tính lưỡng tính của Amino acid",
+              "textContent": "Amino acid chứa cả nhóm $-\\text{NH}_2$ (base) và $-\\text{COOH}$ (acid). **Phản ứng màu biuret** ($\\text{Cu(OH)}_2$/kiềm tạo màu tím) xảy ra với peptide có từ **3 gốc amino acid trở lên**."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.3: Polymer trùng hợp & Trùng ngưng",
+          "nodeKey": "hoa_polime",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Phân loại vật liệu Polymer",
+              "textContent": "- **Trùng hợp:** PE, PP, PVC, cao su buna.\n- **Trùng ngưng:** Nylon-6,6, tơ lapsan (PET)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3: Pin điện hóa & Điện phân",
+      "lessons": [
+        {
+          "title": "Bài 3.1: Thế điện cực chuẩn & Pin Galvani",
+          "nodeKey": "hoa_pin",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Suất điện động chuẩn của pin",
+              "textContent": "$$E^{\\circ}_{\\text{pin}} = E^{\\circ}_{\\text{cathode}} - E^{\\circ}_{\\text{anode}}$$\nAnode luôn xảy ra **sự oxi hóa**; Cathode luôn xảy ra **sự khử**."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.2: Nguyên tắc Điện phân & Định luật Faraday",
+          "nodeKey": "hoa_pin",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Công thức Faraday",
+              "textContent": "$$m = \\frac{A \\cdot I \\cdot t}{n \\cdot F} \\qquad (F = 96500\\,\\text{C/mol})$$"
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.3: Ứng dụng điện phân trong công nghiệp",
+          "nodeKey": "hoa_pin",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Điều chế Al và NaOH",
+              "textContent": "Nhôm ($\\text{Al}$) được điều chế duy nhất bằng **điện phân nóng chảy** $\\text{Al}_2\\text{O}_3$ có mặt cryolite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 4: Đại cương Kim loại, Nước cứng & Phức chất",
+      "lessons": [
+        {
+          "title": "Bài 4.1: Dãy điện hóa & Ăn mòn điện hóa",
+          "nodeKey": "hoa_kimloai",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "3 điều kiện ăn mòn điện hóa",
+              "textContent": "1. Hai điện cực khác bản chất.\n2. Tiếp xúc trực tiếp hoặc gián tiếp qua dây dẫn.\n3. Cùng nhúng trong dung dịch chất điện li."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.2: Kim loại IA, IIA & Nước cứng",
+          "nodeKey": "hoa_phuc",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Phân loại và làm mềm nước cứng",
+              "textContent": "- **Tạm thời:** $\\text{Ca(HCO}_3)_2, \\text{Mg(HCO}_3)_2$ (đun sôi để làm mềm).\n- **Vĩnh cửu:** $\\text{CaCl}_2, \\text{MgSO}_4$ (dùng $\\text{Na}_2\\text{CO}_3$ hoặc $\\text{Na}_3\\text{PO}_4$)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.3: Đại cương Phức chất kim loại chuyển tiếp",
+          "nodeKey": "hoa_phuc",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Cấu tạo phức chất",
+              "textContent": "Gồm **nguyên tử trung tâm** (thường là ion kim loại chuyển tiếp như $\\text{Cu}^{2+}, \\text{Fe}^{3+}, \\text{Ag}^+$) liên kết cho–nhận với các **phối tử** ($\\text{NH}_3, \\text{H}_2\\text{O}, \\text{Cl}^-$)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Hóa học (Đề số 01 - Hữu cơ)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "hoa_este",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công thức tổng quát của ester no, đơn chức, mạch hở là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{C}_n\\text{H}_{2n}\\text{O}_2\\,(n \\ge 2)$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{C}_n\\text{H}_{2n+2}\\text{O}_2\\,(n \\ge 2)$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{C}_n\\text{H}_{2n-2}\\text{O}_2\\,(n \\ge 2)$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{C}_n\\text{H}_{2n}\\text{O}\\,(n \\ge 1)$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ester no đơn chức có 1 liên kết đôi C=O nên $k = 1$."
+          }
+        },
+        {
+          "nodeKey": "hoa_este",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thủy phân ethyl acetate ($\\text{CH}_3\\text{COOC}_2\\text{H}_5$) trong dung dịch $\\text{NaOH}$ đun nóng thu được alcohol nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ethanol ($\\text{C}_2\\text{H}_5\\text{OH}$)"
+              },
+              {
+                "id": "b",
+                "text": "Methanol ($\\text{CH}_3\\text{OH}$)"
+              },
+              {
+                "id": "c",
+                "text": "Glycerol"
+              },
+              {
+                "id": "d",
+                "text": "Phenol"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$\\text{CH}_3\\text{COOC}_2\\text{H}_5 + \\text{NaOH} \\to \\text{CH}_3\\text{COONa} + \\text{C}_2\\text{H}_5\\text{OH}$."
+          }
+        },
+        {
+          "nodeKey": "hoa_carb",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Carbohydrate nào sau đây KHÔNG tham gia phản ứng tráng bạc (Tollens)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Glucose"
+              },
+              {
+                "id": "b",
+                "text": "Fructose"
+              },
+              {
+                "id": "c",
+                "text": "Saccharose"
+              },
+              {
+                "id": "d",
+                "text": "Maltose"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Saccharose không có nhóm -CHO tự do và không chuyển hóa thành glucose trong môi trường kiềm."
+          }
+        },
+        {
+          "nodeKey": "hoa_carb",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Dung dịch chất nào sau đây tạo màu xanh tím với tinh bột?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\text{I}_2$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{NaCl}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{HCl}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{NaOH}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Iodine là thuốc thử đặc trưng để nhận biết tinh bột."
+          }
+        },
+        {
+          "nodeKey": "hoa_amin",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chất nào sau đây tác dụng với nước bromine tạo kết tủa trắng?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Methylamine"
+              },
+              {
+                "id": "b",
+                "text": "Aniline"
+              },
+              {
+                "id": "c",
+                "text": "Glycine"
+              },
+              {
+                "id": "d",
+                "text": "Alanine"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Aniline phản ứng thế bromine vào vòng benzene tạo kết tủa trắng 2,4,6-tribromoaniline."
+          }
+        },
+        {
+          "nodeKey": "hoa_amin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phản ứng màu biuret dùng để nhận biết peptide có từ bao nhiêu gốc amino acid trở lên?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$3$ (tripeptide trở lên)"
+              },
+              {
+                "id": "b",
+                "text": "$2$ (dipeptide)"
+              },
+              {
+                "id": "c",
+                "text": "$1$ (amino acid)"
+              },
+              {
+                "id": "d",
+                "text": "$10$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cần tối thiểu 2 liên kết peptide để tạo phức màu tím với $\\text{Cu(OH)}_2$."
+          }
+        },
+        {
+          "nodeKey": "hoa_polime",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Polyethylene (PE)"
+              },
+              {
+                "id": "b",
+                "text": "PVC"
+              },
+              {
+                "id": "c",
+                "text": "Nylon-6,6"
+              },
+              {
+                "id": "d",
+                "text": "Polystyrene (PS)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Nylon-6,6 tạo từ phản ứng trùng ngưng adipic acid và hexamethylenediamine."
+          }
+        },
+        {
+          "nodeKey": "hoa_este",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thủy phân hoàn toàn chất béo trong dung dịch $\\text{NaOH}$ luôn thu được sản phẩm phụ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Glycerol"
+              },
+              {
+                "id": "b",
+                "text": "Ethylene glycol"
+              },
+              {
+                "id": "c",
+                "text": "Methanol"
+              },
+              {
+                "id": "d",
+                "text": "Acetone"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chất béo là triester của glycerol."
+          }
+        },
+        {
+          "nodeKey": "hoa_carb",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thành phần chính của bông nõn và giấy viết là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cellulose"
+              },
+              {
+                "id": "b",
+                "text": "Tinh bột"
+              },
+              {
+                "id": "c",
+                "text": "Saccharose"
+              },
+              {
+                "id": "d",
+                "text": "Glucose"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cellulose chiếm tới ~98% thành phần bông nõn."
+          }
+        },
+        {
+          "nodeKey": "hoa_este",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thủy phân hoàn toàn $1$ mol ethyl acetate bằng dung dịch $\\text{NaOH}$ thu được {{b1}} mol sodium acetate.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1"
+              ]
+            },
+            "explanation": "Tỉ lệ phản ứng là 1 : 1."
+          }
+        },
+        {
+          "nodeKey": "hoa_carb",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số nguyên tử carbon trong một phân tử glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$) là {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "6"
+              ]
+            },
+            "explanation": "Glucose là monosaccharide 6 carbon (hexose)."
+          }
+        },
+        {
+          "nodeKey": "hoa_carb",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép mỗi chất với hiện tượng nhận biết đặc trưng:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Glucose"
+              },
+              {
+                "id": "l2",
+                "text": "Tinh bột"
+              },
+              {
+                "id": "l3",
+                "text": "Aniline"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Kết tủa trắng với $\\text{Br}_2$"
+              },
+              {
+                "id": "r2",
+                "text": "Màu xanh tím với $\\text{I}_2$"
+              },
+              {
+                "id": "r3",
+                "text": "Phản ứng tráng bạc"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r3",
+              "l2": "r2",
+              "l3": "r1"
+            },
+            "explanation": "Các phản ứng nhận biết trọng tâm trong Hóa hữu cơ 12."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Hóa học (Đề số 02 - Pin điện & Điện phân)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "hoa_pin",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong pin Galvani, tại điện cực **anode** luôn xảy ra quá trình nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Oxi hóa"
+              },
+              {
+                "id": "b",
+                "text": "Khử"
+              },
+              {
+                "id": "c",
+                "text": "Trung hòa"
+              },
+              {
+                "id": "d",
+                "text": "Kết tủa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ghi nhớ: Anode – Oxidation (oxi hóa); Cathode – Reduction (khử)."
+          }
+        },
+        {
+          "nodeKey": "hoa_pin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cho cặp $\\text{Zn}^{2+}/\\text{Zn}$ có $E^{\\circ} = -0,76\\,\\text{V}$ và $\\text{Cu}^{2+}/\\text{Cu}$ có $E^{\\circ} = +0,34\\,\\text{V}$. Suất điện động chuẩn của pin Zn–Cu bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$1,10\\,\\text{V}$"
+              },
+              {
+                "id": "b",
+                "text": "$0,42\\,\\text{V}$"
+              },
+              {
+                "id": "c",
+                "text": "$-1,10\\,\\text{V}$"
+              },
+              {
+                "id": "d",
+                "text": "$0,76\\,\\text{V}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$E^{\\circ}_{\\text{pin}} = 0,34 - (-0,76) = 1,10\\,\\text{V}$."
+          }
+        },
+        {
+          "nodeKey": "hoa_pin",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hằng số Faraday $F$ có giá trị xấp xỉ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$96500\\,\\text{C/mol}$"
+              },
+              {
+                "id": "b",
+                "text": "$6,02\\cdot 10^{23}$"
+              },
+              {
+                "id": "c",
+                "text": "$8,31\\,\\text{J/(mol}\\cdot\\text{K)}$"
+              },
+              {
+                "id": "d",
+                "text": "$22,4\\,\\text{L/mol}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$F = 96500\\,\\text{C/mol}$."
+          }
+        },
+        {
+          "nodeKey": "hoa_pin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong công nghiệp, kim loại nhôm ($\\text{Al}$) được điều chế bằng phương pháp nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Điện phân nóng chảy $\\text{Al}_2\\text{O}_3$"
+              },
+              {
+                "id": "b",
+                "text": "Nhiệt luyện bằng CO"
+              },
+              {
+                "id": "c",
+                "text": "Thủy luyện bằng Fe"
+              },
+              {
+                "id": "d",
+                "text": "Điện phân dung dịch $\\text{AlCl}_3$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Al hoạt động mạnh nên chỉ điều chế bằng điện phân nóng chảy."
+          }
+        },
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Kim loại nào sau đây có thể điều chế bằng phương pháp nhiệt luyện dùng khí CO khử oxide?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{Na}$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{Mg}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{Fe}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{Al}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "CO khử được oxide của kim loại đứng sau Al trong dãy hoạt động hóa học."
+          }
+        },
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong dãy điện hóa, kim loại nào có tính khử mạnh nhất?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{K}$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{Fe}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{Cu}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{Ag}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Kali (K) đứng đầu trong 4 kim loại trên nên khử mạnh nhất."
+          }
+        },
+        {
+          "nodeKey": "hoa_pin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi điện phân dung dịch $\\text{CuSO}_4$ với điện cực trơ, ở cathode (cực âm) thu được:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Kim loại đồng (Cu)"
+              },
+              {
+                "id": "b",
+                "text": "Khí oxy ($\\text{O}_2$)"
+              },
+              {
+                "id": "c",
+                "text": "Khí hydro ($\\text{H}_2$)"
+              },
+              {
+                "id": "d",
+                "text": "Khí clo ($\\text{Cl}_2$)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ion $\\text{Cu}^{2+}$ bị khử thành Cu bám lên cathode."
+          }
+        },
+        {
+          "nodeKey": "hoa_pin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi điện phân dung dịch $\\text{NaCl}$ có màng ngăn, sản phẩm thu được ở anode là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Khí $\\text{Cl}_2$"
+              },
+              {
+                "id": "b",
+                "text": "Kim loại Na"
+              },
+              {
+                "id": "c",
+                "text": "Khí $\\text{H}_2$"
+              },
+              {
+                "id": "d",
+                "text": "NaOH"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$2\\text{Cl}^- \\to \\text{Cl}_2 + 2e$."
+          }
+        },
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thép là hợp kim của sắt với nguyên tố chính nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Carbon"
+              },
+              {
+                "id": "b",
+                "text": "Nhôm"
+              },
+              {
+                "id": "c",
+                "text": "Đồng"
+              },
+              {
+                "id": "d",
+                "text": "Bạc"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thép chứa sắt và dưới 2% carbon."
+          }
+        },
+        {
+          "nodeKey": "hoa_pin",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Pin Galvani có $E^{\\circ}_{\\text{cathode}} = +0,80\\,\\text{V}$ và $E^{\\circ}_{\\text{anode}} = -0,44\\,\\text{V}$ thì $E^{\\circ}_{\\text{pin}}$ bằng {{b1}} V (dùng dấu chấm).",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1.24",
+                "1,24"
+              ]
+            },
+            "explanation": "$E^{\\circ}_{\\text{pin}} = 0,80 - (-0,44) = 1,24\\,\\text{V}$."
+          }
+        },
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các kim loại sau theo chiều tính khử giảm dần (từ mạnh đến yếu):",
+            "items": [
+              {
+                "id": "k1",
+                "text": "Natri (Na)"
+              },
+              {
+                "id": "k2",
+                "text": "Sắt (Fe)"
+              },
+              {
+                "id": "k3",
+                "text": "Đồng (Cu)"
+              },
+              {
+                "id": "k4",
+                "text": "Bạc (Ag)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "k1",
+              "k2",
+              "k3",
+              "k4"
+            ],
+            "explanation": "Theo dãy hoạt động hóa học của kim loại."
+          }
+        },
+        {
+          "nodeKey": "hoa_pin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chất nào được thêm vào để hạ nhiệt độ nóng chảy của $\\text{Al}_2\\text{O}_3$ trong sản xuất nhôm?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cryolite ($\\text{Na}_3\\text{AlF}_6$)"
+              },
+              {
+                "id": "b",
+                "text": "Cát thạch anh"
+              },
+              {
+                "id": "c",
+                "text": "Đá vôi"
+              },
+              {
+                "id": "d",
+                "text": "Muối ăn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cryolite giảm nhiệt độ nóng chảy từ ~$2050^{\\circ}\\text{C}$ xuống ~$900^{\\circ}\\text{C}$."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Hóa học (Đề số 03 - Kim loại & Nước cứng)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiện tượng vỏ tàu biển bằng thép bị gỉ nhanh hơn khi có gắn mảnh đồng là ví dụ của:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ăn mòn điện hóa học"
+              },
+              {
+                "id": "b",
+                "text": "Ăn mòn hóa học thuần túy"
+              },
+              {
+                "id": "c",
+                "text": "Sự thăng hoa"
+              },
+              {
+                "id": "d",
+                "text": "Phản ứng trung hòa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Fe và Cu tiếp xúc nhau trong nước biển (chất điện li) tạo pin ăn mòn điện hóa."
+          }
+        },
+        {
+          "nodeKey": "hoa_phuc",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nước cứng tạm thời chứa nhiều ion $\\text{Ca}^{2+}, \\text{Mg}^{2+}$ và anion nào sau đây?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{HCO}_3^-$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{Cl}^-$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{SO}_4^{2-}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{NO}_3^-$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Muối hydrocarbonate bị nhiệt phân tạo kết tủa khi đun sôi."
+          }
+        },
+        {
+          "nodeKey": "hoa_phuc",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phương pháp đơn giản nhất để làm mềm nước cứng tạm thời ở quy mô hộ gia đình là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đun sôi nước"
+              },
+              {
+                "id": "b",
+                "text": "Thêm muối ăn NaCl"
+              },
+              {
+                "id": "c",
+                "text": "Thêm giấm ăn"
+              },
+              {
+                "id": "d",
+                "text": "Làm lạnh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đun sôi kết tủa $\\text{CaCO}_3$ và $\\text{MgCO}_3$."
+          }
+        },
+        {
+          "nodeKey": "hoa_phuc",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Kim loại kiềm (nhóm IA) trong tự nhiên chỉ tồn tại ở dạng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hợp chất"
+              },
+              {
+                "id": "b",
+                "text": "Đơn chất tự do"
+              },
+              {
+                "id": "c",
+                "text": "Khí trơ"
+              },
+              {
+                "id": "d",
+                "text": "Hợp kim vàng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Do tính khử rất mạnh nên dễ phản ứng với oxy và nước."
+          }
+        },
+        {
+          "nodeKey": "hoa_phuc",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chất nào dùng để làm mềm được cả nước cứng tạm thời và nước cứng vĩnh cửu?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{Na}_2\\text{CO}_3$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{HCl}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{NaCl}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{HNO}_3$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ion $\\text{CO}_3^{2-}$ kết tủa $\\text{Ca}^{2+}, \\text{Mg}^{2+}$."
+          }
+        },
+        {
+          "nodeKey": "hoa_phuc",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong phức chất $[\\text{Cu(NH}_3)_4]^{2+}$, phối tử là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{NH}_3$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{Cu}^{2+}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{Cu}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{H}_2\\text{O}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nguyên tử trung tâm là $\\text{Cu}^{2+}$, phối tử là $\\text{NH}_3$."
+          }
+        },
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Kim loại dẫn điện tốt nhất ở điều kiện thường là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bạc (Ag)"
+              },
+              {
+                "id": "b",
+                "text": "Đồng (Cu)"
+              },
+              {
+                "id": "c",
+                "text": "Vàng (Au)"
+              },
+              {
+                "id": "d",
+                "text": "Nhôm (Al)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thứ tự dẫn điện: Ag > Cu > Au > Al > Fe."
+          }
+        },
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Kim loại ở trạng thái lỏng trong điều kiện thường là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thủy ngân (Hg)"
+              },
+              {
+                "id": "b",
+                "text": "Sắt (Fe)"
+              },
+              {
+                "id": "c",
+                "text": "Chì (Pb)"
+              },
+              {
+                "id": "d",
+                "text": "Kẽm (Zn)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hg có nhiệt độ nóng chảy $-39^{\\circ}\\text{C}$."
+          }
+        },
+        {
+          "nodeKey": "hoa_phuc",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hợp chất nào sau đây gây hiệu ứng nhà kính chủ yếu?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{CO}_2$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{N}_2$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{O}_2$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{Ar}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Carbon dioxide là khí nhà kính chính."
+          }
+        },
+        {
+          "nodeKey": "hoa_phuc",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số phối tử trong phức chất $[\\text{Fe(CN)}_6]^{3-}$ bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "6"
+              ]
+            },
+            "explanation": "Có 6 ion phối tử $\\text{CN}^-$ liên kết với nguyên tử trung tâm $\\text{Fe}^{3+}$."
+          }
+        },
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Để bảo vệ vỏ tàu biển bằng thép người ta thường gắn lên vỏ tàu các khối kim loại:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Kẽm (Zn)"
+              },
+              {
+                "id": "b",
+                "text": "Đồng (Cu)"
+              },
+              {
+                "id": "c",
+                "text": "Bạc (Ag)"
+              },
+              {
+                "id": "d",
+                "text": "Chì (Pb)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Zn mạnh hơn Fe nên Zn bị ăn mòn thay thế (bảo vệ cathode)."
+          }
+        },
+        {
+          "nodeKey": "hoa_phuc",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép kim loại kiềm/kiềm thổ với ứng dụng hoặc tính chất:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Sodium (Na)"
+              },
+              {
+                "id": "l2",
+                "text": "Calcium (Ca)"
+              },
+              {
+                "id": "l3",
+                "text": "Aluminium (Al)"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Kim loại nhẹ tạo lớp oxit bảo vệ"
+              },
+              {
+                "id": "r2",
+                "text": "Bảo quản trong dầu hỏa"
+              },
+              {
+                "id": "r3",
+                "text": "Thành phần chính của đá vôi"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Các đặc điểm kinh điển của kim loại phổ biến."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Hóa học (Đề số 04 - Amine & Polymer)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "hoa_amin",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Dung dịch chất nào sau đây làm quỳ tím hóa xanh?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Methylamine"
+              },
+              {
+                "id": "b",
+                "text": "Aniline"
+              },
+              {
+                "id": "c",
+                "text": "Glycine"
+              },
+              {
+                "id": "d",
+                "text": "Ethanol"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Alkylamine có tính base mạnh hơn $\\text{NH}_3$ nên làm xanh quỳ tím."
+          }
+        },
+        {
+          "nodeKey": "hoa_amin",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Glycine ($\\text{H}_2\\text{N-CH}_2\\text{-COOH}$) là chất có tính:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Lưỡng tính"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ có tính acid"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ có tính base"
+              },
+              {
+                "id": "d",
+                "text": "Trung tính hoàn toàn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chứa đồng thời nhóm $-\\text{NH}_2$ và $-\\text{COOH}$."
+          }
+        },
+        {
+          "nodeKey": "hoa_polime",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Monomer dùng để tổng hợp PVC (polyvinyl chloride) là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{CH}_2\\text{=CH-Cl}$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{CH}_2\\text{=CH}_2$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{CH}_2\\text{=CH-CN}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{C}_6\\text{H}_5\\text{-CH=CH}_2$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Trùng hợp vinyl chloride tạo PVC."
+          }
+        },
+        {
+          "nodeKey": "hoa_polime",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tơ tằm và len thuộc loại tơ nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tơ thiên nhiên"
+              },
+              {
+                "id": "b",
+                "text": "Tơ tổng hợp"
+              },
+              {
+                "id": "c",
+                "text": "Tơ nhân tạo"
+              },
+              {
+                "id": "d",
+                "text": "Nhựa nhiệt rắn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Có nguồn gốc từ protein động vật."
+          }
+        },
+        {
+          "nodeKey": "hoa_amin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong phân tử dipeptide Gly–Ala có bao nhiêu liên kết peptide?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$1$"
+              },
+              {
+                "id": "b",
+                "text": "$2$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$0$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Dipeptide có 2 gốc amino acid nên có $2 - 1 = 1$ liên kết peptide."
+          }
+        },
+        {
+          "nodeKey": "hoa_polime",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cao su thiên nhiên là polymer của monomer nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Isoprene"
+              },
+              {
+                "id": "b",
+                "text": "Buta-1,3-diene"
+              },
+              {
+                "id": "c",
+                "text": "Chloroprene"
+              },
+              {
+                "id": "d",
+                "text": "Ethylene"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Polyisoprene có cấu hình cis-1,4."
+          }
+        },
+        {
+          "nodeKey": "hoa_amin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thuốc thử dùng để phân biệt dung dịch lòng trắng trứng (protein) với hồ tinh bột là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{Cu(OH)}_2$ trong kiềm (màu tím)"
+              },
+              {
+                "id": "b",
+                "text": "Nước cất"
+              },
+              {
+                "id": "c",
+                "text": "Dung dịch NaCl"
+              },
+              {
+                "id": "d",
+                "text": "Khí $\\text{CO}_2$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Protein cho phản ứng màu biuret đặc trưng."
+          }
+        },
+        {
+          "nodeKey": "hoa_este",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ester nào sau đây có mùi chuối chín?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Isoamyl acetate"
+              },
+              {
+                "id": "b",
+                "text": "Ethyl butyrate"
+              },
+              {
+                "id": "c",
+                "text": "Methyl salicylate"
+              },
+              {
+                "id": "d",
+                "text": "Geranyl acetate"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Isoamyl acetate là hương liệu mùi chuối chín nổi tiếng."
+          }
+        },
+        {
+          "nodeKey": "hoa_polime",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quá trình lưu hóa cao su thiên nhiên nhằm mục đích chính là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tăng độ đàn hồi, độ bền cơ học và chịu nhiệt"
+              },
+              {
+                "id": "b",
+                "text": "Làm cao su tan trong nước"
+              },
+              {
+                "id": "c",
+                "text": "Biến cao su thành đường"
+              },
+              {
+                "id": "d",
+                "text": "Giảm khối lượng riêng về 0"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tạo các cầu nối disulfide (-S-S-) giữa các mạch polymer."
+          }
+        },
+        {
+          "nodeKey": "hoa_amin",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong phân tử tripeptide Ala–Gly–Val có {{b1}} liên kết peptide.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "2"
+              ]
+            },
+            "explanation": "Tripeptide có $3 - 1 = 2$ liên kết peptide."
+          }
+        },
+        {
+          "nodeKey": "hoa_este",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số đồng phân ester ứng với công thức phân tử $\\text{C}_3\\text{H}_6\\text{O}_2$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$2$"
+              },
+              {
+                "id": "b",
+                "text": "$3$"
+              },
+              {
+                "id": "c",
+                "text": "$4$"
+              },
+              {
+                "id": "d",
+                "text": "$1$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Gồm $\\text{HCOOC}_2\\text{H}_5$ (ethyl formate) và $\\text{CH}_3\\text{COOCH}_3$ (methyl acetate)."
+          }
+        },
+        {
+          "nodeKey": "hoa_carb",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong điều kiện thường, chất nào sau đây ở trạng thái rắn và tan tốt trong nước?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Glucose"
+              },
+              {
+                "id": "b",
+                "text": "Cellulose"
+              },
+              {
+                "id": "c",
+                "text": "Tinh bột (nước lạnh)"
+              },
+              {
+                "id": "d",
+                "text": "Chất béo"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Glucose là tinh thể không màu, vị ngọt, dễ tan trong nước."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Hóa học (Đề số 05 - Tổng hợp IUPAC)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "hoa_este",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phản ứng giữa carboxylic acid và alcohol (xúc tác $\\text{H}_2\\text{SO}_4$ đặc, đun nóng) gọi là phản ứng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ester hóa"
+              },
+              {
+                "id": "b",
+                "text": "Trùng hợp"
+              },
+              {
+                "id": "c",
+                "text": "Tráng bạc"
+              },
+              {
+                "id": "d",
+                "text": "Lên men"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phản ứng thuận nghịch tạo ester và nước."
+          }
+        },
+        {
+          "nodeKey": "hoa_carb",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Lên men 1 mol glucose thu được tối đa bao nhiêu mol ethanol?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$2$"
+              },
+              {
+                "id": "b",
+                "text": "$1$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$4$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$\\text{C}_6\\text{H}_{12}\\text{O}_6 \\to 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2$."
+          }
+        },
+        {
+          "nodeKey": "hoa_amin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tên gọi IUPAC của $\\text{CH}_3\\text{NH}_2$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Methanamine (methylamine)"
+              },
+              {
+                "id": "b",
+                "text": "Aniline"
+              },
+              {
+                "id": "c",
+                "text": "Ethanamine"
+              },
+              {
+                "id": "d",
+                "text": "Urea"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Amine bậc 1 có 1 nguyên tử carbon."
+          }
+        },
+        {
+          "nodeKey": "hoa_polime",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Vật liệu composite thường gồm hai thành phần chính là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Vật liệu nền và vật liệu cốt"
+              },
+              {
+                "id": "b",
+                "text": "Axit và bazơ"
+              },
+              {
+                "id": "c",
+                "text": "Kim loại và phi kim"
+              },
+              {
+                "id": "d",
+                "text": "Nước và dầu"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Kết hợp để tạo vật liệu nhẹ, bền vượt trội."
+          }
+        },
+        {
+          "nodeKey": "hoa_pin",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi sạc lại ắc quy chì hoặc pin lithium-ion, năng lượng chuyển hóa theo chiều:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Điện năng $\\rightarrow$ Hóa năng"
+              },
+              {
+                "id": "b",
+                "text": "Hóa năng $\\rightarrow$ Điện năng"
+              },
+              {
+                "id": "c",
+                "text": "Quang năng $\\rightarrow$ Cơ năng"
+              },
+              {
+                "id": "d",
+                "text": "Nhiệt năng $\\rightarrow$ Quang năng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khi sạc pin hoạt động như bình điện phân."
+          }
+        },
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguyên nhân chính gây ra tính chất vật lí chung (dẫn điện, dẫn nhiệt, dẻo, ánh kim) của kim loại là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Các electron tự do trong mạng tinh thể"
+              },
+              {
+                "id": "b",
+                "text": "Số lượng proton lớn"
+              },
+              {
+                "id": "c",
+                "text": "Màu sắc bề mặt"
+              },
+              {
+                "id": "d",
+                "text": "Khối lượng phân tử"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Electron hóa trị tự do chuyển động trong toàn khối tinh thể."
+          }
+        },
+        {
+          "nodeKey": "hoa_phuc",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Màu sắc của dung dịch muối $\\text{CuSO}_4$ loãng là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Xanh lam"
+              },
+              {
+                "id": "b",
+                "text": "Vàng nâu"
+              },
+              {
+                "id": "c",
+                "text": "Không màu"
+              },
+              {
+                "id": "d",
+                "text": "Tím hồng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phức aqua $[\\text{Cu(H}_2\\text{O)}_6]^{2+}$ có màu xanh lam."
+          }
+        },
+        {
+          "nodeKey": "hoa_este",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số đồng phân ester ứng với công thức $\\text{C}_4\\text{H}_8\\text{O}_2$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$4$"
+              },
+              {
+                "id": "b",
+                "text": "$2$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$5$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Gồm: ethyl acetate, methyl propionate, propyl formate và isopropyl formate."
+          }
+        },
+        {
+          "nodeKey": "hoa_carb",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thủy phân hoàn toàn saccharose trong môi trường acid thu được:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Glucose và fructose (tỉ lệ 1:1)"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ glucose"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ fructose"
+              },
+              {
+                "id": "d",
+                "text": "Glycerol"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Saccharose là disaccharide gồm 1 gốc $\\alpha$-glucose và 1 gốc $\\beta$-fructose."
+          }
+        },
+        {
+          "nodeKey": "hoa_carb",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phân tử khối (g/mol) của ethanol ($\\text{C}_2\\text{H}_5\\text{OH}$) bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "46"
+              ]
+            },
+            "explanation": "$2\\cdot 12 + 6\\cdot 1 + 16 = 46$."
+          }
+        },
+        {
+          "nodeKey": "hoa_este",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phân tử khối (g/mol) của methyl acetate ($\\text{CH}_3\\text{COOCH}_3$) bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "74"
+              ]
+            },
+            "explanation": "$3\\cdot 12 + 6\\cdot 1 + 2\\cdot 16 = 74$."
+          }
+        },
+        {
+          "nodeKey": "hoa_kimloai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Kim loại nào tan được trong nước ở nhiệt độ thường tạo dung dịch kiềm?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\text{Na}$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{Cu}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{Fe}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{Ag}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$2\\text{Na} + 2\\text{H}_2\\text{O} \\to 2\\text{NaOH} + \\text{H}_2$."
+          }
+        }
+      ]
+    }
+  ]
+}

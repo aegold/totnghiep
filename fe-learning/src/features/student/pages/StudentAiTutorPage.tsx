@@ -18,22 +18,47 @@ const PROMPTS_BY_SUBJECT: Readonly<Record<string, readonly string[]>> = {
   TOAN: [
     'Tóm tắt quy tắc xét tính đơn điệu và cực trị hàm số bậc ba.',
     'Giải thích cách tính tích phân từng phần bằng một ví dụ ngắn.',
-    'Cho tôi 1 câu trắc nghiệm nhanh về Logarit kèm đáp án giải thích.',
+    'Cho tôi 1 câu trắc nghiệm nhanh về Xác suất có điều kiện kèm lời giải.',
   ],
-  VATLY: [
-    'Phân biệt mối quan hệ về pha giữa li độ, vận tốc và gia tốc.',
-    'Điều kiện cộng hưởng điện trong mạch RLC nối tiếp là gì?',
-    'Cho tôi 1 bài tập ngắn về khoảng vân giao thoa Y-âng.',
-  ],
-  HOA: [
-    'Phân biệt Glucozo, Fructozo và Saccarozo bằng phản ứng hóa học.',
-    'Tóm tắt phản ứng xà phòng hóa este no đơn chức.',
-    'Nêu điều kiện để xảy ra ăn mòn điện hóa kim loại.',
+  NGUVAN: [
+    'Phân biệt điểm nhìn ngôi thứ ba toàn tri và hạn tri trong truyện hiện đại.',
+    'Công thức nêu tác dụng biện pháp tu từ trong bài đọc hiểu Ngữ văn.',
+    'Gợi ý dàn ý đoạn văn Nghị luận xã hội 200 chữ đạt điểm cao.',
   ],
   ANH: [
     'Tóm tắt cách rút gọn mệnh đề quan hệ (V-ing, V3/ed, to-V).',
     'Phân biệt câu điều kiện loại 2, loại 3 và đảo ngữ loại 3.',
     'Liệt kê 5 phrasal verb hay gặp nhất trong đề thi THPT.',
+  ],
+  VATLY: [
+    'Phát biểu định luật I Nhiệt động lực học và quy ước dấu của A, Q.',
+    'So sánh phương trình trạng thái khí lí tưởng và các đẳng quá trình.',
+    'Cho tôi 1 bài tập ngắn về độ hụt khối và năng lượng liên kết hạt nhân.',
+  ],
+  HOA: [
+    'Phân biệt Glucose, Fructose và Saccharose bằng phản ứng hóa học.',
+    'Tóm tắt cách tính suất điện động chuẩn của pin Galvani và định luật Faraday.',
+    'Nêu điều kiện để xảy ra ăn mòn điện hóa kim loại.',
+  ],
+  SINH: [
+    'Giải thích cơ chế điều hòa biểu hiện gene của Operon lac khi có lactose.',
+    'Tóm tắt điều kiện nghiệm đúng của định luật Hardy–Weinberg.',
+    'Phân biệt quan hệ cộng sinh, hợp tác và hội sinh trong quần xã.',
+  ],
+  LICHSU: [
+    'Nêu ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945.',
+    'Tóm tắt 3 trụ cột chính của Cộng đồng ASEAN thành lập năm 2015.',
+    'Những dấu mốc quan trọng trong công cuộc Đổi mới từ năm 1986.',
+  ],
+  DIALI: [
+    'Giải thích sự phân hóa thiên nhiên theo chiều Bắc – Nam qua dãy Bạch Mã.',
+    'Phân biệt thế mạnh kinh tế giữa Đông Nam Bộ và Đồng bằng sông Cửu Long.',
+    'Nêu công thức tính tốc độ tăng trưởng và mật độ dân số từ bảng số liệu.',
+  ],
+  GDKTPL: [
+    'Phân biệt chỉ tiêu tăng trưởng kinh tế (GDP, GNI) và phát triển kinh tế (HDI).',
+    'So sánh 4 loại hình bảo hiểm ở Việt Nam: BHXH, BHYT, BHTN và thương mại.',
+    'Nêu các nguyên tắc cơ bản của pháp luật quốc tế theo Hiến chương LHQ.',
   ],
 };
 

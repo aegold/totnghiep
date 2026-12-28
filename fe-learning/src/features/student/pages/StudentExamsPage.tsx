@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import { http } from '@/lib/apiClient';
 import { getSubjectLabel, QUESTION_TYPE_LABEL } from '@/lib/i18n/labels';
-import type { QuestionType } from '@/features/question-engine';
+import { RichText, type QuestionType } from '@/features/question-engine';
 import { ROUTES } from '@/lib/routes';
 import { cn, formatDate } from '@/lib/utils';
 
@@ -106,39 +106,6 @@ const formatStudentAnswer = (
     return { text: null, blanks: {} };
   }
   return { text: null, blanks: {} };
-};
-
-const renderPromptWithBlanks = (
-  prompt: string,
-  blanks: Record<string, string>,
-  isCorrect: boolean,
-): ReactElement => {
-  const parts = prompt.split(/(\{\{[^}]+\}\})/g);
-  return (
-    <span>
-      {parts.map((part, idx) => {
-        const match = part.match(/^\{\{([^}]+)\}\}$/);
-        if (!match) return <span key={idx}>{part}</span>;
-        const key = match[1]?.trim() ?? '';
-        const val = blanks[key];
-        return (
-          <span
-            key={idx}
-            className={cn(
-              'mx-1 inline-block rounded border px-1.5 py-0.5 text-xs font-semibold',
-              val
-                ? isCorrect
-                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                  : 'border-rose-300 bg-rose-50 text-rose-800'
-                : 'border-slate-300 bg-slate-100 text-slate-500',
-            )}
-          >
-            {val ?? 'bỏ trống'}
-          </span>
-        );
-      })}
-    </span>
-  );
 };
 
 export function StudentExamsPage(): ReactElement {
@@ -421,11 +388,19 @@ export function StudentExamsPage(): ReactElement {
                           {QUESTION_TYPE_LABEL[item.questionType as QuestionType] ??
                             item.questionType}
                         </p>
-                        <p className="mt-1 text-sm text-slate-900">
-                          {item.questionType === 'FILL_IN_BLANK'
-                            ? renderPromptWithBlanks(item.prompt, parsedAnswer.blanks, item.correct)
-                            : item.prompt}
-                        </p>
+                        <div className="mt-1 text-sm text-slate-900">
+                          {item.questionType === 'FILL_IN_BLANK' ? (
+                            <RichText
+                              content={item.prompt.replace(
+                                /\{\{([a-zA-Z0-9_]+)\}\}/g,
+                                (_, id: string) => `**[${parsedAnswer.blanks[id] ?? '___'}]**`,
+                              )}
+                              className="text-sm text-slate-900"
+                            />
+                          ) : (
+                            <RichText content={item.prompt} className="text-sm text-slate-900" />
+                          )}
+                        </div>
                         <p className="mt-1.5 text-xs text-slate-500">
                           {parsedAnswer.text ? (
                             <>

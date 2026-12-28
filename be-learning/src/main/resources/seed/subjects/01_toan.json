@@ -1,0 +1,2186 @@
+{
+  "subject": {
+    "code": "TOAN",
+    "name": "Toán học THPT",
+    "description": "Giải tích, Ứng dụng đạo hàm, Vectơ & Oxyz, Nguyên hàm - Tích phân, Thống kê và Xác suất có điều kiện (GDPT 2018).",
+    "teacherUsername": "teacher1"
+  },
+  "nodes": [
+    {
+      "key": "toan_daoham",
+      "name": "Tính đơn điệu & Cực trị hàm số",
+      "description": "Khảo sát chiều biến thiên và tìm điểm cực đại, cực tiểu bằng đạo hàm."
+    },
+    {
+      "key": "toan_tiemcan",
+      "name": "Tiệm cận & GTLN - GTNN",
+      "description": "Tiệm cận đứng, ngang, xiên và bài toán tối ưu trên đoạn."
+    },
+    {
+      "key": "toan_mulog",
+      "name": "Hàm số Mũ & Logarit",
+      "description": "Biến đổi logarit, phương trình và bất phương trình mũ - logarit."
+    },
+    {
+      "key": "toan_nguyenham",
+      "name": "Nguyên hàm & Tích phân",
+      "description": "Bảng nguyên hàm, công thức Newton-Leibniz và ứng dụng tính diện tích, thể tích."
+    },
+    {
+      "key": "toan_oxyz",
+      "name": "Vectơ & Hệ tọa độ Oxyz",
+      "description": "Tọa độ vectơ, tích vô hướng, phương trình mặt phẳng, đường thẳng và mặt cầu."
+    },
+    {
+      "key": "toan_thongke",
+      "name": "Thống kê mẫu số liệu ghép nhóm",
+      "description": "Khoảng biến thiên, khoảng tứ phân vị, phương sai và độ lệch chuẩn."
+    },
+    {
+      "key": "toan_xacsuat",
+      "name": "Xác suất có điều kiện & Bayes",
+      "description": "Xác suất có điều kiện, công thức xác suất toàn phần và định lí Bayes."
+    }
+  ],
+  "prerequisites": [
+    {
+      "from": "toan_daoham",
+      "to": "toan_tiemcan"
+    },
+    {
+      "from": "toan_daoham",
+      "to": "toan_mulog"
+    },
+    {
+      "from": "toan_tiemcan",
+      "to": "toan_nguyenham"
+    },
+    {
+      "from": "toan_mulog",
+      "to": "toan_nguyenham"
+    },
+    {
+      "from": "toan_nguyenham",
+      "to": "toan_oxyz"
+    },
+    {
+      "from": "toan_daoham",
+      "to": "toan_thongke"
+    },
+    {
+      "from": "toan_thongke",
+      "to": "toan_xacsuat"
+    }
+  ],
+  "course": {
+    "title": "Toán 12 — Chinh phục 9+ THPT Quốc gia (GDPT 2018)",
+    "description": "Hệ thống đầy đủ chuyên đề trọng tâm: Ứng dụng đạo hàm, Oxyz, Tích phân, Thống kê & Xác suất có điều kiện kèm 5 đề thi thử."
+  },
+  "chapters": [
+    {
+      "title": "Chương 1: Ứng dụng Đạo hàm để khảo sát & vẽ đồ thị hàm số",
+      "lessons": [
+        {
+          "title": "Bài 1.1: Tính đơn điệu & Cực trị của hàm số",
+          "nodeKey": "toan_daoham",
+          "materials": [
+            {
+              "type": "PDF",
+              "title": "Sổ tay Trọng tâm Toán học 12 (PDF)",
+              "fileUrl": "/uploads/materials/toan_12_chuyen_de.pdf",
+              "totalSlides": 16,
+              "textContent": "Tổng hợp công thức Giải tích, Hình học Oxyz, Thống kê và Xác suất ôn thi THPT Quốc gia."
+            },
+            {
+              "type": "DOCUMENT",
+              "title": "Lý thuyết trọng tâm: Đơn điệu & Cực trị",
+              "textContent": "### 1. Điều kiện đồng biến, nghịch biến\nCho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$:\n- Nếu $f'(x) > 0$ với mọi $x \\in K$ thì $f(x)$ **đồng biến** trên $K$.\n- Nếu $f'(x) < 0$ với mọi $x \\in K$ thì $f(x)$ **nghịch biến** trên $K$.\n\n### 2. Quy tắc tìm cực trị\n- $f'(x)$ đổi dấu từ **(+)** sang **(−)** qua $x_0$ $\\Rightarrow x_0$ là điểm **cực đại**.\n- $f'(x)$ đổi dấu từ **(−)** sang **(+)** qua $x_0$ $\\Rightarrow x_0$ là điểm **cực tiểu**.\n\n**Ví dụ:** Với $y = x^3 - 3x + 1$, ta có $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Hàm số đạt cực đại tại $x = -1$ ($y_{\\text{CĐ}} = 3$) và cực tiểu tại $x = 1$ ($y_{\\text{CT}} = -1$)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.2: Giá trị lớn nhất, nhỏ nhất & Bài toán tối ưu",
+          "nodeKey": "toan_tiemcan",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Phương pháp tìm GTLN - GTNN trên đoạn [a; b]",
+              "textContent": "### Quy trình 3 bước\n1. Tìm các điểm $x_i \\in (a; b)$ sao cho $f'(x_i) = 0$ hoặc không tồn tại đạo hàm.\n2. Tính $f(a), f(b)$ và các giá trị $f(x_i)$.\n3. Giá trị lớn nhất là $\\max$, giá trị nhỏ nhất là $\\min$ trong tập các số vừa tính.\n\n**Lưu ý:** Với hàm phân thức bậc nhất trên bậc nhất $y = \\frac{ax+b}{cx+d}$, hàm số luôn đơn điệu trên từng khoảng xác định nên GTLN và GTNN đạt tại hai đầu mút $a, b$."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.3: Đường tiệm cận của đồ thị hàm số",
+          "nodeKey": "toan_tiemcan",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Tiệm cận đứng, ngang và tiệm cận xiên",
+              "textContent": "- **Tiệm cận ngang:** $y = y_0$ nếu $\\lim_{x\\to +\\infty} f(x) = y_0$ hoặc $\\lim_{x\\to -\\infty} f(x) = y_0$.\n- **Tiệm cận đứng:** $x = x_0$ nếu ít nhất một trong các giới hạn một bên $\\lim_{x\\to x_0^{\\pm}} f(x) = \\pm\\infty$.\n- **Tiệm cận xiên:** $y = ax + b$ ($a \\neq 0$) nếu $\\lim_{x\\to \\pm\\infty} [f(x) - (ax + b)] = 0$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2: Mũ - Logarit, Nguyên hàm & Tích phân",
+      "lessons": [
+        {
+          "title": "Bài 2.1: Công thức Mũ & Logarit trọng tâm",
+          "nodeKey": "toan_mulog",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Bảng công thức biến đổi Logarit",
+              "textContent": "Với $a > 0, a \\neq 1, b > 0, c > 0$:\n- $\\log_a(bc) = \\log_a b + \\log_a c$\n- $\\log_a\\left(\\frac{b}{c}\\right) = \\log_a b - \\log_a c$\n- $\\log_a(b^{\\alpha}) = \\alpha \\log_a b$\n- Đổi cơ số: $\\log_a b = \\frac{\\ln b}{\\ln a} = \\frac{1}{\\log_b a}$."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.2: Nguyên hàm & Công thức Newton - Leibniz",
+          "nodeKey": "toan_nguyenham",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Bảng nguyên hàm cơ bản cần nhớ",
+              "textContent": "- $\\int x^{\\alpha} dx = \\frac{x^{\\alpha+1}}{\\alpha+1} + C$ ($\\alpha \\neq -1$)\n- $\\int \\frac{1}{x} dx = \\ln|x| + C$\n- $\\int e^x dx = e^x + C$\n- $\\int \\cos x \\, dx = \\sin x + C$; $\\int \\sin x \\, dx = -\\cos x + C$\n- Tích phân: $\\int_a^b f(x) dx = F(b) - F(a)$."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.3: Ứng dụng Tích phân tính Diện tích & Thể tích",
+          "nodeKey": "toan_nguyenham",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Công thức hình học của tích phân",
+              "textContent": "- Diện tích hình phẳng giới hạn bởi $y = f(x)$, $y = g(x)$, $x = a$, $x = b$:\n$$S = \\int_a^b |f(x) - g(x)| \\, dx$$\n- Thể tích khối tròn xoay khi quay hình phẳng quanh trục $Ox$:\n$$V = \\pi \\int_a^b [f(x)]^2 \\, dx$$"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3: Vectơ & Phương pháp tọa độ trong không gian Oxyz",
+      "lessons": [
+        {
+          "title": "Bài 3.1: Vectơ & Tích vô hướng trong không gian",
+          "nodeKey": "toan_oxyz",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Các phép toán vectơ trong Oxyz",
+              "textContent": "Cho $\\vec{u} = (x_1; y_1; z_1)$ và $\\vec{v} = (x_2; y_2; z_2)$:\n- $\\vec{u} \\cdot \\vec{v} = x_1 x_2 + y_1 y_2 + z_1 z_2$\n- $|\\vec{u}| = \\sqrt{x_1^2 + y_1^2 + z_1^2}$\n- $\\cos(\\vec{u}, \\vec{v}) = \\frac{\\vec{u} \\cdot \\vec{v}}{|\\vec{u}| \\cdot |\\vec{v}|}$."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.2: Phương trình Mặt phẳng & Khoảng cách",
+          "nodeKey": "toan_oxyz",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Lập phương trình mặt phẳng (P)",
+              "textContent": "Mặt phẳng $(P): Ax + By + Cz + D = 0$ có vectơ pháp tuyến $\\vec{n} = (A; B; C)$.\n\nKhoảng cách từ điểm $M(x_0; y_0; z_0)$ đến mặt phẳng $(P)$:\n$$d(M, (P)) = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$$"
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.3: Phương trình Đường thẳng & Mặt cầu",
+          "nodeKey": "toan_oxyz",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Đường thẳng và Mặt cầu Oxyz",
+              "textContent": "- Đường thẳng đi qua $M(x_0; y_0; z_0)$ với VTCP $\\vec{u} = (a; b; c)$ có phương trình tham số $x = x_0 + at, y = y_0 + bt, z = z_0 + ct$.\n- Mặt cầu tâm $I(a; b; c)$, bán kính $R$: $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 4: Thống kê ghép nhóm & Xác suất có điều kiện",
+      "lessons": [
+        {
+          "title": "Bài 4.1: Khoảng biến thiên & Khoảng tứ phân vị",
+          "nodeKey": "toan_thongke",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Các số đặc trưng đo mức độ phân tán",
+              "textContent": "- **Khoảng biến thiên:** $R = a_{k+1} - a_1$.\n- **Tứ phân vị thứ $p$:** $Q_p = a_j + \\frac{\\frac{p \\cdot n}{4} - cf_{j-1}}{n_j} \\cdot (a_{j+1} - a_j)$.\n- **Khoảng tứ phân vị:** $\\Delta_Q = Q_3 - Q_1$ (không bị ảnh hưởng bởi giá trị bất thường)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.2: Phương sai & Độ lệch chuẩn mẫu ghép nhóm",
+          "nodeKey": "toan_thongke",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Tính phương sai và độ lệch chuẩn",
+              "textContent": "Gọi $c_i$ là giá trị đại diện nhóm $i$, $n_i$ là tần số, $\\bar{x}$ là số trung bình:\n$$s^2 = \\frac{1}{n} \\sum_{i=1}^k n_i (c_i - \\bar{x})^2, \\qquad s = \\sqrt{s^2}$$"
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.3: Xác suất có điều kiện & Công thức Bayes",
+          "nodeKey": "toan_xacsuat",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Công thức xác suất toàn phần & Bayes",
+              "textContent": "- **Xác suất có điều kiện:** $P(A|B) = \\frac{P(A \\cap B)}{P(B)}$ ($P(B) > 0$).\n- **Xác suất toàn phần:** $P(A) = P(B)P(A|B) + P(\\bar{B})P(A|\\bar{B})$.\n- **Công thức Bayes:** $P(B|A) = \\frac{P(B)P(A|B)}{P(A)}$."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Môn Toán (Đề số 01 - Cơ bản)",
+      "durationMinutes": 90,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "toan_daoham",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hàm số $y = x^3 - 3x + 1$ đạt cực tiểu tại điểm nào sau đây?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$x = -1$"
+              },
+              {
+                "id": "b",
+                "text": "$x = 1$"
+              },
+              {
+                "id": "c",
+                "text": "$x = 0$"
+              },
+              {
+                "id": "d",
+                "text": "$x = 2$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Ta có $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Vì $y''(1) = 6 > 0$ nên hàm số đạt cực tiểu tại $x = 1$."
+          }
+        },
+        {
+          "nodeKey": "toan_daoham",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hàm số $y = -x^4 + 2x^2 + 3$ có bao nhiêu điểm cực trị?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$1$"
+              },
+              {
+                "id": "b",
+                "text": "$2$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$0$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Ta có $y' = -4x^3 + 4x = 0 \\Leftrightarrow x \\in \\{-1; 0; 1\\}$. Ba nghiệm đơn phân biệt nên hàm số có 3 điểm cực trị."
+          }
+        },
+        {
+          "nodeKey": "toan_tiemcan",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tiệm cận ngang của đồ thị hàm số $y = \\frac{2x - 1}{x + 3}$ là đường thẳng nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$y = 2$"
+              },
+              {
+                "id": "b",
+                "text": "$y = -3$"
+              },
+              {
+                "id": "c",
+                "text": "$x = -3$"
+              },
+              {
+                "id": "d",
+                "text": "$y = -\\frac{1}{3}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Vì $\\lim_{x\\to \\pm\\infty} \\frac{2x-1}{x+3} = 2$ nên tiệm cận ngang là $y = 2$."
+          }
+        },
+        {
+          "nodeKey": "toan_mulog",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Với $a$ là số thực dương tùy ý, $\\log_2(8a)$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$3 + \\log_2 a$"
+              },
+              {
+                "id": "b",
+                "text": "$3\\log_2 a$"
+              },
+              {
+                "id": "c",
+                "text": "$8 + \\log_2 a$"
+              },
+              {
+                "id": "d",
+                "text": "$1 + 3\\log_2 a$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$\\log_2(8a) = \\log_2 8 + \\log_2 a = 3 + \\log_2 a$."
+          }
+        },
+        {
+          "nodeKey": "toan_mulog",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nghiệm của phương trình $2^{x+1} = 16$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$x = 2$"
+              },
+              {
+                "id": "b",
+                "text": "$x = 3$"
+              },
+              {
+                "id": "c",
+                "text": "$x = 4$"
+              },
+              {
+                "id": "d",
+                "text": "$x = 7$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "$2^{x+1} = 2^4 \\Leftrightarrow x + 1 = 4 \\Leftrightarrow x = 3$."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Họ tất cả các nguyên hàm của hàm số $f(x) = 3x^2 + 1$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$x^3 + x + C$"
+              },
+              {
+                "id": "b",
+                "text": "$6x + C$"
+              },
+              {
+                "id": "c",
+                "text": "$x^3 + C$"
+              },
+              {
+                "id": "d",
+                "text": "$3x^3 + x + C$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$\\int (3x^2 + 1) dx = x^3 + x + C$."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong không gian $Oxyz$, vectơ pháp tuyến của mặt phẳng $(P): 2x - y + 3z - 5 = 0$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$(2; 1; 3)$"
+              },
+              {
+                "id": "b",
+                "text": "$(2; -1; 3)$"
+              },
+              {
+                "id": "c",
+                "text": "$(-2; -1; 3)$"
+              },
+              {
+                "id": "d",
+                "text": "$(2; -1; -5)$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Hệ số của $x, y, z$ lần lượt là $(2; -1; 3)$."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong không gian $Oxyz$, tâm của mặt cầu $(S): (x-1)^2 + (y+2)^2 + z^2 = 9$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$(1; -2; 0)$"
+              },
+              {
+                "id": "b",
+                "text": "$(-1; 2; 0)$"
+              },
+              {
+                "id": "c",
+                "text": "$(1; 2; 0)$"
+              },
+              {
+                "id": "d",
+                "text": "$(1; -2; 9)$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mặt cầu $(x-a)^2+(y-b)^2+(z-c)^2=R^2$ có tâm $I(1; -2; 0)$."
+          }
+        },
+        {
+          "nodeKey": "toan_thongke",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khoảng biến thiên của mẫu số liệu ghép nhóm có nhóm đầu $[10; 20)$ và nhóm cuối $[50; 60)$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$40$"
+              },
+              {
+                "id": "b",
+                "text": "$50$"
+              },
+              {
+                "id": "c",
+                "text": "$30$"
+              },
+              {
+                "id": "d",
+                "text": "$60$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "$R = 60 - 10 = 50$."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tính giá trị tích phân $\\int_0^2 3x^2 \\, dx = {{b1}}$.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "8"
+              ]
+            },
+            "explanation": "$\\int_0^2 3x^2 dx = \\left. x^3 \\right|_0^2 = 2^3 - 0^3 = 8$."
+          }
+        },
+        {
+          "nodeKey": "toan_tiemcan",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Giá trị lớn nhất của hàm số $y = x^2 - 4x + 5$ trên đoạn $[0; 3]$ bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "5"
+              ]
+            },
+            "explanation": "$y' = 2x - 4 = 0 \\Leftrightarrow x = 2$. Ta có $y(0) = 5, y(2) = 1, y(3) = 2$. Vậy $\\max = 5$."
+          }
+        },
+        {
+          "nodeKey": "toan_daoham",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp đúng thứ tự các bước khảo sát sự biến thiên của hàm số:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Tìm tập xác định của hàm số"
+              },
+              {
+                "id": "s2",
+                "text": "Tính đạo hàm $f'(x)$ và tìm nghiệm $f'(x) = 0$"
+              },
+              {
+                "id": "s3",
+                "text": "Xét dấu $f'(x)$ và lập bảng biến thiên"
+              },
+              {
+                "id": "s4",
+                "text": "Kết luận khoảng đơn điệu và cực trị"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "Quy trình chuẩn khảo sát hàm số: TXĐ → Đạo hàm → Bảng biến thiên → Kết luận."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Môn Toán (Đề số 02 - Khảo sát & Oxyz)",
+      "durationMinutes": 90,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "toan_daoham",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hàm số $y = \\frac{x+1}{x-1}$ đồng biến trên khoảng nào dưới đây?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\mathbb{R}$"
+              },
+              {
+                "id": "b",
+                "text": "$(-\\infty; 1)$"
+              },
+              {
+                "id": "c",
+                "text": "$(1; +\\infty)$"
+              },
+              {
+                "id": "d",
+                "text": "Không có khoảng nào"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "d"
+            ],
+            "explanation": "$y' = \\frac{-2}{(x-1)^2} < 0$ với mọi $x \\neq 1$, nên hàm số luôn nghịch biến trên từng khoảng xác định."
+          }
+        },
+        {
+          "nodeKey": "toan_tiemcan",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đường tiệm cận xiên của đồ thị hàm số $y = x + 1 + \\frac{2}{x-1}$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$y = x + 1$"
+              },
+              {
+                "id": "b",
+                "text": "$y = x - 1$"
+              },
+              {
+                "id": "c",
+                "text": "$y = x + 2$"
+              },
+              {
+                "id": "d",
+                "text": "$x = 1$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Vì $\\lim_{x\\to \\pm\\infty} \\left[y - (x+1)\\right] = \\lim_{x\\to \\pm\\infty} \\frac{2}{x-1} = 0$ nên TCX là $y = x + 1$."
+          }
+        },
+        {
+          "nodeKey": "toan_tiemcan",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Giá trị nhỏ nhất của hàm số $y = x + \\frac{4}{x}$ trên đoạn $[1; 4]$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$4$"
+              },
+              {
+                "id": "b",
+                "text": "$5$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$6$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$y' = 1 - \\frac{4}{x^2} = 0 \\Leftrightarrow x = 2 \\in [1;4]$. Ta có $y(1)=5, y(2)=4, y(4)=5$. Vậy $\\min = 4$."
+          }
+        },
+        {
+          "nodeKey": "toan_daoham",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cho hàm số $y = x^3 - 3x^2 + 2$. Tích hai giá trị cực trị của hàm số là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$0$"
+              },
+              {
+                "id": "b",
+                "text": "$4$"
+              },
+              {
+                "id": "c",
+                "text": "$-4$"
+              },
+              {
+                "id": "d",
+                "text": "$2$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "$y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. $y(0) = 2, y(2) = -2$. Tích bằng $2 \\cdot (-2) = -4$."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong $Oxyz$, khoảng cách từ điểm $M(1; 2; -1)$ đến mặt phẳng $(P): 2x - y + 2z + 5 = 0$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$1$"
+              },
+              {
+                "id": "b",
+                "text": "$2$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$\\frac{5}{3}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$d(M,P) = \\frac{|2(1) - 2 + 2(-1) + 5|}{\\sqrt{4+1+4}} = \\frac{3}{3} = 1$."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cho hai vectơ $\\vec{u} = (1; -2; 3)$ và $\\vec{v} = (2; 1; 0)$. Tích vô hướng $\\vec{u} \\cdot \\vec{v}$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$0$"
+              },
+              {
+                "id": "b",
+                "text": "$4$"
+              },
+              {
+                "id": "c",
+                "text": "$-4$"
+              },
+              {
+                "id": "d",
+                "text": "$2$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$\\vec{u} \\cdot \\vec{v} = 1(2) + (-2)(1) + 3(0) = 0$. Hai vectơ vuông góc."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong $Oxyz$, đường thẳng $d: \\frac{x-1}{2} = \\frac{y+3}{-1} = \\frac{z}{4}$ có một vectơ chỉ phương là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$(1; -3; 0)$"
+              },
+              {
+                "id": "b",
+                "text": "$(2; -1; 4)$"
+              },
+              {
+                "id": "c",
+                "text": "$(2; 1; 4)$"
+              },
+              {
+                "id": "d",
+                "text": "$(-1; 3; 0)$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Mẫu số chính là tọa độ vectơ chỉ phương $(2; -1; 4)$."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mặt phẳng $(P)$ đi qua $A(1; 0; 2)$ và vuông góc với trục $Oz$ có phương trình là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$z - 2 = 0$"
+              },
+              {
+                "id": "b",
+                "text": "$x - 1 = 0$"
+              },
+              {
+                "id": "c",
+                "text": "$y = 0$"
+              },
+              {
+                "id": "d",
+                "text": "$z + 2 = 0$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Vuông góc với $Oz$ nên có VTPT $\\vec{k} = (0; 0; 1)$. Phương trình: $z - 2 = 0$."
+          }
+        },
+        {
+          "nodeKey": "toan_mulog",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tập nghiệm của bất phương trình $\\log_3(x - 1) < 2$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$(-\\infty; 10)$"
+              },
+              {
+                "id": "b",
+                "text": "$(1; 10)$"
+              },
+              {
+                "id": "c",
+                "text": "$(1; 7)$"
+              },
+              {
+                "id": "d",
+                "text": "$(1; 9)$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Điều kiện $x > 1$. $\\log_3(x-1) < 2 \\Leftrightarrow x - 1 < 9 \\Leftrightarrow x < 10$. Kết hợp: $(1; 10)$."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Độ dài của vectơ $\\vec{a} = (3; 4; 12)$ trong không gian $Oxyz$ bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "13"
+              ]
+            },
+            "explanation": "$|\\vec{a}| = \\sqrt{3^2 + 4^2 + 12^2} = \\sqrt{169} = 13$."
+          }
+        },
+        {
+          "nodeKey": "toan_daoham",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số điểm cực đại của hàm số $y = -x^3 + 3x + 2$ là {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1"
+              ]
+            },
+            "explanation": "$y' = -3x^2 + 3 = 0 \\Leftrightarrow x = \\pm 1$. Chỉ có $x = 1$ đổi dấu từ (+) sang (−), vậy có 1 cực đại."
+          }
+        },
+        {
+          "nodeKey": "toan_tiemcan",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép mỗi hàm số với đường tiệm cận đứng tương ứng:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "$y = \\frac{1}{x - 2}$"
+              },
+              {
+                "id": "l2",
+                "text": "$y = \\frac{x+1}{x + 3}$"
+              },
+              {
+                "id": "l3",
+                "text": "$y = \\frac{2x}{x - 5}$"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "$x = 5$"
+              },
+              {
+                "id": "r2",
+                "text": "$x = 2$"
+              },
+              {
+                "id": "r3",
+                "text": "$x = -3$"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Tiệm cận đứng là nghiệm của mẫu số khi tử số khác 0."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Môn Toán (Đề số 03 - Tích phân & Mũ Log)",
+      "durationMinutes": 90,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguyên hàm của hàm số $f(x) = e^{2x}$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$2e^{2x} + C$"
+              },
+              {
+                "id": "b",
+                "text": "$\\frac{1}{2}e^{2x} + C$"
+              },
+              {
+                "id": "c",
+                "text": "$e^{2x} + C$"
+              },
+              {
+                "id": "d",
+                "text": "$e^x + C$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "$\\int e^{2x} dx = \\frac{1}{2}e^{2x} + C$."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Biết $\\int_1^3 f(x) dx = 5$ và $\\int_1^3 g(x) dx = 2$. Giá trị $\\int_1^3 [2f(x) - g(x)] dx$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$8$"
+              },
+              {
+                "id": "b",
+                "text": "$12$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$7$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$2 \\cdot 5 - 2 = 8$."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Diện tích hình phẳng giới hạn bởi đồ thị $y = x^2$, trục hoành và hai đường thẳng $x = 0, x = 3$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$9$"
+              },
+              {
+                "id": "b",
+                "text": "$3$"
+              },
+              {
+                "id": "c",
+                "text": "$27$"
+              },
+              {
+                "id": "d",
+                "text": "$6$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$S = \\int_0^3 x^2 dx = \\left. \\frac{x^3}{3} \\right|_0^3 = 9$."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thể tích khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi $y = \\sqrt{x}$, $y = 0$, $x = 0$, $x = 4$ quanh $Ox$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$8\\pi$"
+              },
+              {
+                "id": "b",
+                "text": "$4\\pi$"
+              },
+              {
+                "id": "c",
+                "text": "$16\\pi$"
+              },
+              {
+                "id": "d",
+                "text": "$8$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$V = \\pi \\int_0^4 (\\sqrt{x})^2 dx = \\pi \\int_0^4 x dx = 8\\pi$."
+          }
+        },
+        {
+          "nodeKey": "toan_mulog",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đạo hàm của hàm số $y = \\ln(x^2 + 1)$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\frac{1}{x^2+1}$"
+              },
+              {
+                "id": "b",
+                "text": "$\\frac{2x}{x^2+1}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\frac{2}{x^2+1}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\frac{x}{x^2+1}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "$(\\ln u)' = \\frac{u'}{u} = \\frac{2x}{x^2+1}$."
+          }
+        },
+        {
+          "nodeKey": "toan_mulog",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tổng các nghiệm của phương trình $9^x - 4 \\cdot 3^x + 3 = 0$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$1$"
+              },
+              {
+                "id": "b",
+                "text": "$4$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$0$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đặt $t = 3^x > 0$: $t^2 - 4t + 3 = 0 \\Leftrightarrow t = 1$ hoặc $t = 3 \\Rightarrow x = 0$ hoặc $x = 1$. Tổng = 1."
+          }
+        },
+        {
+          "nodeKey": "toan_mulog",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tập xác định của hàm số $y = \\log_2(4 - x^2)$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$(-2; 2)$"
+              },
+              {
+                "id": "b",
+                "text": "$[-2; 2]$"
+              },
+              {
+                "id": "c",
+                "text": "$(-\\infty; -2) \\cup (2; +\\infty)$"
+              },
+              {
+                "id": "d",
+                "text": "$(2; +\\infty)$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Điều kiện: $4 - x^2 > 0 \\Leftrightarrow -2 < x < 2$."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Giá trị của tích phân $\\int_0^{\\pi/2} \\cos x \\, dx$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$1$"
+              },
+              {
+                "id": "b",
+                "text": "$0$"
+              },
+              {
+                "id": "c",
+                "text": "$-1$"
+              },
+              {
+                "id": "d",
+                "text": "$2$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$\\left. \\sin x \\right|_0^{\\pi/2} = \\sin(\\pi/2) - \\sin 0 = 1$."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nếu $F(x)$ là nguyên hàm của $f(x) = \\frac{1}{x}$ trên $(0; +\\infty)$ thỏa $F(1) = 2$ thì $F(e)$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$3$"
+              },
+              {
+                "id": "b",
+                "text": "$2$"
+              },
+              {
+                "id": "c",
+                "text": "$1$"
+              },
+              {
+                "id": "d",
+                "text": "$e + 2$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$F(x) = \\ln x + C$. $F(1) = 2 \\Rightarrow C = 2$. Vậy $F(e) = \\ln e + 2 = 3$."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tính $\\int_1^e \\frac{4}{x} \\, dx = {{b1}}$.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "4"
+              ]
+            },
+            "explanation": "$4 \\left. \\ln|x| \\right|_1^e = 4(1 - 0) = 4$."
+          }
+        },
+        {
+          "nodeKey": "toan_mulog",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Giá trị của biểu thức $\\log_5 125 + \\log_2 32$ bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "8"
+              ]
+            },
+            "explanation": "$\\log_5 5^3 + \\log_2 2^5 = 3 + 5 = 8$."
+          }
+        },
+        {
+          "nodeKey": "toan_mulog",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một người gửi 100 triệu đồng lãi kép 6%/năm. Sau đúng 2 năm người đó nhận được cả gốc lẫn lãi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "112,36 triệu"
+              },
+              {
+                "id": "b",
+                "text": "112,00 triệu"
+              },
+              {
+                "id": "c",
+                "text": "112,60 triệu"
+              },
+              {
+                "id": "d",
+                "text": "106,36 triệu"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$T = 100(1 + 0,06)^2 = 112,36$ triệu đồng."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Môn Toán (Đề số 04 - Thống kê & Xác suất)",
+      "durationMinutes": 90,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "toan_thongke",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số đo nào sau đây KHÔNG bị ảnh hưởng nhiều bởi các giá trị bất thường (ngoại lệ)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Khoảng biến thiên"
+              },
+              {
+                "id": "b",
+                "text": "Khoảng tứ phân vị"
+              },
+              {
+                "id": "c",
+                "text": "Giá trị lớn nhất"
+              },
+              {
+                "id": "d",
+                "text": "Giá trị nhỏ nhất"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ loại bỏ 25% dữ liệu thấp nhất và 25% cao nhất nên không bị ảnh hưởng bởi ngoại lệ."
+          }
+        },
+        {
+          "nodeKey": "toan_thongke",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Độ lệch chuẩn $s$ của mẫu số liệu có phương sai $s^2 = 16$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$4$"
+              },
+              {
+                "id": "b",
+                "text": "$2$"
+              },
+              {
+                "id": "c",
+                "text": "$8$"
+              },
+              {
+                "id": "d",
+                "text": "$256$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$s = \\sqrt{s^2} = \\sqrt{16} = 4$."
+          }
+        },
+        {
+          "nodeKey": "toan_thongke",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ý nghĩa của phương sai nhỏ trong hai mẫu số liệu cùng đơn vị là gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Các giá trị có độ phân tán thấp, đồng đều hơn"
+              },
+              {
+                "id": "b",
+                "text": "Giá trị trung bình luôn lớn hơn"
+              },
+              {
+                "id": "c",
+                "text": "Mẫu có kích thước lớn hơn"
+              },
+              {
+                "id": "d",
+                "text": "Không có giá trị nào âm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phương sai càng nhỏ thì mức độ phân tán quanh số trung bình càng thấp, số liệu càng đồng đều."
+          }
+        },
+        {
+          "nodeKey": "toan_xacsuat",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cho $P(B) = 0,4$ và $P(A \\cap B) = 0,2$. Khi đó xác suất có điều kiện $P(A|B)$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$0,5$"
+              },
+              {
+                "id": "b",
+                "text": "$0,08$"
+              },
+              {
+                "id": "c",
+                "text": "$0,2$"
+              },
+              {
+                "id": "d",
+                "text": "$0,6$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$P(A|B) = \\frac{P(A \\cap B)}{P(B)} = \\frac{0,2}{0,4} = 0,5$."
+          }
+        },
+        {
+          "nodeKey": "toan_xacsuat",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nếu hai biến cố $A$ và $B$ độc lập với nhau ($P(B) > 0$) thì $P(A|B)$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$P(A)$"
+              },
+              {
+                "id": "b",
+                "text": "$P(B)$"
+              },
+              {
+                "id": "c",
+                "text": "$P(A) + P(B)$"
+              },
+              {
+                "id": "d",
+                "text": "$1 - P(A)$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Do $A, B$ độc lập nên $P(A \\cap B) = P(A)P(B) \\Rightarrow P(A|B) = P(A)$."
+          }
+        },
+        {
+          "nodeKey": "toan_xacsuat",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một hộp có 6 bi đỏ và 4 bi xanh. Lấy lần lượt 2 bi không hoàn lại. Xác suất để bi thứ hai màu đỏ biết bi thứ nhất màu đỏ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\frac{5}{9}$"
+              },
+              {
+                "id": "b",
+                "text": "$\\frac{6}{10}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\frac{5}{10}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\frac{4}{9}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Sau khi lấy 1 bi đỏ còn lại 9 bi gồm 5 bi đỏ và 4 bi xanh. Vậy xác suất là $\\frac{5}{9}$."
+          }
+        },
+        {
+          "nodeKey": "toan_xacsuat",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công thức xác suất toàn phần cho hai biến cố $A, B$ ($0 < P(B) < 1$) là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$P(A) = P(B)P(A|B) + P(\\bar{B})P(A|\\bar{B})$"
+              },
+              {
+                "id": "b",
+                "text": "$P(A) = P(A|B) + P(A|\\bar{B})$"
+              },
+              {
+                "id": "c",
+                "text": "$P(A) = P(B) + P(\\bar{B})$"
+              },
+              {
+                "id": "d",
+                "text": "$P(A) = P(B|A)P(A)$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đây là công thức xác suất toàn phần chuẩn theo phân hoạch $\\{B, \\bar{B}\\}$."
+          }
+        },
+        {
+          "nodeKey": "toan_xacsuat",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hai nhà máy I và II cung cấp lần lượt 60% và 40% sản phẩm. Tỉ lệ phế phẩm tương ứng là 2% và 5%. Chọn ngẫu nhiên 1 sản phẩm. Xác suất nó là phế phẩm bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$0,032$"
+              },
+              {
+                "id": "b",
+                "text": "$0,07$"
+              },
+              {
+                "id": "c",
+                "text": "$0,035$"
+              },
+              {
+                "id": "d",
+                "text": "$0,028$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$P(H) = 0,6 \\cdot 0,02 + 0,4 \\cdot 0,05 = 0,012 + 0,020 = 0,032$."
+          }
+        },
+        {
+          "nodeKey": "toan_thongke",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Giá trị đại diện của nhóm $[40; 60)$ trong bảng tần số ghép nhóm là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$50$"
+              },
+              {
+                "id": "b",
+                "text": "$40$"
+              },
+              {
+                "id": "c",
+                "text": "$60$"
+              },
+              {
+                "id": "d",
+                "text": "$20$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Giá trị đại diện $c = \\frac{40 + 60}{2} = 50$."
+          }
+        },
+        {
+          "nodeKey": "toan_xacsuat",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cho $P(A) = 0,5$, $P(B|A) = 0,6$. Tính $P(A \\cap B) = {{b1}}$ (dùng dấu chấm).",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "0.3",
+                "0,3"
+              ]
+            },
+            "explanation": "$P(A \\cap B) = P(A) \\cdot P(B|A) = 0,5 \\cdot 0,6 = 0,3$."
+          }
+        },
+        {
+          "nodeKey": "toan_thongke",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cho mẫu số liệu có $Q_1 = 24$ và $Q_3 = 41$. Khoảng tứ phân vị $\\Delta_Q$ bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "17"
+              ]
+            },
+            "explanation": "$\\Delta_Q = Q_3 - Q_1 = 41 - 24 = 17$."
+          }
+        },
+        {
+          "nodeKey": "toan_xacsuat",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép tên công thức với biểu thức đúng:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Xác suất có điều kiện"
+              },
+              {
+                "id": "l2",
+                "text": "Định lí Bayes"
+              },
+              {
+                "id": "l3",
+                "text": "Xác suất hai biến cố độc lập"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "$P(A \\cap B) = P(A)P(B)$"
+              },
+              {
+                "id": "r2",
+                "text": "$P(A|B) = \\frac{P(A\\cap B)}{P(B)}$"
+              },
+              {
+                "id": "r3",
+                "text": "$P(B|A) = \\frac{P(B)P(A|B)}{P(A)}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Các công thức nền tảng của Xác suất lớp 12."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Môn Toán (Đề số 05 - Tổng hợp Vận dụng cao)",
+      "durationMinutes": 90,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "toan_daoham",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Có bao nhiêu giá trị nguyên của tham số $m \\in [-5; 5]$ để hàm số $y = \\frac{x + m}{x + 1}$ đồng biến trên từng khoảng xác định?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$4$"
+              },
+              {
+                "id": "b",
+                "text": "$5$"
+              },
+              {
+                "id": "c",
+                "text": "$6$"
+              },
+              {
+                "id": "d",
+                "text": "$11$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "$y' = \\frac{1 - m}{(x+1)^2} > 0 \\Leftrightarrow m < 1$. Với $m \\in [-5; 5]$ nguyên thì $m \\in \\{-5,-4,-3,-2,-1,0\\}$: có 6 giá trị."
+          }
+        },
+        {
+          "nodeKey": "toan_tiemcan",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một tấm bìa hình vuông cạnh $12$ cm được cắt bốn góc bốn hình vuông cạnh $x$ cm để gấp thành hộp không nắp. Thể tích hộp lớn nhất khi $x$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$2$ cm"
+              },
+              {
+                "id": "b",
+                "text": "$3$ cm"
+              },
+              {
+                "id": "c",
+                "text": "$4$ cm"
+              },
+              {
+                "id": "d",
+                "text": "$1$ cm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$V(x) = x(12-2x)^2$, $0 < x < 6$. $V'(x) = 12(x-2)(x-6) = 0 \\Leftrightarrow x = 2$ cm."
+          }
+        },
+        {
+          "nodeKey": "toan_mulog",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nghiệm của phương trình $\\log_2(x - 1) + \\log_2(x + 1) = 3$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$x = 3$"
+              },
+              {
+                "id": "b",
+                "text": "$x = -3$"
+              },
+              {
+                "id": "c",
+                "text": "$x = \\pm 3$"
+              },
+              {
+                "id": "d",
+                "text": "$x = 5$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "ĐK: $x > 1$. $\\log_2(x^2-1) = 3 \\Leftrightarrow x^2 = 9 \\Leftrightarrow x = 3$ (nhận)."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cho $\\int_0^1 f(x) dx = 3$. Giá trị của $\\int_0^2 f\\left(\\frac{x}{2}\\right) dx$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$6$"
+              },
+              {
+                "id": "b",
+                "text": "$3$"
+              },
+              {
+                "id": "c",
+                "text": "$1,5$"
+              },
+              {
+                "id": "d",
+                "text": "$9$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đặt $t = x/2 \\Rightarrow dx = 2dt$. Tích phân = $2 \\int_0^1 f(t)dt = 2 \\cdot 3 = 6$."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong $Oxyz$, mặt cầu $(S)$ tâm $I(1; -1; 2)$ và tiếp xúc với mặt phẳng $(P): 2x - 2y + z - 3 = 0$ có bán kính $R$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$1$"
+              },
+              {
+                "id": "b",
+                "text": "$2$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$\\frac{1}{3}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$R = d(I, P) = \\frac{|2(1) - 2(-1) + 2 - 3|}{\\sqrt{4+4+1}} = \\frac{3}{3} = 1$."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Góc giữa hai mặt phẳng $(P): x + y = 0$ và $(Q): y + z = 0$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$60^{\\circ}$"
+              },
+              {
+                "id": "b",
+                "text": "$45^{\\circ}$"
+              },
+              {
+                "id": "c",
+                "text": "$30^{\\circ}$"
+              },
+              {
+                "id": "d",
+                "text": "$90^{\\circ}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$\\cos\\varphi = \\frac{|0+1+0|}{\\sqrt{2}\\sqrt{2}} = \\frac{1}{2} \\Rightarrow \\varphi = 60^{\\circ}$."
+          }
+        },
+        {
+          "nodeKey": "toan_xacsuat",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong một xét nghiệm, 1% dân số mắc bệnh. Độ nhạy là 95%, tỉ lệ dương tính giả là 4%. Xác suất một người dương tính thực sự mắc bệnh gần nhất với:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$19,3\\%$"
+              },
+              {
+                "id": "b",
+                "text": "$95\\%$"
+              },
+              {
+                "id": "c",
+                "text": "$50\\%$"
+              },
+              {
+                "id": "d",
+                "text": "$10\\%$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bayes: $\\frac{0,01 \\cdot 0,95}{0,01 \\cdot 0,95 + 0,99 \\cdot 0,04} = \\frac{0,0095}{0,0491} \\approx 19,35\\%$."
+          }
+        },
+        {
+          "nodeKey": "toan_daoham",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số nghiệm thực của phương trình $x^3 - 3x = 1$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$3$"
+              },
+              {
+                "id": "b",
+                "text": "$2$"
+              },
+              {
+                "id": "c",
+                "text": "$1$"
+              },
+              {
+                "id": "d",
+                "text": "$0$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hàm số có $y_{\\text{CĐ}} = 2 > 1$ và $y_{\\text{CT}} = -2 < 1$ nên đường thẳng $y = 1$ cắt đồ thị tại 3 điểm phân biệt."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Biết $\\int_0^1 (2x + 1)e^x dx = a \\cdot e + b$ ($a, b \\in \\mathbb{Z}$). Khi đó $a + b$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$2$"
+              },
+              {
+                "id": "b",
+                "text": "$1$"
+              },
+              {
+                "id": "c",
+                "text": "$3$"
+              },
+              {
+                "id": "d",
+                "text": "$0$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tích phân từng phần: $\\int (2x+1)e^x dx = (2x-1)e^x + C$. Thế cận $[0;1]$ được $e - (-1) = e + 1$, suy ra $a = 1, b = 1 \\Rightarrow a + b = 2$."
+          }
+        },
+        {
+          "nodeKey": "toan_oxyz",
+          "difficultyId": 3,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khoảng cách từ gốc tọa độ $O(0;0;0)$ đến mặt phẳng $(P): 2x - 2y + z - 9 = 0$ bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "3"
+              ]
+            },
+            "explanation": "$d(O,P) = \\frac{|-9|}{\\sqrt{4+4+1}} = \\frac{9}{3} = 3$."
+          }
+        },
+        {
+          "nodeKey": "toan_nguyenham",
+          "difficultyId": 3,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Diện tích hình phẳng giới hạn bởi $y = 4 - x^2$ và trục hoành $Ox$ (làm tròn đến 1 chữ số thập phân) xấp xỉ {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "10.7",
+                "10,7"
+              ]
+            },
+            "explanation": "$S = \\int_{-2}^{2} (4 - x^2) dx = \\frac{32}{3} \\approx 10,7$."
+          }
+        },
+        {
+          "nodeKey": "toan_thongke",
+          "difficultyId": 3,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cho mẫu số liệu ghép nhóm gồm 40 học sinh. Tứ phân vị thứ nhất $Q_1$ nằm ở vị trí thứ mấy khi sắp xếp tăng dần?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thứ 10"
+              },
+              {
+                "id": "b",
+                "text": "Thứ 20"
+              },
+              {
+                "id": "c",
+                "text": "Thứ 30"
+              },
+              {
+                "id": "d",
+                "text": "Thứ 5"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$\\frac{n}{4} = \\frac{40}{4} = 10$."
+          }
+        }
+      ]
+    }
+  ]
+}

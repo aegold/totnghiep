@@ -363,7 +363,7 @@ export function ExamScreen({ session, onExit }: ExamScreenProps): ReactElement {
   }
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-canvas">
+    <div className="fixed inset-0 flex w-full flex-col overflow-hidden bg-canvas">
       {/* ============================== Top bar ============================== */}
       <header className="flex h-16 shrink-0 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-6">
         <div className="min-w-0 flex-1">

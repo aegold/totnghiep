@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import type { QuestionType } from '@/features/question-engine';
+import { RichText, type QuestionType } from '@/features/question-engine';
 import { http } from '@/lib/apiClient';
 import { getSubjectLabel, QUESTION_TYPE_LABEL } from '@/lib/i18n/labels';
 import { ROUTES } from '@/lib/routes';
@@ -163,9 +163,10 @@ export function TeacherQuestionsPage(): ReactElement {
                     {DIFFICULTY_LABEL[q.difficultyId] ?? `Mức ${q.difficultyId}`}
                   </Badge>
                 </div>
-                <p className="text-sm text-slate-900">
-                  {q.prompt || '(Không có nội dung văn bản)'}
-                </p>
+                <RichText
+                  content={q.prompt || '(Không có nội dung văn bản)'}
+                  className="line-clamp-3 text-sm text-slate-900"
+                />
               </CardContent>
             </Card>
           ))}

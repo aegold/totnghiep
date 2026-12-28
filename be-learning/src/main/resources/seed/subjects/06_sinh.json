@@ -1,0 +1,2199 @@
+{
+  "subject": {
+    "code": "SINH",
+    "name": "Sinh học THPT",
+    "description": "Di truyền phân tử, NST & Đột biến, Quy luật di truyền, Di truyền quần thể, Tiến hóa và Sinh thái học (GDPT 2018).",
+    "teacherUsername": "teacher1"
+  },
+  "nodes": [
+    {
+      "key": "sinh_pt",
+      "name": "Di truyền phân tử & Operon lac",
+      "description": "Cấu trúc DNA, RNA, nhân đôi, phiên mã, dịch mã và điều hòa biểu hiện gene."
+    },
+    {
+      "key": "sinh_nst",
+      "name": "Nhiễm sắc thể & Đột biến",
+      "description": "Cấu trúc NST, đột biến gene, đột biến cấu trúc và số lượng NST."
+    },
+    {
+      "key": "sinh_quyluat",
+      "name": "Quy luật Di truyền",
+      "description": "Mendel, liên kết gene, hoán vị gene, di truyền giới tính và ngoài nhân."
+    },
+    {
+      "key": "sinh_quanthe",
+      "name": "Di truyền Quần thể & Ứng dụng",
+      "description": "Định luật Hardy-Weinberg, quần thể tự thụ phấn và công nghệ gene."
+    },
+    {
+      "key": "sinh_tienhoa",
+      "name": "Tiến hóa hiện đại",
+      "description": "Các nhân tố tiến hóa, chọn lọc tự nhiên và hình thành loài mới."
+    },
+    {
+      "key": "sinh_sinhthai",
+      "name": "Sinh thái học & Bảo tồn",
+      "description": "Quan hệ sinh thái, lưới thức ăn, chu trình sinh địa hóa và phát triển bền vững."
+    }
+  ],
+  "prerequisites": [
+    {
+      "from": "sinh_pt",
+      "to": "sinh_nst"
+    },
+    {
+      "from": "sinh_nst",
+      "to": "sinh_quyluat"
+    },
+    {
+      "from": "sinh_quyluat",
+      "to": "sinh_quanthe"
+    },
+    {
+      "from": "sinh_quanthe",
+      "to": "sinh_tienhoa"
+    },
+    {
+      "from": "sinh_tienhoa",
+      "to": "sinh_sinhthai"
+    }
+  ],
+  "course": {
+    "title": "Sinh học 12 — Di truyền, Tiến hóa & Sinh thái (GDPT 2018)",
+    "description": "Hệ thống kiến thức Sinh học 12 trọng tâm ôn thi THPT Quốc gia với 5 đề luyện tập có giải thích chi tiết."
+  },
+  "chapters": [
+    {
+      "title": "Chương 1: Di truyền phân tử & Điều hòa biểu hiện gene",
+      "lessons": [
+        {
+          "title": "Bài 1.1: DNA & Cơ chế nhân đôi, phiên mã, dịch mã",
+          "nodeKey": "sinh_pt",
+          "materials": [
+            {
+              "type": "PDF",
+              "title": "Sổ tay Trọng tâm Sinh học 12 (PDF)",
+              "fileUrl": "/uploads/materials/sinh_hoc_12_chuyen_de.pdf",
+              "totalSlides": 14,
+              "textContent": "Tóm tắt Di truyền học, Tiến hóa và Sinh thái học GDPT 2018."
+            },
+            {
+              "type": "DOCUMENT",
+              "title": "Nguyên tắc bổ sung & Công thức DNA",
+              "textContent": "Trong DNA mạch kép: $A = T, G = C$, tổng số nucleotide $N = 2A + 2G$, chiều dài $L = \\frac{N}{2} \\cdot 3,4\\,\\text{Å}$."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.2: Điều hòa biểu hiện gene (Operon lac)",
+          "nodeKey": "sinh_pt",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Cơ chế hoạt động của Operon lac",
+              "textContent": "Gồm Promoter ($P$), Operator ($O$) và cụm gene cấu trúc $Z, Y, A$. Khi môi trường **có lactose**, lactose làm bất hoạt protein ức chế giúp RNA polymerase phiên mã."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.3: Đột biến gene & Ý nghĩa",
+          "nodeKey": "sinh_nst",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Các dạng đột biến điểm",
+              "textContent": "Gồm **thay thế**, **mất** hoặc **thêm** một cặp nucleotide. Đột biến điểm tạo nguồn nguyên liệu sơ cấp cho tiến hóa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2: Nhiễm sắc thể & Quy luật Di truyền",
+      "lessons": [
+        {
+          "title": "Bài 2.1: Đột biến cấu trúc & số lượng NST",
+          "nodeKey": "sinh_nst",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Phân biệt lệch bội và đa bội",
+              "textContent": "Lệch bội ($2n \\pm 1$) ví dụ hội chứng Down (3 NST số 21). Đa bội ($3n, 4n$) phổ biến ở thực vật, tạo giống quả không hạt."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.2: Quy luật Mendel & Tương tác gene",
+          "nodeKey": "sinh_quyluat",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Tỉ lệ phân li kinh điển",
+              "textContent": "Phân li 1 cặp tính trạng: $F_2$ là $3:1$. Phân li độc lập 2 cặp: $9:3:3:1$."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.3: Liên kết, Hoán vị gene & Di truyền ngoài nhân",
+          "nodeKey": "sinh_quyluat",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Di truyền ngoài nhân theo dòng mẹ",
+              "textContent": "Gene nằm trong ti thể, lục lạp truyền trực tiếp từ tế bào chất của mẹ sang con."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3: Di truyền quần thể & Tiến hóa",
+      "lessons": [
+        {
+          "title": "Bài 3.1: Định luật Hardy - Weinberg",
+          "nodeKey": "sinh_quanthe",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Cấu trúc di truyền cân bằng",
+              "textContent": "$$p^2\\,AA + 2pq\\,Aa + q^2\\,aa = 1 \\qquad (p + q = 1)$$"
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.2: Các nhân tố tiến hóa hiện đại",
+          "nodeKey": "sinh_tienhoa",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Vai trò của chọn lọc tự nhiên",
+              "textContent": "CLTN là nhân tố duy nhất **định hướng** quá trình tiến hóa bằng cách giữ lại kiểu hình thích nghi."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.3: Quá trình hình thành loài mới",
+          "nodeKey": "sinh_tienhoa",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Cơ chế cách li",
+              "textContent": "Cách li địa lí tạo loài mới phổ biến ở động vật; đa bội hóa nhanh chóng tạo loài mới ở thực vật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 4: Sinh thái học",
+      "lessons": [
+        {
+          "title": "Bài 4.1: Quan hệ sinh thái trong quần xã",
+          "nodeKey": "sinh_sinhthai",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Hỗ trợ và đối kháng",
+              "textContent": "- Hỗ trợ: Cộng sinh (+/+), hợp tác (+/+), hội sinh (+/0).\n- Đối kháng: Cạnh tranh (−/−), kí sinh (+/−), sinh vật ăn sinh vật (+/−)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.2: Chuỗi, Lưới thức ăn & Dòng năng lượng",
+          "nodeKey": "sinh_sinhthai",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Hiệu suất sinh thái",
+              "textContent": "Năng lượng truyền qua mỗi bậc dinh dưỡng giảm mạnh, chỉ giữ lại khoảng **10%** cho bậc kế tiếp."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.3: Chu trình sinh địa hóa & Bảo tồn",
+          "nodeKey": "sinh_sinhthai",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Phát triển bền vững",
+              "textContent": "Giảm phát thải khí nhà kính, bảo vệ rừng đầu nguồn và đa dạng sinh học."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Sinh học (Đề số 01 - Di truyền phân tử)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong phân tử DNA mạch kép, đơn phân nào liên kết bổ sung với Adenine (A)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thymine (T)"
+              },
+              {
+                "id": "b",
+                "text": "Cytosine (C)"
+              },
+              {
+                "id": "c",
+                "text": "Guanine (G)"
+              },
+              {
+                "id": "d",
+                "text": "Uracil (U)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nguyên tắc bổ sung trong DNA: A–T (2 liên kết H), G–C (3 liên kết H)."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quá trình tổng hợp phân tử RNA từ mạch khuôn DNA gọi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phiên mã"
+              },
+              {
+                "id": "b",
+                "text": "Dịch mã"
+              },
+              {
+                "id": "c",
+                "text": "Nhân đôi"
+              },
+              {
+                "id": "d",
+                "text": "Đột biến"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phiên mã (transcription) tổng hợp mRNA, tRNA, rRNA."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong operon *lac* ở vi khuẩn *E. coli*, chất cảm ứng làm bất hoạt protein ức chế là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Lactose"
+              },
+              {
+                "id": "b",
+                "text": "Glucose"
+              },
+              {
+                "id": "c",
+                "text": "Amylase"
+              },
+              {
+                "id": "d",
+                "text": "Oxygen"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khi có lactose, protein ức chế không bám được vào vùng O."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Bộ ba mã mở đầu trên mRNA ở sinh vật nhân thực và nhân sơ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "5'-AUG-3'"
+              },
+              {
+                "id": "b",
+                "text": "5'-UAA-3'"
+              },
+              {
+                "id": "c",
+                "text": "5'-UAG-3'"
+              },
+              {
+                "id": "d",
+                "text": "5'-UGA-3'"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "AUG mã hóa methionine (ở nhân thực); UAA, UAG, UGA là ba bộ ba kết thúc."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một phân tử DNA có $A = 600$ và $G = 900$. Tổng số nucleotide của phân tử DNA này là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$3000$"
+              },
+              {
+                "id": "b",
+                "text": "$1500$"
+              },
+              {
+                "id": "c",
+                "text": "$2400$"
+              },
+              {
+                "id": "d",
+                "text": "$3600$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$N = 2A + 2G = 2(600 + 900) = 3000$."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quá trình dịch mã diễn ra ở bào quan nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ribosome"
+              },
+              {
+                "id": "b",
+                "text": "Ti thể"
+              },
+              {
+                "id": "c",
+                "text": "Không bào"
+              },
+              {
+                "id": "d",
+                "text": "Lysosome"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ribosome trượt trên mRNA để tổng hợp chuỗi polypeptide."
+          }
+        },
+        {
+          "nodeKey": "sinh_nst",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Loại đột biến nào làm thay đổi số lượng nucleotide của gene từ 1 cặp?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đột biến mất hoặc thêm 1 cặp nucleotide"
+              },
+              {
+                "id": "b",
+                "text": "Đột biến thay thế 1 cặp nucleotide"
+              },
+              {
+                "id": "c",
+                "text": "Đảo đoạn NST"
+              },
+              {
+                "id": "d",
+                "text": "Chuyển đoạn NST"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thay thế không làm đổi chiều dài gene; mất/thêm làm lệch khung đọc."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong RNA, loại đơn phân nào thay thế cho Thymine (T) của DNA?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Uracil (U)"
+              },
+              {
+                "id": "b",
+                "text": "Adenine (A)"
+              },
+              {
+                "id": "c",
+                "text": "Guanine (G)"
+              },
+              {
+                "id": "d",
+                "text": "Cytosine (C)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "RNA gồm 4 loại đơn phân A, U, G, C."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Enzyme chủ đạo xúc tác tổng hợp mạch mới trong nhân đôi DNA là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "DNA polymerase"
+              },
+              {
+                "id": "b",
+                "text": "Lipase"
+              },
+              {
+                "id": "c",
+                "text": "Amylase"
+              },
+              {
+                "id": "d",
+                "text": "Pepsin"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "DNA polymerase kéo dài mạch mới theo chiều 5'→3'."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một gene dài $5100\\,\\text{Å}$ có tổng số nucleotide bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "3000"
+              ]
+            },
+            "explanation": "$N = 2L / 3,4 = 2 \\cdot 5100 / 3,4 = 3000$."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp đúng trình tự truyền thông tin di truyền theo học thuyết trung tâm:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "DNA"
+              },
+              {
+                "id": "s2",
+                "text": "mRNA"
+              },
+              {
+                "id": "s3",
+                "text": "Chuỗi polypeptide (Protein)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "explanation": "DNA → phiên mã → mRNA → dịch mã → Protein."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cơ sở phân tử của hiện tượng tính trạng do nhiều gene khác nhau quy định dùng chung mã di truyền là tính:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phổ biến của mã di truyền"
+              },
+              {
+                "id": "b",
+                "text": "Đặc hiệu"
+              },
+              {
+                "id": "c",
+                "text": "Thoái hóa"
+              },
+              {
+                "id": "d",
+                "text": "Bán bảo toàn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hầu hết sinh vật dùng chung một bộ mã di truyền."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Sinh học (Đề số 02 - NST & Quy luật di truyền)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "sinh_nst",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hội chứng Down ở người do đột biến số lượng NST dạng nào gây ra?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thể ba nhiễm (3 NST số 21)"
+              },
+              {
+                "id": "b",
+                "text": "Thể một nhiễm (1 NST số 21)"
+              },
+              {
+                "id": "c",
+                "text": "Tam bội ($3n$)"
+              },
+              {
+                "id": "d",
+                "text": "Tứ bội ($4n$)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bộ NST người mắc hội chứng Down có 47 NST."
+          }
+        },
+        {
+          "nodeKey": "sinh_nst",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Dạng đột biến cấu trúc NST làm **mất đi một đoạn** chứa gene gọi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mất đoạn"
+              },
+              {
+                "id": "b",
+                "text": "Lặp đoạn"
+              },
+              {
+                "id": "c",
+                "text": "Đảo đoạn"
+              },
+              {
+                "id": "d",
+                "text": "Chuyển đoạn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mất đoạn thường gây hại nghiêm trọng."
+          }
+        },
+        {
+          "nodeKey": "sinh_quyluat",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi lai hai cơ thể dị hợp một cặp gene ($Aa \\times Aa$), tỉ lệ kiểu hình trội : lặn ở đời con là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$3 : 1$"
+              },
+              {
+                "id": "b",
+                "text": "$1 : 1$"
+              },
+              {
+                "id": "c",
+                "text": "$1 : 2 : 1$"
+              },
+              {
+                "id": "d",
+                "text": "$9 : 3 : 3 : 1$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Quy luật phân li của Mendel (trội hoàn toàn)."
+          }
+        },
+        {
+          "nodeKey": "sinh_quyluat",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiện tượng di truyền ngoài nhân (gene trong ti thể, lục lạp) có đặc điểm:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đời con luôn có kiểu hình giống mẹ"
+              },
+              {
+                "id": "b",
+                "text": "Đời con luôn giống bố"
+              },
+              {
+                "id": "c",
+                "text": "Phân li 3:1"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ biểu hiện ở con đực"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tế bào trứng đóng góp tế bào chất chứa ti thể/lục lạp cho hợp tử."
+          }
+        },
+        {
+          "nodeKey": "sinh_quyluat",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tần số hoán vị gene ($f$) không bao giờ vượt quá bao nhiêu phần trăm?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$50\\%$"
+              },
+              {
+                "id": "b",
+                "text": "$100\\%$"
+              },
+              {
+                "id": "c",
+                "text": "$25\\%$"
+              },
+              {
+                "id": "d",
+                "text": "$75\\%$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Do chỉ xảy ra trao đổi chéo giữa 2 trong 4 chromatid của cặp NST kép tương đồng."
+          }
+        },
+        {
+          "nodeKey": "sinh_quyluat",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ở người, bệnh mù màu đỏ–lục do gene lặn nằm trên vùng không tương đồng của NST giới tính nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "NST X"
+              },
+              {
+                "id": "b",
+                "text": "NST Y"
+              },
+              {
+                "id": "c",
+                "text": "NST số 21"
+              },
+              {
+                "id": "d",
+                "text": "NST số 5"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Do đó nam giới ($X^a Y$) dễ mắc bệnh hơn nữ giới."
+          }
+        },
+        {
+          "nodeKey": "sinh_nst",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hóa chất nào thường được dùng để gây đột biến đa bội ở thực vật?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Colchicine"
+              },
+              {
+                "id": "b",
+                "text": "Đường glucose"
+              },
+              {
+                "id": "c",
+                "text": "Muối ăn"
+              },
+              {
+                "id": "d",
+                "text": "Nước cất"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Colchicine ức chế hình thành thoi phân bào."
+          }
+        },
+        {
+          "nodeKey": "sinh_quyluat",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ở đậu Hà Lan, alen $A$ (vàng) trội hoàn toàn so với $a$ (xanh). Phép lai nào cho tỉ lệ $1 : 1$?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$Aa \\times aa$"
+              },
+              {
+                "id": "b",
+                "text": "$AA \\times aa$"
+              },
+              {
+                "id": "c",
+                "text": "$Aa \\times Aa$"
+              },
+              {
+                "id": "d",
+                "text": "$AA \\times Aa$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đây là phép lai phân tích kinh điển."
+          }
+        },
+        {
+          "nodeKey": "sinh_quyluat",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tập hợp tất cả các kiểu hình của cùng một kiểu gene trước các điều kiện môi trường khác nhau gọi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mức phản ứng"
+              },
+              {
+                "id": "b",
+                "text": "Đột biến"
+              },
+              {
+                "id": "c",
+                "text": "Thường biến"
+              },
+              {
+                "id": "d",
+                "text": "Biến dị tổ hợp"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mức phản ứng do kiểu gene quy định."
+          }
+        },
+        {
+          "nodeKey": "sinh_quyluat",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong phép lai $Aa \\times Aa$, tỉ lệ phần trăm cá thể có kiểu gene dị hợp $Aa$ ở đời con là {{b1}} %.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "50"
+              ]
+            },
+            "explanation": "$1/4 AA : 2/4 Aa : 1/4 aa \\Rightarrow Aa = 50\\%$."
+          }
+        },
+        {
+          "nodeKey": "sinh_nst",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép dạng đột biến NST với đặc điểm đúng:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Thể ba (2n+1)"
+              },
+              {
+                "id": "l2",
+                "text": "Đa bội lẻ (3n)"
+              },
+              {
+                "id": "l3",
+                "text": "Mất đoạn NST"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Thường tạo quả không hạt ở thực vật"
+              },
+              {
+                "id": "r2",
+                "text": "Ví dụ hội chứng Down ở người"
+              },
+              {
+                "id": "r3",
+                "text": "Làm giảm số lượng gene trên NST"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r1",
+              "l3": "r3"
+            },
+            "explanation": "Phân biệt chuẩn xác các dạng đột biến NST."
+          }
+        },
+        {
+          "nodeKey": "sinh_nst",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Bằng cách quan sát bộ NST trên tiêu bản hiển vi, người ta dễ phát hiện nhất dạng đột biến nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đột biến NST"
+              },
+              {
+                "id": "b",
+                "text": "Đột biến điểm thay 1 cặp nu"
+              },
+              {
+                "id": "c",
+                "text": "Biến đổi pH"
+              },
+              {
+                "id": "d",
+                "text": "Thường biến"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đột biến NST quan sát được dưới kính hiển vi quang học."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Sinh học (Đề số 03 - Quần thể & Tiến hóa)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "sinh_quanthe",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một quần thể ngẫu phối đạt trạng thái cân bằng Hardy–Weinberg khi có công thức:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$p^2 AA + 2pq Aa + q^2 aa = 1$"
+              },
+              {
+                "id": "b",
+                "text": "$p + 2q = 1$"
+              },
+              {
+                "id": "c",
+                "text": "$AA + aa = 1$"
+              },
+              {
+                "id": "d",
+                "text": "$p^2 + q^2 = 1$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Với $p$ là tần số alen $A$, $q$ là tần số alen $a$ ($p + q = 1$)."
+          }
+        },
+        {
+          "nodeKey": "sinh_quanthe",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nếu tần số alen $A$ là $p = 0,6$ trong quần thể cân bằng thì tỉ lệ kiểu gene $aa$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$0,16$"
+              },
+              {
+                "id": "b",
+                "text": "$0,36$"
+              },
+              {
+                "id": "c",
+                "text": "$0,48$"
+              },
+              {
+                "id": "d",
+                "text": "$0,40$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$q = 1 - 0,6 = 0,4 \\Rightarrow q^2 = 0,16$."
+          }
+        },
+        {
+          "nodeKey": "sinh_tienhoa",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nhân tố tiến hóa nào sau đây có khả năng **định hướng** quá trình tiến hóa?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chọn lọc tự nhiên"
+              },
+              {
+                "id": "b",
+                "text": "Đột biến"
+              },
+              {
+                "id": "c",
+                "text": "Phiêu bạt di truyền"
+              },
+              {
+                "id": "d",
+                "text": "Giao phối không ngẫu nhiên"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "CLTN giữ lại kiểu hình thích nghi với môi trường."
+          }
+        },
+        {
+          "nodeKey": "sinh_tienhoa",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguồn nguyên liệu **sơ cấp** cho quá trình tiến hóa là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đột biến (chủ yếu đột biến gene)"
+              },
+              {
+                "id": "b",
+                "text": "Thường biến"
+              },
+              {
+                "id": "c",
+                "text": "Mức phản ứng"
+              },
+              {
+                "id": "d",
+                "text": "Chọn lọc nhân tạo"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đột biến tạo ra các alen mới trong quần thể."
+          }
+        },
+        {
+          "nodeKey": "sinh_tienhoa",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiện tượng các yếu tố ngẫu nhiên (lũ lụt, cháy rừng) làm biến đổi đột ngột tần số alen của quần thể nhỏ gọi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phiêu bạt di truyền"
+              },
+              {
+                "id": "b",
+                "text": "Dòng gene"
+              },
+              {
+                "id": "c",
+                "text": "Chọn lọc tự nhiên"
+              },
+              {
+                "id": "d",
+                "text": "Cách li sinh thái"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phiêu bạt di truyền tác động mạnh nhất ở quần thể kích thước nhỏ."
+          }
+        },
+        {
+          "nodeKey": "sinh_quanthe",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quần thể **tự thụ phấn** qua nhiều thế hệ có đặc điểm:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tỉ lệ dị hợp giảm dần, đồng hợp tăng dần"
+              },
+              {
+                "id": "b",
+                "text": "Tỉ lệ dị hợp tăng dần"
+              },
+              {
+                "id": "c",
+                "text": "Không đổi cấu trúc di truyền"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ sinh ra đột biến"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Sau $n$ thế hệ tự thụ, tỉ lệ dị hợp giảm còn $H_0 / 2^n$."
+          }
+        },
+        {
+          "nodeKey": "sinh_tienhoa",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Theo Darwin, động lực thúc đẩy sự hình thành các đặc điểm thích nghi ở sinh vật là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chọn lọc tự nhiên thông qua đấu tranh sinh tồn"
+              },
+              {
+                "id": "b",
+                "text": "Ý muốn chủ quan của sinh vật"
+              },
+              {
+                "id": "c",
+                "text": "Điều kiện thời tiết ngẫu nhiên"
+              },
+              {
+                "id": "d",
+                "text": "Phép lai nhân tạo"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cá thể thích nghi hơn sống sót và sinh sản nhiều hơn."
+          }
+        },
+        {
+          "nodeKey": "sinh_tienhoa",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sự hình thành loài khác khu vực địa lí thường gắn liền với:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cách li địa lí kéo dài"
+              },
+              {
+                "id": "b",
+                "text": "Lai xa tức thời"
+              },
+              {
+                "id": "c",
+                "text": "Đa bội hóa nhanh"
+              },
+              {
+                "id": "d",
+                "text": "Chăm sóc nhân tạo"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cách li địa lí ngăn cản dòng gene giữa các quần thể."
+          }
+        },
+        {
+          "nodeKey": "sinh_quanthe",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong công nghệ gene, phân tử nào thường được dùng làm **thể truyền (vector)**?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Plasmid của vi khuẩn"
+              },
+              {
+                "id": "b",
+                "text": "Tinh bột"
+              },
+              {
+                "id": "c",
+                "text": "Lipid"
+              },
+              {
+                "id": "d",
+                "text": "Cellulose"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Plasmid có khả năng nhân đôi độc lập trong tế bào vi khuẩn."
+          }
+        },
+        {
+          "nodeKey": "sinh_quanthe",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong quần thể cân bằng có tần số alen $a$ là $q = 0,3$. Tỉ lệ kiểu gene đồng hợp lặn $aa$ bằng {{b1}} (dùng dấu chấm).",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "0.09",
+                "0,09"
+              ]
+            },
+            "explanation": "$q^2 = 0,3^2 = 0,09$."
+          }
+        },
+        {
+          "nodeKey": "sinh_quanthe",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nếu tần số alen $A$ là $0,7$ thì tần số alen $a$ bằng {{b1}} (dùng dấu chấm).",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "0.3",
+                "0,3"
+              ]
+            },
+            "explanation": "$p + q = 1 \\Rightarrow q = 0,3$."
+          }
+        },
+        {
+          "nodeKey": "sinh_tienhoa",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cơ quan tương đồng (như tay người và cánh dơi) là bằng chứng của:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tiến hóa phân li từ tổ tiên chung"
+              },
+              {
+                "id": "b",
+                "text": "Tiến hóa đồng quy"
+              },
+              {
+                "id": "c",
+                "text": "Sự thoái hóa hoàn toàn"
+              },
+              {
+                "id": "d",
+                "text": "Nguồn gốc độc lập"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cùng nguồn gốc phôi sinh dù chức năng khác nhau."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Sinh học (Đề số 04 - Sinh thái học)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mối quan hệ giữa vi khuẩn cố định đạm *Rhizobium* sống trong nốt sần rễ cây họ Đậu là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cộng sinh"
+              },
+              {
+                "id": "b",
+                "text": "Kí sinh"
+              },
+              {
+                "id": "c",
+                "text": "Cạnh tranh"
+              },
+              {
+                "id": "d",
+                "text": "Hội sinh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cả hai loài đều có lợi và gắn bó chặt chẽ (+/+)."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiệu suất sinh thái trung bình giữa hai bậc dinh dưỡng liền kề trong hệ sinh thái khoảng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$10\\%$"
+              },
+              {
+                "id": "b",
+                "text": "$50\\%$"
+              },
+              {
+                "id": "c",
+                "text": "$80\\%$"
+              },
+              {
+                "id": "d",
+                "text": "$100\\%$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khoảng 90% năng lượng bị mất qua hô hấp, nhiệt và chất thải."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong chuỗi thức ăn: *Cỏ $\\rightarrow$ Châu chấu $\\rightarrow$ Ếch $\\rightarrow$ Rắn*, sinh vật tiêu thụ bậc 2 là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ếch"
+              },
+              {
+                "id": "b",
+                "text": "Cỏ"
+              },
+              {
+                "id": "c",
+                "text": "Châu chấu"
+              },
+              {
+                "id": "d",
+                "text": "Rắn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cỏ (SX) → Châu chấu (TT1) → Ếch (TT2) → Rắn (TT3)."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mối quan hệ giữa dây tơ hồng bám trên cây thân gỗ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Kí sinh"
+              },
+              {
+                "id": "b",
+                "text": "Cộng sinh"
+              },
+              {
+                "id": "c",
+                "text": "Hợp tác"
+              },
+              {
+                "id": "d",
+                "text": "Hội sinh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Dây tơ hồng hút chất dinh dưỡng từ cây chủ (+/−)."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nhân tố sinh thái nào sau đây là nhân tố **vô sinh**?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ánh sáng và nhiệt độ"
+              },
+              {
+                "id": "b",
+                "text": "Nấm kí sinh"
+              },
+              {
+                "id": "c",
+                "text": "Động vật ăn thịt"
+              },
+              {
+                "id": "d",
+                "text": "Con người"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhân tố vô sinh gồm các yếu tố vật lí, hóa học của môi trường."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hệ sinh thái nào sau đây có độ đa dạng sinh học cao nhất trên cạn?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Rừng mưa nhiệt đới"
+              },
+              {
+                "id": "b",
+                "text": "Hoang mạc"
+              },
+              {
+                "id": "c",
+                "text": "Đồng rêu đới lạnh"
+              },
+              {
+                "id": "d",
+                "text": "Thảo nguyên khô"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khí hậu nóng ẩm quanh năm hỗ trợ rất nhiều loài sinh vật."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong chu trình Carbon, quá trình nào giúp lấy $\\text{CO}_2$ từ khí quyển để tạo chất hữu cơ?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Quang hợp"
+              },
+              {
+                "id": "b",
+                "text": "Hô hấp"
+              },
+              {
+                "id": "c",
+                "text": "Đốt cháy nhiên liệu hóa thạch"
+              },
+              {
+                "id": "d",
+                "text": "Phân giải"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thực vật và tảo hấp thụ $\\text{CO}_2$ khi quang hợp."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mục tiêu cốt lõi của phát triển bền vững là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phát triển kinh tế đi đôi với bảo vệ môi trường và công bằng xã hội"
+              },
+              {
+                "id": "b",
+                "text": "Khai thác cạn kiệt tài nguyên"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ tập trung tăng trưởng ngắn hạn"
+              },
+              {
+                "id": "d",
+                "text": "Loại bỏ hoàn toàn rừng tự nhiên"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cân bằng ba trụ cột: Kinh tế – Xã hội – Môi trường."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tập hợp các cá thể cùng loài sống trong một khoảng không gian và thời gian xác định gọi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Quần thể sinh vật"
+              },
+              {
+                "id": "b",
+                "text": "Quần xã sinh vật"
+              },
+              {
+                "id": "c",
+                "text": "Hệ sinh thái"
+              },
+              {
+                "id": "d",
+                "text": "Sinh quyển"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Các cá thể trong quần thể có khả năng sinh sản tạo thế hệ mới."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nếu bậc dinh dưỡng thứ nhất có $10000\\,\\text{kcal}$ và hiệu suất sinh thái là $10\\%$ thì bậc dinh dưỡng thứ hai nhận được {{b1}} kcal.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1000"
+              ]
+            },
+            "explanation": "$10000 \\times 10\\% = 1000\\,\\text{kcal}$."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép mỗi mối quan hệ sinh thái với ví dụ đúng:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Cộng sinh"
+              },
+              {
+                "id": "l2",
+                "text": "Kí sinh"
+              },
+              {
+                "id": "l3",
+                "text": "Cạnh tranh"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Giun sán trong ruột người"
+              },
+              {
+                "id": "r2",
+                "text": "Cỏ dại và lúa trên ruộng"
+              },
+              {
+                "id": "r3",
+                "text": "Địa y (nấm và tảo)"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r3",
+              "l2": "r1",
+              "l3": "r2"
+            },
+            "explanation": "Nhận diện nhanh các quan hệ trong quần xã."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khu vực mà các sinh vật khác loài cạnh tranh nhau ít gay gắt nhất khi chúng có:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ổ sinh thái khác nhau"
+              },
+              {
+                "id": "b",
+                "text": "Ổ sinh thái trùng hoàn toàn"
+              },
+              {
+                "id": "c",
+                "text": "Cùng nguồn thức ăn duy nhất"
+              },
+              {
+                "id": "d",
+                "text": "Cùng nơi ở chật hẹp"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phân hóa ổ sinh thái giúp các loài chung sống ổn định."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Sinh học (Đề số 05 - Tổng hợp GDPT 2018)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguyên tắc “bán bảo toàn” trong nhân đôi DNA nghĩa là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mỗi phân tử DNA con gồm 1 mạch cũ và 1 mạch mới tổng hợp"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ nhân đôi một nửa DNA"
+              },
+              {
+                "id": "c",
+                "text": "Hai mạch cũ giữ nguyên hoàn toàn"
+              },
+              {
+                "id": "d",
+                "text": "Phá hủy DNA mẹ ngay"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đảm bảo truyền đạt thông tin di truyền chính xác qua các thế hệ."
+          }
+        },
+        {
+          "nodeKey": "sinh_nst",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ở sinh vật nhân thực, vật chất di truyền chủ yếu nằm trong:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nhân tế bào"
+              },
+              {
+                "id": "b",
+                "text": "Không bào"
+              },
+              {
+                "id": "c",
+                "text": "Màng sinh chất"
+              },
+              {
+                "id": "d",
+                "text": "Thành tế bào"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "DNA liên kết với protein histone tạo thành nhiễm sắc thể trong nhân."
+          }
+        },
+        {
+          "nodeKey": "sinh_quyluat",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phép lai thuận nghịch cho kết quả đời con luôn giống mẹ là dấu hiệu của:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Di truyền ngoài nhân (tế bào chất)"
+              },
+              {
+                "id": "b",
+                "text": "Phân li độc lập"
+              },
+              {
+                "id": "c",
+                "text": "Liên kết với NST Y"
+              },
+              {
+                "id": "d",
+                "text": "Đột biến đa bội"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đặc điểm nhận dạng kinh điển của di truyền ngoài nhân."
+          }
+        },
+        {
+          "nodeKey": "sinh_quanthe",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tập hợp toàn bộ các alen có trong tất cả các giao tử của quần thể tại một thời điểm gọi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Vốn gene"
+              },
+              {
+                "id": "b",
+                "text": "Kiểu hình"
+              },
+              {
+                "id": "c",
+                "text": "Ổ sinh thái"
+              },
+              {
+                "id": "d",
+                "text": "Mức phản ứng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Định nghĩa chuẩn về vốn gene của quần thể."
+          }
+        },
+        {
+          "nodeKey": "sinh_tienhoa",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nhân tố tiến hóa nào có thể làm **tăng** tần số alen lặn có hại một cách ngẫu nhiên trong quần thể nhỏ?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phiêu bạt di truyền"
+              },
+              {
+                "id": "b",
+                "text": "Chọn lọc tự nhiên"
+              },
+              {
+                "id": "c",
+                "text": "Giao phối ngẫu nhiên"
+              },
+              {
+                "id": "d",
+                "text": "Cách li địa lí"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Yếu tố ngẫu nhiên không phụ thuộc giá trị thích nghi."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sự biến đổi tuần tự của quần xã sinh vật tại một vùng đất trống theo thời gian gọi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Diễn thế sinh thái"
+              },
+              {
+                "id": "b",
+                "text": "Biến dị tổ hợp"
+              },
+              {
+                "id": "c",
+                "text": "Quang hợp"
+              },
+              {
+                "id": "d",
+                "text": "Hô hấp tế bào"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Diễn thế nguyên sinh bắt đầu từ nơi chưa có sinh vật."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số loại amino acid chuẩn tham gia cấu tạo protein là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$20$"
+              },
+              {
+                "id": "b",
+                "text": "$4$"
+              },
+              {
+                "id": "c",
+                "text": "$64$"
+              },
+              {
+                "id": "d",
+                "text": "$100$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mã di truyền gồm 64 bộ ba (61 bộ ba mã hóa 20 loại amino acid, 3 bộ ba kết thúc)."
+          }
+        },
+        {
+          "nodeKey": "sinh_quyluat",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mỗi gene quy định một tính trạng, trội hoàn toàn. Phép lai $AaBb \\times AaBb$ (phân li độc lập) cho tối đa bao nhiêu loại kiểu hình?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$4$"
+              },
+              {
+                "id": "b",
+                "text": "$2$"
+              },
+              {
+                "id": "c",
+                "text": "$9$"
+              },
+              {
+                "id": "d",
+                "text": "$16$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$2 \\times 2 = 4$ loại kiểu hình (tỉ lệ 9:3:3:1)."
+          }
+        },
+        {
+          "nodeKey": "sinh_sinhthai",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sinh vật sản xuất trong hệ sinh thái trên cạn chủ yếu là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thực vật xanh"
+              },
+              {
+                "id": "b",
+                "text": "Nấm hoại sinh"
+              },
+              {
+                "id": "c",
+                "text": "Động vật ăn cỏ"
+              },
+              {
+                "id": "d",
+                "text": "Vi khuẩn kí sinh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thực vật tự dưỡng quang hợp tạo năng lượng sơ cấp."
+          }
+        },
+        {
+          "nodeKey": "sinh_pt",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số lượng bộ ba kết thúc trên mRNA là {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "3"
+              ]
+            },
+            "explanation": "Gồm UAA, UAG và UGA."
+          }
+        },
+        {
+          "nodeKey": "sinh_quanthe",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong quần thể cân bằng có $AA = 0,25$ thì tần số alen $A$ ($p$) bằng {{b1}} (dùng dấu chấm).",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "0.5",
+                "0,5"
+              ]
+            },
+            "explanation": "$p = \\sqrt{0,25} = 0,5$."
+          }
+        },
+        {
+          "nodeKey": "sinh_tienhoa",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Theo quan niệm hiện đại, đơn vị tiến hóa cơ sở là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Quần thể"
+              },
+              {
+                "id": "b",
+                "text": "Cá thể"
+              },
+              {
+                "id": "c",
+                "text": "Tế bào"
+              },
+              {
+                "id": "d",
+                "text": "Hệ sinh thái"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Vì chỉ quần thể mới có vốn gene và thay đổi tần số alen qua các thế hệ."
+          }
+        }
+      ]
+    }
+  ]
+}

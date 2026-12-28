@@ -1,0 +1,2176 @@
+{
+  "subject": {
+    "code": "VATLY",
+    "name": "Vật lí 12 THPT",
+    "description": "Vật lí nhiệt, Khí lí tưởng, Từ trường - Cảm ứng điện từ và Vật lí hạt nhân theo chương trình GDPT 2018.",
+    "teacherUsername": "teacher1"
+  },
+  "nodes": [
+    {
+      "key": "ly_nhiet",
+      "name": "Nội năng & Định luật I NĐLH",
+      "description": "Nội năng, công, nhiệt lượng và thang nhiệt độ Kelvin - Celsius."
+    },
+    {
+      "key": "ly_nhietdung",
+      "name": "Nhiệt dung riêng & Chuyển thể",
+      "description": "Nhiệt nóng chảy riêng, nhiệt hóa hơi riêng và phương trình cân bằng nhiệt."
+    },
+    {
+      "key": "ly_khi",
+      "name": "Phương trình trạng thái Khí lí tưởng",
+      "description": "Định luật Boyle, Charles và phương trình Clapeyron."
+    },
+    {
+      "key": "ly_tutuong",
+      "name": "Từ trường & Lực từ",
+      "description": "Cảm ứng từ, lực từ tác dụng lên dây dẫn mang dòng điện."
+    },
+    {
+      "key": "ly_camung",
+      "name": "Cảm ứng điện từ & Điện xoay chiều",
+      "description": "Từ thông, định luật Faraday, dòng điện xoay chiều và sóng điện từ."
+    },
+    {
+      "key": "ly_hatnhan",
+      "name": "Vật lí Hạt nhân & Phóng xạ",
+      "description": "Độ hụt khối, năng lượng liên kết riêng, phản ứng hạt nhân và định luật phóng xạ."
+    }
+  ],
+  "prerequisites": [
+    {
+      "from": "ly_nhiet",
+      "to": "ly_nhietdung"
+    },
+    {
+      "from": "ly_nhiet",
+      "to": "ly_khi"
+    },
+    {
+      "from": "ly_nhietdung",
+      "to": "ly_khi"
+    },
+    {
+      "from": "ly_tutuong",
+      "to": "ly_camung"
+    },
+    {
+      "from": "ly_khi",
+      "to": "ly_hatnhan"
+    },
+    {
+      "from": "ly_camung",
+      "to": "ly_hatnhan"
+    }
+  ],
+  "course": {
+    "title": "Vật lí 12 — Luyện thi Chuyên sâu GDPT 2018",
+    "description": "Nắm chắc 4 trụ cột Vật lí 12 mới: Vật lí nhiệt, Khí lí tưởng, Từ trường và Vật lí hạt nhân kèm 5 đề thi thử."
+  },
+  "chapters": [
+    {
+      "title": "Chương 1: Vật lí nhiệt",
+      "lessons": [
+        {
+          "title": "Bài 1.1: Nội năng & Định luật I Nhiệt động lực học",
+          "nodeKey": "ly_nhiet",
+          "materials": [
+            {
+              "type": "PDF",
+              "title": "Sổ tay Trọng tâm Vật lí 12 (PDF)",
+              "fileUrl": "/uploads/materials/vat_li_12_chuyen_de.pdf",
+              "totalSlides": 14,
+              "textContent": "Tổng hợp công thức Vật lí nhiệt, Khí lí tưởng, Từ trường và Hạt nhân."
+            },
+            {
+              "type": "DOCUMENT",
+              "title": "Định luật I NĐLH & Quy ước dấu",
+              "textContent": "Độ biến thiên nội năng: $$\\Delta U = A + Q$$\n- $Q > 0$: Hệ nhận nhiệt; $Q < 0$: Hệ truyền nhiệt.\n- $A > 0$: Hệ nhận công; $A < 0$: Hệ thực hiện công.\n- Đổi nhiệt độ: $T(\\text{K}) = t(^{\\circ}\\text{C}) + 273,15$."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.2: Nhiệt dung riêng & Nhiệt lượng",
+          "nodeKey": "ly_nhietdung",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Công thức tính nhiệt lượng",
+              "textContent": "$$Q = m \\cdot c \\cdot \\Delta T$$\nTrong đó $c$ là nhiệt dung riêng (J/(kg·K)). Nhiệt dung riêng của nước rất lớn ($c \\approx 4200\\,\\text{J/(kg}\\cdot\\text{K)}$)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.3: Nhiệt nóng chảy riêng & Nhiệt hóa hơi riêng",
+          "nodeKey": "ly_nhietdung",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Chuyển thể của chất",
+              "textContent": "- Nhiệt nóng chảy: $Q = m \\cdot \\lambda$.\n- Nhiệt hóa hơi: $Q = m \\cdot L$.\nTrong suốt quá trình nóng chảy hoặc sôi ở áp suất không đổi, **nhiệt độ của chất không thay đổi**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2: Khí lí tưởng",
+      "lessons": [
+        {
+          "title": "Bài 2.1: Định luật Boyle & Charles",
+          "nodeKey": "ly_khi",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Các đẳng quá trình",
+              "textContent": "- **Đẳng nhiệt (Boyle):** $p_1 V_1 = p_2 V_2$.\n- **Đẳng áp (Charles):** $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$.\n*Luôn đổi nhiệt độ sang Kelvin (K)!*"
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.2: Phương trình trạng thái & Clapeyron",
+          "nodeKey": "ly_khi",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Phương trình Clapeyron",
+              "textContent": "$$pV = nRT \\qquad (R \\approx 8,31\\,\\text{J/(mol}\\cdot\\text{K)})$$"
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.3: Áp suất khí theo mô hình động học phân tử",
+          "nodeKey": "ly_khi",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Động năng phân tử khí",
+              "textContent": "Động năng tịnh tiến trung bình tỉ lệ thuận với nhiệt độ tuyệt đối:\n$$\\bar{W}_d = \\frac{3}{2} kT \\qquad (k = 1,38 \\cdot 10^{-23}\\,\\text{J/K})$$"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3: Từ trường & Cảm ứng điện từ",
+      "lessons": [
+        {
+          "title": "Bài 3.1: Từ trường & Lực từ",
+          "nodeKey": "ly_tutuong",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Lực từ tác dụng lên đoạn dây mang dòng điện",
+              "textContent": "$$F = B \\cdot I \\cdot l \\cdot \\sin\\alpha$$\nChiều của lực từ xác định theo **quy tắc bàn tay trái**."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.2: Từ thông & Hiện tượng cảm ứng điện từ",
+          "nodeKey": "ly_camung",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Định luật Faraday và Lenz",
+              "textContent": "- Từ thông: $\\Phi = N B S \\cos\\alpha$ (Wb).\n- Suất điện động cảm ứng: $e_c = -\\frac{\\Delta\\Phi}{\\Delta t}$."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.3: Đại cương Dòng điện xoay chiều",
+          "nodeKey": "ly_camung",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Giá trị hiệu dụng",
+              "textContent": "$$I = \\frac{I_0}{\\sqrt{2}}, \\qquad U = \\frac{U_0}{\\sqrt{2}}$$\nCác thiết bị đo như ampe kế, vôn kế xoay chiều đo giá trị **hiệu dụng**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 4: Vật lí hạt nhân",
+      "lessons": [
+        {
+          "title": "Bài 4.1: Cấu trúc hạt nhân & Năng lượng liên kết",
+          "nodeKey": "ly_hatnhan",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Độ hụt khối & Năng lượng liên kết riêng",
+              "textContent": "- Độ hụt khối: $\\Delta m = Z m_p + (A - Z) m_n - m_X$.\n- $W_{\\text{lk}} = \\Delta m \\cdot c^2$ ($1\\,\\text{u}c^2 \\approx 931,5\\,\\text{MeV}$).\n- Hạt nhân có $W_{\\text{lkr}} = \\frac{W_{\\text{lk}}}{A}$ càng lớn thì càng bền vững."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.2: Phản ứng hạt nhân (Phân hạch & Nhiệt hạch)",
+          "nodeKey": "ly_hatnhan",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Định luật bảo toàn trong phản ứng hạt nhân",
+              "textContent": "Bảo toàn **số khối (A)**, **điện tích (Z)**, **động lượng** và **năng lượng toàn phần**. KHÔNG bảo toàn khối lượng nghỉ."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.3: Hiện tượng phóng xạ & Ứng dụng",
+          "nodeKey": "ly_hatnhan",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Định luật phóng xạ",
+              "textContent": "$$N(t) = N_0 \\cdot 2^{-t/T} = N_0 e^{-\\lambda t}, \\qquad \\lambda = \\frac{\\ln 2}{T}$$"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Vật lí (Đề số 01 - Vật lí nhiệt)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "ly_nhiet",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong thang nhiệt độ Kelvin, nhiệt độ $27^{\\circ}\\text{C}$ tương ứng với bao nhiêu Kelvin (làm tròn nguyên)?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$246\\,\\text{K}$"
+              },
+              {
+                "id": "b",
+                "text": "$300\\,\\text{K}$"
+              },
+              {
+                "id": "c",
+                "text": "$273\\,\\text{K}$"
+              },
+              {
+                "id": "d",
+                "text": "$327\\,\\text{K}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "$T = 27 + 273 = 300\\,\\text{K}$."
+          }
+        },
+        {
+          "nodeKey": "ly_nhiet",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một hệ khí nhận nhiệt lượng $Q = 100\\,\\text{J}$ và sinh công $40\\,\\text{J}$. Độ biến thiên nội năng $\\Delta U$ của hệ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$60\\,\\text{J}$"
+              },
+              {
+                "id": "b",
+                "text": "$140\\,\\text{J}$"
+              },
+              {
+                "id": "c",
+                "text": "$-60\\,\\text{J}$"
+              },
+              {
+                "id": "d",
+                "text": "$-140\\,\\text{J}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hệ sinh công nên $A = -40\\,\\text{J}$. $\\Delta U = A + Q = -40 + 100 = 60\\,\\text{J}$."
+          }
+        },
+        {
+          "nodeKey": "ly_nhietdung",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đơn vị của nhiệt dung riêng trong hệ SI là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\text{J/(kg}\\cdot\\text{K)}$"
+              },
+              {
+                "id": "b",
+                "text": "$\\text{J/kg}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\text{J}\\cdot\\text{K}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\text{W/m}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Từ $Q = mc\\Delta T \\Rightarrow c = Q/(m\\Delta T)$ có đơn vị $\\text{J/(kg}\\cdot\\text{K)}$."
+          }
+        },
+        {
+          "nodeKey": "ly_nhietdung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nhiệt lượng cần cung cấp để đun nóng $2\\,\\text{kg}$ nước ($c = 4200\\,\\text{J/(kg}\\cdot\\text{K)}$) từ $20^{\\circ}\\text{C}$ lên $70^{\\circ}\\text{C}$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$420\\,\\text{kJ}$"
+              },
+              {
+                "id": "b",
+                "text": "$210\\,\\text{kJ}$"
+              },
+              {
+                "id": "c",
+                "text": "$840\\,\\text{kJ}$"
+              },
+              {
+                "id": "d",
+                "text": "$168\\,\\text{kJ}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$Q = 2 \\cdot 4200 \\cdot (70 - 20) = 420\\,000\\,\\text{J} = 420\\,\\text{kJ}$."
+          }
+        },
+        {
+          "nodeKey": "ly_nhietdung",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong suốt quá trình một chất rắn kết tinh nóng chảy ở áp suất không đổi, nhiệt độ của nó:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tăng dần"
+              },
+              {
+                "id": "b",
+                "text": "Giảm dần"
+              },
+              {
+                "id": "c",
+                "text": "Không thay đổi"
+              },
+              {
+                "id": "d",
+                "text": "Tăng rồi giảm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "Nhiệt lượng nhận vào dùng để phá vỡ mạng tinh thể nên nhiệt độ không đổi."
+          }
+        },
+        {
+          "nodeKey": "ly_nhiet",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Độ không tuyệt đối ($0\\,\\text{K}$) tương ứng với nhiệt độ nào sau đây?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$-273,15^{\\circ}\\text{C}$"
+              },
+              {
+                "id": "b",
+                "text": "$0^{\\circ}\\text{C}$"
+              },
+              {
+                "id": "c",
+                "text": "$-100^{\\circ}\\text{C}$"
+              },
+              {
+                "id": "d",
+                "text": "$273,15^{\\circ}\\text{C}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$t = T - 273,15 = -273,15^{\\circ}\\text{C}$."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quá trình biến đổi trạng thái trong đó nhiệt độ được giữ không đổi gọi là quá trình:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đẳng nhiệt"
+              },
+              {
+                "id": "b",
+                "text": "Đẳng áp"
+              },
+              {
+                "id": "c",
+                "text": "Đẳng tích"
+              },
+              {
+                "id": "d",
+                "text": "Đoạn nhiệt"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đẳng nhiệt có $T = \\text{const}$."
+          }
+        },
+        {
+          "nodeKey": "ly_tutuong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đơn vị của cảm ứng từ $B$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tesla (T)"
+              },
+              {
+                "id": "b",
+                "text": "Weber (Wb)"
+              },
+              {
+                "id": "c",
+                "text": "Volt (V)"
+              },
+              {
+                "id": "d",
+                "text": "Henry (H)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cảm ứng từ đo bằng Tesla (T)."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hạt nhân $^{14}_{6}\\text{C}$ có bao nhiêu neutron?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$6$"
+              },
+              {
+                "id": "b",
+                "text": "$8$"
+              },
+              {
+                "id": "c",
+                "text": "$14$"
+              },
+              {
+                "id": "d",
+                "text": "$20$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Số neutron $N = A - Z = 14 - 6 = 8$."
+          }
+        },
+        {
+          "nodeKey": "ly_nhiet",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một vật nhận công $80\\,\\text{J}$ và tỏa nhiệt lượng $30\\,\\text{J}$. Độ biến thiên nội năng $\\Delta U$ bằng {{b1}} J.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "50"
+              ]
+            },
+            "explanation": "$\\Delta U = A + Q = 80 + (-30) = 50\\,\\text{J}$."
+          }
+        },
+        {
+          "nodeKey": "ly_nhietdung",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cần {{b1}} kJ nhiệt lượng để làm nóng chảy hoàn toàn $0,5\\,\\text{kg}$ nước đá ở $0^{\\circ}\\text{C}$ (biết $\\lambda = 334\\,\\text{kJ/kg}$).",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "167"
+              ]
+            },
+            "explanation": "$Q = m\\lambda = 0,5 \\cdot 334 = 167\\,\\text{kJ}$."
+          }
+        },
+        {
+          "nodeKey": "ly_nhiet",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép đại lượng nhiệt học với công thức tương ứng:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Nhiệt lượng làm tăng nhiệt độ"
+              },
+              {
+                "id": "l2",
+                "text": "Nhiệt nóng chảy"
+              },
+              {
+                "id": "l3",
+                "text": "Định luật I NĐLH"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "$\\Delta U = A + Q$"
+              },
+              {
+                "id": "r2",
+                "text": "$Q = m\\lambda$"
+              },
+              {
+                "id": "r3",
+                "text": "$Q = mc\\Delta T$"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r3",
+              "l2": "r2",
+              "l3": "r1"
+            },
+            "explanation": "Ba công thức nền tảng của Vật lí nhiệt lớp 12."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Vật lí (Đề số 02 - Khí lí tưởng)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Theo định luật Boyle, với một lượng khí xác định ở nhiệt độ không đổi thì:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$p$ tỉ lệ thuận với $V$"
+              },
+              {
+                "id": "b",
+                "text": "$p$ tỉ lệ nghịch với $V$"
+              },
+              {
+                "id": "c",
+                "text": "$p$ không phụ thuộc $V$"
+              },
+              {
+                "id": "d",
+                "text": "$pV^2 = \\text{const}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "$pV = \\text{const}$ nên áp suất tỉ lệ nghịch với thể tích."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một lượng khí lí tưởng có thể tích $4\\,\\text{L}$ ở áp suất $2\\,\\text{atm}$. Nén đẳng nhiệt đến thể tích $2\\,\\text{L}$ thì áp suất mới là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$4\\,\\text{atm}$"
+              },
+              {
+                "id": "b",
+                "text": "$1\\,\\text{atm}$"
+              },
+              {
+                "id": "c",
+                "text": "$2\\,\\text{atm}$"
+              },
+              {
+                "id": "d",
+                "text": "$8\\,\\text{atm}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$p_2 = \\frac{p_1 V_1}{V_2} = \\frac{2 \\cdot 4}{2} = 4\\,\\text{atm}$."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nung nóng đẳng áp một lượng khí từ $300\\,\\text{K}$ lên $600\\,\\text{K}$ thì thể tích của nó sẽ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tăng gấp đôi"
+              },
+              {
+                "id": "b",
+                "text": "Giảm một nửa"
+              },
+              {
+                "id": "c",
+                "text": "Không đổi"
+              },
+              {
+                "id": "d",
+                "text": "Tăng gấp 4"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Theo định luật Charles: $V \\propto T$, nhiệt độ tuyệt đối tăng 2 lần nên thể tích tăng 2 lần."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Động năng tịnh tiến trung bình của phân tử khí lí tưởng phụ thuộc trực tiếp vào:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nhiệt độ tuyệt đối $T$"
+              },
+              {
+                "id": "b",
+                "text": "Thể tích bình chứa"
+              },
+              {
+                "id": "c",
+                "text": "Khối lượng riêng của bình"
+              },
+              {
+                "id": "d",
+                "text": "Hình dạng bình chứa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$\\bar{W}_d = \\frac{3}{2}kT$."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nếu tăng nhiệt độ tuyệt đối của một khối khí lí tưởng trong bình kín (đẳng tích) lên 2 lần thì áp suất khí:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tăng 2 lần"
+              },
+              {
+                "id": "b",
+                "text": "Giảm 2 lần"
+              },
+              {
+                "id": "c",
+                "text": "Tăng 4 lần"
+              },
+              {
+                "id": "d",
+                "text": "Không đổi"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đẳng tích: $p/T = \\text{const} \\Rightarrow p$ tăng 2 lần."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hằng số khí lí tưởng $R$ có giá trị xấp xỉ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$8,31\\,\\text{J/(mol}\\cdot\\text{K)}$"
+              },
+              {
+                "id": "b",
+                "text": "$9,8\\,\\text{m/s}^2$"
+              },
+              {
+                "id": "c",
+                "text": "$6,02\\cdot 10^{23}$"
+              },
+              {
+                "id": "d",
+                "text": "$3\\cdot 10^8\\,\\text{m/s}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$R \\approx 8,31\\,\\text{J/(mol}\\cdot\\text{K)}$."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đồ thị biểu diễn quá trình đẳng nhiệt trong hệ tọa độ $(p, V)$ có dạng là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Một nhánh đường hypebol"
+              },
+              {
+                "id": "b",
+                "text": "Đường thẳng đi qua gốc tọa độ"
+              },
+              {
+                "id": "c",
+                "text": "Đường thẳng song song trục $p$"
+              },
+              {
+                "id": "d",
+                "text": "Đường tròn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$p = \\text{const}/V$ là nhánh hypebol."
+          }
+        },
+        {
+          "nodeKey": "ly_nhiet",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Các phân tử trong chất khí lí tưởng được coi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chất điểm chỉ tương tác khi va chạm"
+              },
+              {
+                "id": "b",
+                "text": "Các quả cầu lớn đứng yên"
+              },
+              {
+                "id": "c",
+                "text": "Luôn hút nhau rất mạnh"
+              },
+              {
+                "id": "d",
+                "text": "Xếp thành mạng tinh thể"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đó là giả thuyết cơ bản của mô hình khí lí tưởng."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Dòng điện xoay chiều có giá trị hiệu dụng $I = 2\\,\\text{A}$ thì cường độ cực đại $I_0$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$2\\sqrt{2}\\,\\text{A}$"
+              },
+              {
+                "id": "b",
+                "text": "$2\\,\\text{A}$"
+              },
+              {
+                "id": "c",
+                "text": "$4\\,\\text{A}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\sqrt{2}\\,\\text{A}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$I_0 = I\\sqrt{2} = 2\\sqrt{2}\\,\\text{A}$."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một khối khí có $p_1 = 1\\,\\text{atm}, V_1 = 6\\,\\text{L}$. Nén đẳng nhiệt xuống $V_2 = 2\\,\\text{L}$ thì áp suất $p_2$ bằng {{b1}} atm.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "3"
+              ]
+            },
+            "explanation": "$p_2 = (1 \\cdot 6) / 2 = 3\\,\\text{atm}$."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đổi nhiệt độ $127^{\\circ}\\text{C}$ sang Kelvin (lấy $T = t + 273$) được {{b1}} K.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "400"
+              ]
+            },
+            "explanation": "$T = 127 + 273 = 400\\,\\text{K}$."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các bước giải bài tập phương trình trạng thái khí lí tưởng:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Xác định trạng thái 1 $(p_1, V_1, T_1)$ và trạng thái 2 $(p_2, V_2, T_2)$"
+              },
+              {
+                "id": "s2",
+                "text": "Đổi toàn bộ nhiệt độ sang Kelvin (K)"
+              },
+              {
+                "id": "s3",
+                "text": "Áp dụng $\\frac{p_1 V_1}{T_1} = \\frac{p_2 V_2}{T_2}$"
+              },
+              {
+                "id": "s4",
+                "text": "Giải phương trình và kiểm tra đơn vị"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "Luôn đổi nhiệt độ sang Kelvin trước khi thay số."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Vật lí (Đề số 03 - Từ trường & Cảm ứng điện từ)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "ly_tutuong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công thức tính lực từ tác dụng lên đoạn dây dẫn dài $l$ mang dòng điện $I$ đặt trong từ trường đều $B$ hợp góc $\\alpha$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$F = BIl\\sin\\alpha$"
+              },
+              {
+                "id": "b",
+                "text": "$F = BIl\\cos\\alpha$"
+              },
+              {
+                "id": "c",
+                "text": "$F = BI/l$"
+              },
+              {
+                "id": "d",
+                "text": "$F = BIl\\tan\\alpha$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Lực từ cực đại khi dây vuông góc với đường sức từ ($\\alpha = 90^{\\circ}$)."
+          }
+        },
+        {
+          "nodeKey": "ly_tutuong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một đoạn dây dài $0,5\\,\\text{m}$ mang dòng điện $2\\,\\text{A}$ đặt vuông góc với từ trường đều $B = 0,4\\,\\text{T}$. Lực từ tác dụng lên dây bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$0,4\\,\\text{N}$"
+              },
+              {
+                "id": "b",
+                "text": "$0,8\\,\\text{N}$"
+              },
+              {
+                "id": "c",
+                "text": "$0,2\\,\\text{N}$"
+              },
+              {
+                "id": "d",
+                "text": "$4\\,\\text{N}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$F = 0,4 \\cdot 2 \\cdot 0,5 \\cdot \\sin 90^{\\circ} = 0,4\\,\\text{N}$."
+          }
+        },
+        {
+          "nodeKey": "ly_tutuong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Để xác định chiều lực từ tác dụng lên đoạn dây mang dòng điện, ta dùng quy tắc nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Quy tắc bàn tay trái"
+              },
+              {
+                "id": "b",
+                "text": "Quy tắc bàn tay phải"
+              },
+              {
+                "id": "c",
+                "text": "Quy tắc tam giác"
+              },
+              {
+                "id": "d",
+                "text": "Quy tắc hình bình hành"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bàn tay trái xác định lực từ; nắm tay phải xác định chiều đường sức từ."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đơn vị của từ thông $\\Phi$ trong hệ SI là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Weber (Wb)"
+              },
+              {
+                "id": "b",
+                "text": "Tesla (T)"
+              },
+              {
+                "id": "c",
+                "text": "Ampe (A)"
+              },
+              {
+                "id": "d",
+                "text": "Ohm ($\\Omega$)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$1\\,\\text{Wb} = 1\\,\\text{T}\\cdot\\text{m}^2$."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Từ thông qua một khung dây phẳng biến thiên đều một lượng $0,6\\,\\text{Wb}$ trong thời gian $0,2\\,\\text{s}$. Độ lớn suất điện động cảm ứng xuất hiện trong khung bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$3\\,\\text{V}$"
+              },
+              {
+                "id": "b",
+                "text": "$0,12\\,\\text{V}$"
+              },
+              {
+                "id": "c",
+                "text": "$1,2\\,\\text{V}$"
+              },
+              {
+                "id": "d",
+                "text": "$6\\,\\text{V}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$|e_c| = \\frac{|\\Delta\\Phi|}{\\Delta t} = \\frac{0,6}{0,2} = 3\\,\\text{V}$."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiện tượng cảm ứng điện từ xảy ra trong mạch kín khi nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Từ thông qua mạch kín biến thiên theo thời gian"
+              },
+              {
+                "id": "b",
+                "text": "Mạch nằm yên trong từ trường đều"
+              },
+              {
+                "id": "c",
+                "text": "Mạch không có dây dẫn"
+              },
+              {
+                "id": "d",
+                "text": "Dòng điện không đổi"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Điều kiện cần và đủ là $\\Delta\\Phi \\neq 0$."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mạng điện dân dụng ở Việt Nam có điện áp hiệu dụng $220\\,\\text{V}$. Giá trị cực đại của điện áp này xấp xỉ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$311\\,\\text{V}$"
+              },
+              {
+                "id": "b",
+                "text": "$220\\,\\text{V}$"
+              },
+              {
+                "id": "c",
+                "text": "$155\\,\\text{V}$"
+              },
+              {
+                "id": "d",
+                "text": "$440\\,\\text{V}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$U_0 = U\\sqrt{2} = 220\\sqrt{2} \\approx 311\\,\\text{V}$."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguyên tắc hoạt động của máy phát điện xoay chiều dựa trên hiện tượng nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cảm ứng điện từ"
+              },
+              {
+                "id": "b",
+                "text": "Phóng xạ"
+              },
+              {
+                "id": "c",
+                "text": "Nhiệt điện"
+              },
+              {
+                "id": "d",
+                "text": "Quang điện ngoài"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khung dây quay trong từ trường làm từ thông biến thiên sinh ra suất điện động xoay chiều."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sóng điện từ là sóng gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sóng ngang, truyền được trong chân không"
+              },
+              {
+                "id": "b",
+                "text": "Sóng dọc, không truyền trong chân không"
+              },
+              {
+                "id": "c",
+                "text": "Sóng cơ học"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ truyền trong chất rắn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Điện trường và từ trường luôn vuông góc với nhau và vuông góc với phương truyền sóng."
+          }
+        },
+        {
+          "nodeKey": "ly_tutuong",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Dây dài $1\\,\\text{m}$ mang dòng $3\\,\\text{A}$ vuông góc với từ trường $B = 0,5\\,\\text{T}$. Lực từ tác dụng là {{b1}} N (dùng dấu chấm).",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1.5",
+                "1,5"
+              ]
+            },
+            "explanation": "$F = 0,5 \\cdot 3 \\cdot 1 = 1,5\\,\\text{N}$."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mạch điện xoay chiều có $U_0 = 100\\sqrt{2}\\,\\text{V}$ thì điện áp hiệu dụng $U$ bằng {{b1}} V.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "100"
+              ]
+            },
+            "explanation": "$U = U_0 / \\sqrt{2} = 100\\,\\text{V}$."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép đại lượng với đơn vị SI tương ứng:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Cảm ứng từ $B$"
+              },
+              {
+                "id": "l2",
+                "text": "Từ thông $\\Phi$"
+              },
+              {
+                "id": "l3",
+                "text": "Suất điện động cảm ứng $e_c$"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Volt (V)"
+              },
+              {
+                "id": "r2",
+                "text": "Tesla (T)"
+              },
+              {
+                "id": "r3",
+                "text": "Weber (Wb)"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Cần nắm chắc đơn vị chuẩn trong chương Từ trường."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Vật lí (Đề số 04 - Vật lí hạt nhân)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đại lượng nào đặc trưng cho mức độ bền vững của một hạt nhân?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Năng lượng liên kết riêng"
+              },
+              {
+                "id": "b",
+                "text": "Số khối $A$"
+              },
+              {
+                "id": "c",
+                "text": "Số proton $Z$"
+              },
+              {
+                "id": "d",
+                "text": "Khối lượng nghỉ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hạt nhân có $W_{\\text{lkr}} = W_{\\text{lk}}/A$ càng lớn thì càng bền vững."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong phản ứng hạt nhân, đại lượng nào sau đây KHÔNG được bảo toàn?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Khối lượng nghỉ"
+              },
+              {
+                "id": "b",
+                "text": "Số nucleon (số khối $A$)"
+              },
+              {
+                "id": "c",
+                "text": "Điện tích (nguyên tử số $Z$)"
+              },
+              {
+                "id": "d",
+                "text": "Động lượng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tổng khối lượng nghỉ trước và sau phản ứng có thể thay đổi tương ứng với năng lượng tỏa/thu."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một chất phóng xạ có chu kì bán rã $T = 10$ ngày. Sau $20$ ngày, số hạt nhân phóng xạ còn lại bằng bao nhiêu phần ban đầu?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\frac{1}{4}$"
+              },
+              {
+                "id": "b",
+                "text": "$\\frac{1}{2}$"
+              },
+              {
+                "id": "c",
+                "text": "$\\frac{1}{8}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\frac{3}{4}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$N = N_0 \\cdot 2^{-20/10} = N_0 / 4$."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Bản chất của tia phóng xạ $\\alpha$ là dòng các hạt nhân nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "$^{4}_{2}\\text{He}$"
+              },
+              {
+                "id": "b",
+                "text": "Electron"
+              },
+              {
+                "id": "c",
+                "text": "Positron"
+              },
+              {
+                "id": "d",
+                "text": "Photon năng lượng cao"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tia $\\alpha$ là dòng hạt nhân Helium mang điện tích $+2e$."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tia phóng xạ nào KHÔNG bị lệch trong điện trường và từ trường?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tia $\\gamma$"
+              },
+              {
+                "id": "b",
+                "text": "Tia $\\alpha$"
+              },
+              {
+                "id": "c",
+                "text": "Tia $\\beta^-$"
+              },
+              {
+                "id": "d",
+                "text": "Tia $\\beta^+$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tia $\\gamma$ là sóng điện từ không mang điện tích."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hệ thức giữa hằng số phóng xạ $\\lambda$ và chu kì bán rã $T$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$\\lambda = \\frac{\\ln 2}{T}$"
+              },
+              {
+                "id": "b",
+                "text": "$\\lambda = T \\cdot \\ln 2$"
+              },
+              {
+                "id": "c",
+                "text": "$\\lambda = \\frac{1}{T}$"
+              },
+              {
+                "id": "d",
+                "text": "$\\lambda = 2T$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Từ $e^{-\\lambda T} = 1/2 \\Rightarrow \\lambda = \\ln 2 / T$."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phản ứng nhiệt hạch là phản ứng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Kết hợp hai hạt nhân nhẹ thành hạt nhân nặng hơn ở nhiệt độ rất cao"
+              },
+              {
+                "id": "b",
+                "text": "Phá vỡ hạt nhân nặng thành các hạt nhân trung bình"
+              },
+              {
+                "id": "c",
+                "text": "Phát ra tia hồng ngoại"
+              },
+              {
+                "id": "d",
+                "text": "Hóa học thông thường"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nguồn năng lượng của Mặt Trời đến từ phản ứng nhiệt hạch."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Biết độ hụt khối của một hạt nhân là $\\Delta m = 0,02\\,\\text{u}$ ($1\\,\\text{u}c^2 = 931,5\\,\\text{MeV}$). Năng lượng liên kết của nó là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$18,63\\,\\text{MeV}$"
+              },
+              {
+                "id": "b",
+                "text": "$9,315\\,\\text{MeV}$"
+              },
+              {
+                "id": "c",
+                "text": "$37,26\\,\\text{MeV}$"
+              },
+              {
+                "id": "d",
+                "text": "$1,863\\,\\text{MeV}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$W_{\\text{lk}} = 0,02 \\cdot 931,5 = 18,63\\,\\text{MeV}$."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Số proton trong hạt nhân $^{235}_{92}\\text{U}$ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$92$"
+              },
+              {
+                "id": "b",
+                "text": "$143$"
+              },
+              {
+                "id": "c",
+                "text": "$235$"
+              },
+              {
+                "id": "d",
+                "text": "$327$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chỉ số dưới $Z = 92$ chính là số proton."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hạt nhân $^{238}_{92}\\text{U}$ có số neutron bằng {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "146"
+              ]
+            },
+            "explanation": "$N = 238 - 92 = 146$."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sau $3$ chu kì bán rã, tỉ lệ phần trăm chất phóng xạ ban đầu còn lại là {{b1}} %.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "12.5",
+                "12,5"
+              ]
+            },
+            "explanation": "$1/2^3 = 1/8 = 12,5\\%$."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các tia phóng xạ theo khả năng đâm xuyên tăng dần:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Tia $\\alpha$"
+              },
+              {
+                "id": "s2",
+                "text": "Tia $\\beta$"
+              },
+              {
+                "id": "s3",
+                "text": "Tia $\\gamma$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "explanation": "Tia alpha bị chặn bởi tờ giấy; tia gamma xuyên qua nhiều cm chì."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Vật lí (Đề số 05 - Tổng hợp GDPT 2018)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "ly_nhiet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nước được dùng làm chất làm mát trong động cơ ô tô chủ yếu vì nước có:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nhiệt dung riêng rất lớn"
+              },
+              {
+                "id": "b",
+                "text": "Khối lượng riêng nhỏ"
+              },
+              {
+                "id": "c",
+                "text": "Nhiệt độ sôi thấp"
+              },
+              {
+                "id": "d",
+                "text": "Màu trong suốt"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhiệt dung riêng lớn giúp nước hấp thụ lượng nhiệt lớn mà nhiệt độ tăng chậm."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Áp suất khí tác dụng lên thành bình gây ra do:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Va chạm liên tục của các phân tử khí lên thành bình"
+              },
+              {
+                "id": "b",
+                "text": "Trọng lượng của bình"
+              },
+              {
+                "id": "c",
+                "text": "Lực từ của Trái Đất"
+              },
+              {
+                "id": "d",
+                "text": "Ánh sáng chiếu vào bình"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mô hình động học phân tử khí lí tưởng."
+          }
+        },
+        {
+          "nodeKey": "ly_tutuong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Từ trường không tác dụng lực lên:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Điện tích đứng yên"
+              },
+              {
+                "id": "b",
+                "text": "Điện tích chuyển động cắt đường sức"
+              },
+              {
+                "id": "c",
+                "text": "Dây dẫn mang dòng điện"
+              },
+              {
+                "id": "d",
+                "text": "Kim nam châm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Lực Lorentz $f = |q|vB\\sin\\alpha = 0$ khi $v = 0$."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Để giảm hao phí điện năng khi truyền tải đi xa, người ta thường:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tăng điện áp truyền tải lên cao"
+              },
+              {
+                "id": "b",
+                "text": "Giảm điện áp xuống thấp"
+              },
+              {
+                "id": "c",
+                "text": "Tăng điện trở dây dẫn"
+              },
+              {
+                "id": "d",
+                "text": "Dùng dây dẫn rất nhỏ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Công suất hao phí $\\Delta P = \\frac{P^2 R}{U^2}$ tỉ lệ nghịch với bình phương điện áp."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Các hạt nhân bền vững nhất trong tự nhiên có số khối $A$ nằm khoảng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$50$ đến $70$"
+              },
+              {
+                "id": "b",
+                "text": "$1$ đến $4$"
+              },
+              {
+                "id": "c",
+                "text": "$200$ đến $240$"
+              },
+              {
+                "id": "d",
+                "text": "$10$ đến $20$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Sắt ($^{56}\\text{Fe}$) và các hạt nhân trung bình có năng lượng liên kết riêng lớn nhất."
+          }
+        },
+        {
+          "nodeKey": "ly_nhietdung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nhiệt lượng cần thiết để $1\\,\\text{kg}$ nước ở $100^{\\circ}\\text{C}$ hóa hơi hoàn toàn gọi là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nhiệt hóa hơi riêng"
+              },
+              {
+                "id": "b",
+                "text": "Nhiệt nóng chảy riêng"
+              },
+              {
+                "id": "c",
+                "text": "Nhiệt dung riêng"
+              },
+              {
+                "id": "d",
+                "text": "Nội năng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Định nghĩa chuẩn của nhiệt hóa hơi riêng $L$."
+          }
+        },
+        {
+          "nodeKey": "ly_khi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong y tế, bình oxy nén thể tích không đổi khi đặt nơi nắng nóng sẽ có nguy cơ nổ vì:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nhiệt độ tăng làm áp suất khí tăng mạnh"
+              },
+              {
+                "id": "b",
+                "text": "Thể tích bình tự giảm"
+              },
+              {
+                "id": "c",
+                "text": "Oxy hóa lỏng ngay"
+              },
+              {
+                "id": "d",
+                "text": "Từ trường tăng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Theo quá trình đẳng tích, $p$ tỉ lệ thuận với $T$."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Biểu thức dòng điện xoay chiều $i = 4\\cos(100\\pi t)\\,\\text{A}$ có tần số $f$ bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$50\\,\\text{Hz}$"
+              },
+              {
+                "id": "b",
+                "text": "$100\\,\\text{Hz}$"
+              },
+              {
+                "id": "c",
+                "text": "$25\\,\\text{Hz}$"
+              },
+              {
+                "id": "d",
+                "text": "$100\\pi\\,\\text{Hz}$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$f = \\omega / (2\\pi) = 100\\pi / (2\\pi) = 50\\,\\text{Hz}$."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đồng vị là những nguyên tử có cùng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Số proton $Z$ nhưng khác số neutron $N$"
+              },
+              {
+                "id": "b",
+                "text": "Số neutron nhưng khác số proton"
+              },
+              {
+                "id": "c",
+                "text": "Số khối nhưng khác điện tích"
+              },
+              {
+                "id": "d",
+                "text": "Khối lượng nguyên tử"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cùng vị trí trong bảng tuần hoàn (cùng $Z$)."
+          }
+        },
+        {
+          "nodeKey": "ly_camung",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Từ thông qua 1 vòng dây giảm từ $0,8\\,\\text{Wb}$ về $0,2\\,\\text{Wb}$ trong $0,3\\,\\text{s}$. Độ lớn suất điện động cảm ứng là {{b1}} V.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "2"
+              ]
+            },
+            "explanation": "$|e_c| = |0,2 - 0,8|/0,3 = 2\\,\\text{V}$."
+          }
+        },
+        {
+          "nodeKey": "ly_hatnhan",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nếu $1\\,\\text{kg}$ chất phóng xạ có chu kì $T = 5$ năm thì sau $10$ năm còn lại {{b1}} kg (dùng dấu chấm).",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "0.25",
+                "0,25"
+              ]
+            },
+            "explanation": "$m = 1 \\cdot 2^{-10/5} = 0,25\\,\\text{kg}$."
+          }
+        },
+        {
+          "nodeKey": "ly_tutuong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đường sức từ của nam châm thẳng có chiều bên ngoài nam châm đi từ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cực Bắc (N) sang cực Nam (S)"
+              },
+              {
+                "id": "b",
+                "text": "Cực Nam (S) sang cực Bắc (N)"
+              },
+              {
+                "id": "c",
+                "text": "Ngẫu nhiên"
+              },
+              {
+                "id": "d",
+                "text": "Từ giữa ra hai bên"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Quy ước kinh điển: 'vào Nam ra Bắc'."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16,9 +16,27 @@ const SUBJECT_THEMES: readonly { match: string[]; theme: SubjectTheme }[] = [
     },
   },
   {
-    match: ['vật lý', 'vat ly', 'vatly', 'lý'],
+    match: ['ngữ văn', 'ngu van', 'nguvan'],
     theme: {
-      shortLabel: 'Vật lý',
+      shortLabel: 'Ngữ văn',
+      topBorder: 'border-t-rose-500',
+      pill: 'border-rose-200 bg-rose-50 text-rose-700',
+      dot: '#f43f5e',
+    },
+  },
+  {
+    match: ['tiếng anh', 'tieng anh', 'anh'],
+    theme: {
+      shortLabel: 'Tiếng Anh',
+      topBorder: 'border-t-amber-500',
+      pill: 'border-amber-200 bg-amber-50 text-amber-700',
+      dot: '#f59e0b',
+    },
+  },
+  {
+    match: ['vật lý', 'vật lí', 'vat ly', 'vatly'],
+    theme: {
+      shortLabel: 'Vật lí',
       topBorder: 'border-t-violet-500',
       pill: 'border-violet-200 bg-violet-50 text-violet-700',
       dot: '#8b5cf6',
@@ -34,12 +52,39 @@ const SUBJECT_THEMES: readonly { match: string[]; theme: SubjectTheme }[] = [
     },
   },
   {
-    match: ['tiếng anh', 'tieng anh', 'anh'],
+    match: ['sinh học', 'sinh hoc', 'sinh'],
     theme: {
-      shortLabel: 'Tiếng Anh',
-      topBorder: 'border-t-amber-500',
-      pill: 'border-amber-200 bg-amber-50 text-amber-700',
-      dot: '#f59e0b',
+      shortLabel: 'Sinh học',
+      topBorder: 'border-t-green-600',
+      pill: 'border-green-200 bg-green-50 text-green-700',
+      dot: '#16a34a',
+    },
+  },
+  {
+    match: ['lịch sử', 'lich su', 'lichsu'],
+    theme: {
+      shortLabel: 'Lịch sử',
+      topBorder: 'border-t-orange-500',
+      pill: 'border-orange-200 bg-orange-50 text-orange-700',
+      dot: '#f97316',
+    },
+  },
+  {
+    match: ['địa lí', 'địa lý', 'dia li', 'diali'],
+    theme: {
+      shortLabel: 'Địa lí',
+      topBorder: 'border-t-sky-500',
+      pill: 'border-sky-200 bg-sky-50 text-sky-700',
+      dot: '#0ea5e9',
+    },
+  },
+  {
+    match: ['gdkt', 'pháp luật', 'phap luat', 'gdktpl'],
+    theme: {
+      shortLabel: 'GDKT & Pháp luật',
+      topBorder: 'border-t-pink-500',
+      pill: 'border-pink-200 bg-pink-50 text-pink-700',
+      dot: '#ec4899',
     },
   },
 ];

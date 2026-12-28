@@ -1,0 +1,2241 @@
+{
+  "subject": {
+    "code": "GDKTPL",
+    "name": "GDKT & Pháp luật THPT",
+    "description": "Tăng trưởng & Phát triển kinh tế, Hội nhập KTQT, Bảo hiểm & An sinh xã hội, Lập kế hoạch kinh doanh, Quyền công dân & Pháp luật quốc tế.",
+    "teacherUsername": "teacher1"
+  },
+  "nodes": [
+    {
+      "key": "pl_tangtruong",
+      "name": "Tăng trưởng & Phát triển kinh tế",
+      "description": "GDP, GNI, GDP/người, HDI và mục tiêu phát triển bền vững."
+    },
+    {
+      "key": "pl_hoinhap",
+      "name": "Hội nhập Kinh tế Quốc tế",
+      "description": "Song phương, khu vực, toàn cầu và các hiệp định thương mại tự do."
+    },
+    {
+      "key": "pl_baohiem",
+      "name": "Bảo hiểm & An sinh xã hội",
+      "description": "BHXH, BHYT, BHTN, bảo hiểm thương mại và chính sách trợ giúp xã hội."
+    },
+    {
+      "key": "pl_kehoach",
+      "name": "Kế hoạch kinh doanh & Trách nhiệm XH",
+      "description": "Quy trình lập kế hoạch kinh doanh và trách nhiệm xã hội doanh nghiệp."
+    },
+    {
+      "key": "pl_quyen",
+      "name": "Quyền & Nghĩa vụ công dân",
+      "description": "Quyền sở hữu, kinh doanh, nộp thuế, học tập, bảo vệ môi trường."
+    },
+    {
+      "key": "pl_quocte",
+      "name": "Pháp luật Quốc tế",
+      "description": "Nguyên tắc cơ bản của Hiến chương LHQ và điều ước quốc tế."
+    }
+  ],
+  "prerequisites": [
+    {
+      "from": "pl_tangtruong",
+      "to": "pl_hoinhap"
+    },
+    {
+      "from": "pl_tangtruong",
+      "to": "pl_baohiem"
+    },
+    {
+      "from": "pl_hoinhap",
+      "to": "pl_kehoach"
+    },
+    {
+      "from": "pl_baohiem",
+      "to": "pl_quyen"
+    },
+    {
+      "from": "pl_kehoach",
+      "to": "pl_quyen"
+    },
+    {
+      "from": "pl_quyen",
+      "to": "pl_quocte"
+    }
+  ],
+  "course": {
+    "title": "GDKT & Pháp luật 12 — Kinh tế thị trường & Công dân số",
+    "description": "Nắm chắc kiến thức kinh tế vĩ mô, tình huống pháp luật thực tế và luyện 5 đề thi thử chuẩn GDPT 2018."
+  },
+  "chapters": [
+    {
+      "title": "Chương 1: Tăng trưởng, Phát triển & Hội nhập KTQT",
+      "lessons": [
+        {
+          "title": "Bài 1.1: Chỉ tiêu Tăng trưởng & Phát triển kinh tế",
+          "nodeKey": "pl_tangtruong",
+          "materials": [
+            {
+              "type": "PDF",
+              "title": "Sổ tay Trọng tâm GDKT & Pháp luật 12 (PDF)",
+              "fileUrl": "/uploads/materials/gdktpl_12_chuyen_de.pdf",
+              "totalSlides": 14,
+              "textContent": "Tổng hợp Kinh tế vĩ mô, Bảo hiểm, An sinh xã hội và Pháp luật."
+            },
+            {
+              "type": "DOCUMENT",
+              "title": "Phân biệt GDP, GNI và HDI",
+              "textContent": "- **GDP:** Tổng sản phẩm sản xuất *trong lãnh thổ* một quốc gia.\n- **GNI:** Tổng thu nhập do *công dân* quốc gia tạo ra (kể cả ở nước ngoài).\n- **HDI:** Chỉ số phát triển con người (tuổi thọ, học vấn, thu nhập)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.2: Các cấp độ Hội nhập Kinh tế Quốc tế",
+          "nodeKey": "pl_hoinhap",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "3 hình thức hội nhập",
+              "textContent": "Song phương (2 nước), Khu vực (ASEAN, RCEP, CPTPP), Toàn cầu (WTO)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.3: Tác động của hội nhập đến doanh nghiệp",
+          "nodeKey": "pl_hoinhap",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Cơ hội và thách thức",
+              "textContent": "Mở rộng thị trường xuất khẩu, tiếp cận công nghệ mới nhưng phải cạnh tranh gay gắt về chất lượng và tiêu chuẩn xanh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2: Bảo hiểm & An sinh xã hội",
+      "lessons": [
+        {
+          "title": "Bài 2.1: Các loại hình Bảo hiểm ở Việt Nam",
+          "nodeKey": "pl_baohiem",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "4 loại hình bảo hiểm chính",
+              "textContent": "1. Bảo hiểm xã hội (BHXH)\n2. Bảo hiểm y tế (BHYT)\n3. Bảo hiểm thất nghiệp (BHTN)\n4. Bảo hiểm thương mại (tự nguyện, mục tiêu sinh lời)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.2: Vai trò của An sinh xã hội",
+          "nodeKey": "pl_baohiem",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Lưới an toàn cho người dân",
+              "textContent": "Giảm nghèo bền vững, hỗ trợ người yếu thế, đảm bảo dịch vụ xã hội cơ bản (y tế, giáo dục, nước sạch)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.3: Trách nhiệm công dân khi tham gia bảo hiểm",
+          "nodeKey": "pl_baohiem",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Tuân thủ nghĩa vụ đóng – hưởng",
+              "textContent": "Đóng bảo hiểm đầy đủ, trung thực khi kê khai, không trục lợi quỹ bảo hiểm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3: Lập kế hoạch kinh doanh & Trách nhiệm xã hội",
+      "lessons": [
+        {
+          "title": "Bài 3.1: Quy trình lập kế hoạch kinh doanh",
+          "nodeKey": "pl_kehoach",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Các bước cơ bản",
+              "textContent": "Xác định ý tưởng $\\rightarrow$ Phân tích thị trường $\\rightarrow$ Lập kế hoạch tài chính, nhân sự, marketing $\\rightarrow$ Đánh giá rủi ro và thực hiện."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.2: Trách nhiệm xã hội của doanh nghiệp (CSR)",
+          "nodeKey": "pl_kehoach",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "4 khía cạnh CSR",
+              "textContent": "Kinh tế (lợi nhuận hợp pháp), Pháp lí (nộp thuế, tuân thủ luật), Đạo đức (chất lượng sản phẩm), Nhân văn/Từ thiện."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.3: Quản lí tài chính cá nhân & hộ gia đình",
+          "nodeKey": "pl_kehoach",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Nguyên tắc chi tiêu thông minh",
+              "textContent": "Cân đối giữa thiết yếu – tiết kiệm/dự phòng – đầu tư học tập và giải trí."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 4: Quyền công dân & Pháp luật Quốc tế",
+      "lessons": [
+        {
+          "title": "Bài 4.1: Quyền kinh doanh, nộp thuế & sở hữu tài sản",
+          "nodeKey": "pl_quyen",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Công dân bình đẳng trong kinh doanh",
+              "textContent": "Mọi người có quyền tự do kinh doanh những ngành nghề pháp luật không cấm và có nghĩa vụ nộp thuế đúng quy định."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.2: Quyền học tập, bảo vệ sức khỏe & môi trường",
+          "nodeKey": "pl_quyen",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Quyền và nghĩa vụ gắn liền",
+              "textContent": "Hưởng quyền đi đôi với thực hiện nghĩa vụ tôn trọng di sản, giữ gìn môi trường xanh – sạch – đẹp."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.3: Nguyên tắc cơ bản của Pháp luật Quốc tế",
+          "nodeKey": "pl_quocte",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Nguyên tắc Hiến chương LHQ",
+              "textContent": "Bình đẳng chủ quyền, không dùng vũ lực, giải quyết tranh chấp bằng biện pháp hòa bình, không can thiệp công việc nội bộ."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — GDKT & PL (Đề số 01 - Kinh tế vĩ mô)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "pl_tangtruong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chỉ tiêu nào phản ánh tổng giá trị hàng hóa và dịch vụ cuối cùng sản xuất **trong lãnh thổ** một nước trong một năm?",
+            "options": [
+              {
+                "id": "a",
+                "text": "GDP (Tổng sản phẩm quốc nội)"
+              },
+              {
+                "id": "b",
+                "text": "HDI"
+              },
+              {
+                "id": "c",
+                "text": "BHTN"
+              },
+              {
+                "id": "d",
+                "text": "CPI"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "GDP tính theo phạm vi lãnh thổ địa lí."
+          }
+        },
+        {
+          "nodeKey": "pl_tangtruong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phát triển kinh tế khác với tăng trưởng kinh tế ở chỗ nó còn bao hàm cả:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chuyển dịch cơ cấu hợp lí và tiến bộ xã hội"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ tăng số tiền in ra"
+              },
+              {
+                "id": "c",
+                "text": "Giảm hoàn toàn giáo dục"
+              },
+              {
+                "id": "d",
+                "text": "Tăng ô nhiễm môi trường"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phát triển kinh tế gắn tăng trưởng với công bằng và chất lượng cuộc sống."
+          }
+        },
+        {
+          "nodeKey": "pl_tangtruong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chỉ số HDI (Chỉ số phát triển con người) được tổng hợp dựa trên 3 tiêu chí nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sức khỏe (tuổi thọ), Giáo dục (học vấn) và Thu nhập"
+              },
+              {
+                "id": "b",
+                "text": "Dân số, diện tích và quân sự"
+              },
+              {
+                "id": "c",
+                "text": "Xuất khẩu, nhập khẩu và thuế"
+              },
+              {
+                "id": "d",
+                "text": "Nông nghiệp, lâm nghiệp và ngư nghiệp"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thước đo toàn diện của Liên hợp quốc (UNDP)."
+          }
+        },
+        {
+          "nodeKey": "pl_hoinhap",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Việc Việt Nam và Nhật Bản kí kết hiệp định thương mại tự do song phương (VJEPA) thuộc cấp độ hội nhập nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hội nhập song phương"
+              },
+              {
+                "id": "b",
+                "text": "Hội nhập toàn cầu"
+              },
+              {
+                "id": "c",
+                "text": "Đóng cửa kinh tế"
+              },
+              {
+                "id": "d",
+                "text": "Bảo hộ tuyệt đối"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Kí kết giữa đúng 2 quốc gia là song phương."
+          }
+        },
+        {
+          "nodeKey": "pl_hoinhap",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tổ chức Thương mại Thế giới (WTO) là biểu hiện của cấp độ hội nhập nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hội nhập toàn cầu"
+              },
+              {
+                "id": "b",
+                "text": "Hội nhập song phương"
+              },
+              {
+                "id": "c",
+                "text": "Kinh tế tự cung tự cấp"
+              },
+              {
+                "id": "d",
+                "text": "Nội địa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bao gồm phần lớn các nền kinh tế trên thế giới."
+          }
+        },
+        {
+          "nodeKey": "pl_tangtruong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hệ số Gini dùng để đo lường vấn đề nào trong nền kinh tế?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mức độ bất bình đẳng trong phân phối thu nhập"
+              },
+              {
+                "id": "b",
+                "text": "Tốc độ tăng dân số"
+              },
+              {
+                "id": "c",
+                "text": "Nhiệt độ trung bình"
+              },
+              {
+                "id": "d",
+                "text": "Tỉ lệ đỗ đại học"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Gini càng gần 0 thì thu nhập càng bình đẳng."
+          }
+        },
+        {
+          "nodeKey": "pl_hoinhap",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một trong những **thách thức** khi Việt Nam hội nhập sâu vào kinh tế quốc tế là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Áp lực cạnh tranh gay gắt với hàng hóa và doanh nghiệp nước ngoài"
+              },
+              {
+                "id": "b",
+                "text": "Mất toàn bộ thị trường xuất khẩu"
+              },
+              {
+                "id": "c",
+                "text": "Không thể nhập công nghệ mới"
+              },
+              {
+                "id": "d",
+                "text": "Giảm giao lưu văn hóa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đòi hỏi doanh nghiệp phải đổi mới sáng tạo và nâng cao chất lượng."
+          }
+        },
+        {
+          "nodeKey": "pl_tangtruong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mục tiêu tăng trưởng xanh nhằm hướng đến điều gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tăng trưởng kinh tế đi đôi với bảo vệ môi trường, giảm phát thải carbon"
+              },
+              {
+                "id": "b",
+                "text": "Đốt thật nhiều than đá"
+              },
+              {
+                "id": "c",
+                "text": "Phá rừng lấy đất"
+              },
+              {
+                "id": "d",
+                "text": "Tăng rác thải nhựa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phù hợp cam kết Net Zero của Việt Nam."
+          }
+        },
+        {
+          "nodeKey": "pl_hoinhap",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiệp định CPTPP và RCEP là các ví dụ về hội nhập kinh tế ở cấp độ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Khu vực"
+              },
+              {
+                "id": "b",
+                "text": "Song phương"
+              },
+              {
+                "id": "c",
+                "text": "Cá nhân"
+              },
+              {
+                "id": "d",
+                "text": "Hộ gia đình"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Gồm nhiều quốc gia trong khu vực châu Á – Thái Bình Dương."
+          }
+        },
+        {
+          "nodeKey": "pl_tangtruong",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tổng thu nhập quốc gia tính theo quyền sở hữu của công dân (cả trong và ngoài nước) viết tắt là {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "GNI",
+                "gni"
+              ]
+            },
+            "explanation": "Gross National Income (GNI)."
+          }
+        },
+        {
+          "nodeKey": "pl_hoinhap",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép mỗi tổ chức/hiệp định với cấp độ hội nhập:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "WTO"
+              },
+              {
+                "id": "l2",
+                "text": "ASEAN / RCEP"
+              },
+              {
+                "id": "l3",
+                "text": "Việt Nam – Hàn Quốc FTA"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Song phương"
+              },
+              {
+                "id": "r2",
+                "text": "Toàn cầu"
+              },
+              {
+                "id": "r3",
+                "text": "Khu vực"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Phân biệt chuẩn xác 3 cấp độ hội nhập."
+          }
+        },
+        {
+          "nodeKey": "pl_tangtruong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi thu nhập bình quân đầu người (GDP/người) tăng ổn định và lạm phát được kiểm soát, đời sống nhân dân thường:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Được cải thiện rõ rệt"
+              },
+              {
+                "id": "b",
+                "text": "Khó khăn hơn"
+              },
+              {
+                "id": "c",
+                "text": "Không thể mua hàng hóa"
+              },
+              {
+                "id": "d",
+                "text": "Mất giá hoàn toàn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phản ánh hiệu quả điều hành kinh tế vĩ mô."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — GDKT & PL (Đề số 02 - Bảo hiểm & An sinh)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Loại hình bảo hiểm nào hỗ trợ người lao động một phần thu nhập khi bị mất việc làm đột ngột?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bảo hiểm thất nghiệp (BHTN)"
+              },
+              {
+                "id": "b",
+                "text": "Bảo hiểm y tế"
+              },
+              {
+                "id": "c",
+                "text": "Bảo hiểm nhân thọ"
+              },
+              {
+                "id": "d",
+                "text": "Bảo hiểm cháy nổ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Giúp ổn định cuộc sống và hỗ trợ học nghề, tìm việc mới."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Loại hình bảo hiểm nào do doanh nghiệp bảo hiểm tổ chức hoạt động **nhằm mục tiêu lợi nhuận**?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bảo hiểm thương mại"
+              },
+              {
+                "id": "b",
+                "text": "Bảo hiểm xã hội bắt buộc"
+              },
+              {
+                "id": "c",
+                "text": "Bảo hiểm y tế"
+              },
+              {
+                "id": "d",
+                "text": "Trợ giúp xã hội"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hoạt động theo cơ chế tự nguyện và hợp đồng thương mại."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi đi khám chữa bệnh tại bệnh viện đúng tuyến, công dân được quỹ nào hỗ trợ chi phí?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bảo hiểm y tế (BHYT)"
+              },
+              {
+                "id": "b",
+                "text": "Bảo hiểm thất nghiệp"
+              },
+              {
+                "id": "c",
+                "text": "Bảo hiểm ô tô"
+              },
+              {
+                "id": "d",
+                "text": "Thuế thu nhập cá nhân"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "BHYT mang tính nhân đạo, chia sẻ rủi ro cộng đồng."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hành vi mượn thẻ BHYT của người khác để đi khám chữa bệnh là hành vi:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Vi phạm pháp luật (trục lợi quỹ bảo hiểm)"
+              },
+              {
+                "id": "b",
+                "text": "Được khuyến khích"
+              },
+              {
+                "id": "c",
+                "text": "Hợp pháp hoàn toàn"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ là lỗi chính tả"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bị xử phạt hành chính theo quy định pháp luật."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hệ thống chính sách bảo vệ người dân trước rủi ro thu nhập, thiên tai, bệnh tật, tuổi già gọi chung là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "An sinh xã hội"
+              },
+              {
+                "id": "b",
+                "text": "Quảng cáo thương mại"
+              },
+              {
+                "id": "c",
+                "text": "Cạnh tranh thị trường"
+              },
+              {
+                "id": "d",
+                "text": "Kế hoạch xuất khẩu"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Gồm 4 nhóm chính sách trụ cột ở Việt Nam."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hộ nghèo, người khuyết tật nặng không có thu nhập được Nhà nước trợ cấp hàng tháng là thuộc chính sách:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Trợ giúp xã hội"
+              },
+              {
+                "id": "b",
+                "text": "Bảo hiểm thương mại"
+              },
+              {
+                "id": "c",
+                "text": "Đầu tư chứng khoán"
+              },
+              {
+                "id": "d",
+                "text": "Thuế tiêu thụ đặc biệt"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đảm bảo không ai bị bỏ lại phía sau."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguyên tắc quan trọng của Bảo hiểm xã hội là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mức hưởng tương xứng với mức đóng và thời gian đóng"
+              },
+              {
+                "id": "b",
+                "text": "Không đóng vẫn hưởng tối đa"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ dành cho người nước ngoài"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ áp dụng 1 ngày"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đảm bảo tính công bằng và bền vững của quỹ BHXH."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Độ tuổi tham gia bảo hiểm y tế học sinh, sinh viên là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bắt buộc theo quy định của Nhà nước"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ dành cho người trên 60 tuổi"
+              },
+              {
+                "id": "c",
+                "text": "Bị cấm"
+              },
+              {
+                "id": "d",
+                "text": "Không có chính sách này"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Được ngân sách Nhà nước hỗ trợ một phần mức đóng."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ý nghĩa lớn nhất của việc người lao động tự do tham gia BHXH tự nguyện là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Có lương hưu ổn định khi về già"
+              },
+              {
+                "id": "b",
+                "text": "Tránh phải đi học"
+              },
+              {
+                "id": "c",
+                "text": "Không cần tiết kiệm"
+              },
+              {
+                "id": "d",
+                "text": "Miễn toàn bộ thuế mãi mãi"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Giảm gánh nặng cho gia đình và xã hội."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Loại hình bảo hiểm chi trả chế độ ốm đau, thai sản, hưu trí viết tắt là {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "BHXH",
+                "bhxh"
+              ]
+            },
+            "explanation": "Bảo hiểm xã hội."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép mỗi loại bảo hiểm với quyền lợi tương ứng:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "BHYT"
+              },
+              {
+                "id": "l2",
+                "text": "BHTN"
+              },
+              {
+                "id": "l3",
+                "text": "BHXH"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Lương hưu và chế độ thai sản"
+              },
+              {
+                "id": "r2",
+                "text": "Hỗ trợ khám chữa bệnh"
+              },
+              {
+                "id": "r3",
+                "text": "Trợ cấp khi mất việc làm"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Phân biệt nhanh 3 loại hình bảo hiểm an sinh."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Doanh nghiệp cố tình trốn đóng BHXH cho người lao động sẽ bị:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Xử lí nghiêm theo quy định pháp luật và truy thu"
+              },
+              {
+                "id": "b",
+                "text": "Khen thưởng"
+              },
+              {
+                "id": "c",
+                "text": "Miễn thuế"
+              },
+              {
+                "id": "d",
+                "text": "Không sao"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Xâm phạm quyền lợi hợp pháp của người lao động."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — GDKT & PL (Đề số 03 - Kế hoạch kinh doanh & CSR)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mục đích chính của việc lập kế hoạch kinh doanh trước khi khởi nghiệp là gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Định hướng mục tiêu, dự trù vốn, nhân sự và giảm thiểu rủi ro"
+              },
+              {
+                "id": "b",
+                "text": "Tốn thêm thời gian"
+              },
+              {
+                "id": "c",
+                "text": "Để không phải nộp thuế"
+              },
+              {
+                "id": "d",
+                "text": "Đảm bảo chắc chắn 100% không bao giờ lỗ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Là kim chỉ nam giúp người kinh doanh chủ động trước biến động thị trường."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một doanh nghiệp xả nước thải chưa qua xử lí ra sông để tiết kiệm chi phí đã vi phạm trách nhiệm xã hội nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Trách nhiệm pháp lí và đạo đức"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ trách nhiệm từ thiện"
+              },
+              {
+                "id": "c",
+                "text": "Không vi phạm gì"
+              },
+              {
+                "id": "d",
+                "text": "Trách nhiệm quảng cáo"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Gây ô nhiễm môi trường và vi phạm Luật Bảo vệ môi trường."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Việc công ty tổ chức hiến máu nhân đạo và trao học bổng cho học sinh nghèo thuộc trách nhiệm xã hội:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nhân văn / Từ thiện"
+              },
+              {
+                "id": "b",
+                "text": "Pháp lí bắt buộc"
+              },
+              {
+                "id": "c",
+                "text": "Trốn thuế"
+              },
+              {
+                "id": "d",
+                "text": "Độc quyền"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thể hiện tinh thần đóng góp tự nguyện cho cộng đồng."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong quản lí tài chính gia đình, khoản **quỹ dự phòng khẩn cấp** dùng để:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đối phó với rủi ro bất ngờ như ốm đau, mất việc"
+              },
+              {
+                "id": "b",
+                "text": "Mua sắm hàng xa xỉ ngay lập tức"
+              },
+              {
+                "id": "c",
+                "text": "Cho vay không kiểm soát"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ để khoe"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Giúp gia đình vững vàng trước biến cố."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Yếu tố nào KHÔNG nên thiếu trong bước phân tích thị trường của kế hoạch kinh doanh?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Khảo sát nhu cầu khách hàng và đối thủ cạnh tranh"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ hỏi ý kiến một người bạn"
+              },
+              {
+                "id": "c",
+                "text": "Bỏ qua giá bán"
+              },
+              {
+                "id": "d",
+                "text": "Không quan tâm chất lượng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hiểu đúng khách hàng là yếu tố sống còn."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hoạt động kinh doanh bền vững đòi hỏi doanh nghiệp phải tuân thủ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nộp thuế đầy đủ, bảo vệ quyền lợi người tiêu dùng và môi trường"
+              },
+              {
+                "id": "b",
+                "text": "Bán hàng giả để tăng lãi"
+              },
+              {
+                "id": "c",
+                "text": "Trả lương thấp hơn mức tối thiểu vùng"
+              },
+              {
+                "id": "d",
+                "text": "Che giấu hạn sử dụng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Xây dựng uy tín thương hiệu dài hạn."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Người tiêu dùng có quyền nào sau đây khi mua phải sản phẩm kém chất lượng, không đúng quảng cáo?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Yêu cầu đổi trả, bồi thường thiệt hại hoặc khiếu nại theo luật"
+              },
+              {
+                "id": "b",
+                "text": "Im lặng chấp nhận"
+              },
+              {
+                "id": "c",
+                "text": "Không có quyền gì"
+              },
+              {
+                "id": "d",
+                "text": "Bị phạt tiền ngược lại"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Được Luật Bảo vệ quyền lợi người tiêu dùng bảo vệ."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thế nào là **lạm phát** trong kinh tế vĩ mô?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sự tăng mức giá chung của hàng hóa và dịch vụ theo thời gian"
+              },
+              {
+                "id": "b",
+                "text": "Giá mọi mặt hàng đều giảm về 0"
+              },
+              {
+                "id": "c",
+                "text": "Đồng tiền luôn tăng giá gấp đôi"
+              },
+              {
+                "id": "d",
+                "text": "Không có người mua hàng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Làm giảm sức mua của đồng tiền."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Kế hoạch tài chính của dự án khởi nghiệp cần tính toán rõ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Doanh thu dự kiến, chi phí cố định, chi phí biến đổi và điểm hòa vốn"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ tên cửa hàng"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ màu sắc logo"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ số điện thoại"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Giúp kiểm soát dòng tiền hiệu quả."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp đúng thứ tự các bước lập kế hoạch kinh doanh:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Xác định định hướng, ý tưởng kinh doanh"
+              },
+              {
+                "id": "s2",
+                "text": "Nghiên cứu, phân tích thị trường mục tiêu"
+              },
+              {
+                "id": "s3",
+                "text": "Xây dựng kế hoạch tài chính, nhân sự, marketing"
+              },
+              {
+                "id": "s4",
+                "text": "Tổ chức thực hiện và đánh giá rủi ro"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "Quy trình logic giúp tối ưu hóa dự án khởi nghiệp."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Doanh nghiệp tạo ra lợi nhuận hợp pháp và công ăn việc làm thể hiện trách nhiệm {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "kinh tế",
+                "Kinh tế"
+              ]
+            },
+            "explanation": "Là trách nhiệm nền tảng đầu tiên trong 4 khía cạnh CSR."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đa dạng hóa nguồn thu nhập hợp pháp giúp cá nhân và gia đình:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Giảm rủi ro phụ thuộc vào một nguồn duy nhất"
+              },
+              {
+                "id": "b",
+                "text": "Dễ bị mất kiểm soát thuế"
+              },
+              {
+                "id": "c",
+                "text": "Không cần làm việc"
+              },
+              {
+                "id": "d",
+                "text": "Tăng chi phí lãng phí"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tăng tính an toàn tài chính dài hạn."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — GDKT & PL (Đề số 04 - Quyền & Nghĩa vụ công dân)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công dân có quyền tự do kinh doanh những ngành nghề nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Những ngành nghề mà pháp luật không cấm"
+              },
+              {
+                "id": "b",
+                "text": "Mọi ngành nghề kể cả ma túy, vũ khí"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ do nhà nước chỉ định"
+              },
+              {
+                "id": "d",
+                "text": "Không được phép kinh doanh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ghi nhận trong Hiến pháp nước CHXHCN Việt Nam 2013."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đi kèm với quyền tự do kinh doanh, mọi doanh nghiệp và hộ kinh doanh có **nghĩa vụ** nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đăng ký kinh doanh và nộp thuế đầy đủ theo quy định"
+              },
+              {
+                "id": "b",
+                "text": "Giấu doanh thu"
+              },
+              {
+                "id": "c",
+                "text": "Tránh kiểm tra vệ sinh"
+              },
+              {
+                "id": "d",
+                "text": "Không trả lương nhân viên"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thuế là nguồn thu chủ yếu của ngân sách quốc gia."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tình huống: Anh A nhặt được một chiếc ví có 10 triệu đồng và giấy tờ tùy thân. Theo pháp luật, anh A nên:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Trả lại cho người mất hoặc giao nộp cơ quan công an gần nhất"
+              },
+              {
+                "id": "b",
+                "text": "Giữ lại tiêu xài cá nhân"
+              },
+              {
+                "id": "c",
+                "text": "Vứt đi"
+              },
+              {
+                "id": "d",
+                "text": "Đem bán giấy tờ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tôn trọng quyền sở hữu tài sản của người khác."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công dân bình đẳng về quyền học tập thể hiện ở việc:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mọi công dân không phân biệt dân tộc, giới tính, tôn giáo đều được học tập phù hợp năng lực"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ con nhà giàu được đi học"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ nam giới được thi đại học"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ học ở thành phố"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chính sách nhân văn bảo đảm cơ hội công bằng."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tình huống: Học sinh tự ý chụp và đăng thông tin cá nhân, bôi nhọ bạn lên mạng xã hội là vi phạm quyền:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bảo vệ danh dự, nhân phẩm và bí mật đời tư cá nhân"
+              },
+              {
+                "id": "b",
+                "text": "Quyền kinh doanh"
+              },
+              {
+                "id": "c",
+                "text": "Quyền nộp thuế"
+              },
+              {
+                "id": "d",
+                "text": "Quyền thừa kế"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Môi trường mạng vẫn chịu sự điều chỉnh của pháp luật."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nghĩa vụ bảo vệ di sản văn hóa đòi hỏi công dân phải:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Giữ gìn, không vẽ bậy hoặc phá hoại các di tích lịch sử"
+              },
+              {
+                "id": "b",
+                "text": "Lấy hiện vật cổ về nhà"
+              },
+              {
+                "id": "c",
+                "text": "Phá bỏ di tích để xây quán"
+              },
+              {
+                "id": "d",
+                "text": "Không cần quan tâm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bảo tồn giá trị lịch sử – văn hóa cho thế hệ sau."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công dân tham gia bảo vệ môi trường bằng hành động thiết thực nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phân loại rác tại nguồn, hạn chế nhựa dùng một lần và tiết kiệm điện nước"
+              },
+              {
+                "id": "b",
+                "text": "Đổ rác bừa bãi ra kênh rạch"
+              },
+              {
+                "id": "c",
+                "text": "Đốt rác nhựa ngoài đường"
+              },
+              {
+                "id": "d",
+                "text": "Săn bắt động vật quý hiếm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mỗi hành động nhỏ góp phần bảo vệ môi trường sống."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hợp đồng mua bán hoặc thuê nhà có giá trị pháp lí tốt nhất khi:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tuân thủ đúng quy định pháp luật về hình thức, nội dung và sự tự nguyện của các bên"
+              },
+              {
+                "id": "b",
+                "text": "Bị ép buộc ký"
+              },
+              {
+                "id": "c",
+                "text": "Chứa nội dung trái pháp luật"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ nói miệng mơ hồ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tránh tranh chấp dân sự về sau."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Người lao động khi bị chấm dứt hợp đồng trái pháp luật có quyền:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Khiếu nại, yêu cầu hòa giải hoặc khởi kiện ra Tòa án"
+              },
+              {
+                "id": "b",
+                "text": "Dùng bạo lực trả đũa"
+              },
+              {
+                "id": "c",
+                "text": "Phá hoại tài sản công ty"
+              },
+              {
+                "id": "d",
+                "text": "Không được pháp luật bảo vệ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Giải quyết tranh chấp bằng con đường pháp lí."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Bình đẳng trước pháp luật nghĩa là mọi công dân đều bình đẳng về quyền, nghĩa vụ và {{b1}} pháp lí.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "trách nhiệm",
+                "Trách nhiệm"
+              ]
+            },
+            "explanation": "Không ai đứng trên pháp luật."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiến pháp là văn bản có hiệu lực pháp lí:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cao nhất trong hệ thống pháp luật Việt Nam"
+              },
+              {
+                "id": "b",
+                "text": "Thấp hơn thông tư"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ áp dụng cho một tỉnh"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ có giá trị 1 năm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mọi văn bản pháp luật khác phải phù hợp với Hiến pháp."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tôn trọng quyền sở hữu trí tuệ thể hiện qua hành động:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Không sao chép lậu phần mềm, sách, nhạc có bản quyền"
+              },
+              {
+                "id": "b",
+                "text": "Tải phim lậu bán kiếm tiền"
+              },
+              {
+                "id": "c",
+                "text": "Nhái thương hiệu nổi tiếng"
+              },
+              {
+                "id": "d",
+                "text": "Chép nguyên văn báo cáo người khác"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khuyến khích sáng tạo và đổi mới công nghệ."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — GDKT & PL (Đề số 05 - Pháp luật Quốc tế & Tổng hợp)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "pl_quocte",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguyên tắc cơ bản nào của pháp luật quốc tế yêu cầu các nước giải quyết mâu thuẫn bằng thương lượng, tòa án quốc tế?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Giải quyết tranh chấp bằng biện pháp hòa bình"
+              },
+              {
+                "id": "b",
+                "text": "Sử dụng vũ lực đe dọa"
+              },
+              {
+                "id": "c",
+                "text": "Can thiệp nội bộ nước khác"
+              },
+              {
+                "id": "d",
+                "text": "Cấm vận vô cớ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ghi nhận rõ trong Hiến chương Liên hợp quốc."
+          }
+        },
+        {
+          "nodeKey": "pl_quocte",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguyên tắc **bình đẳng về chủ quyền** giữa các quốc gia nghĩa là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mọi quốc gia lớn hay nhỏ đều bình đẳng trước pháp luật quốc tế"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ nước giàu có chủ quyền"
+              },
+              {
+                "id": "c",
+                "text": "Nước lớn được quyết định thay nước nhỏ"
+              },
+              {
+                "id": "d",
+                "text": "Xóa bỏ biên giới"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mỗi nước đều có quyền tự quyết về chế độ chính trị, kinh tế."
+          }
+        },
+        {
+          "nodeKey": "pl_quocte",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Văn bản pháp lí quốc tế quan trọng nhất làm cơ sở bảo vệ chủ quyền biển đảo Việt Nam là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Công ước Liên hợp quốc về Luật Biển năm 1982 (UNCLOS)"
+              },
+              {
+                "id": "b",
+                "text": "Công ước khí hậu Paris"
+              },
+              {
+                "id": "c",
+                "text": "Hiệp định thương mại song phương"
+              },
+              {
+                "id": "d",
+                "text": "Nội quy trường học"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Việt Nam đã phê chuẩn UNCLOS 1982 từ năm 1994."
+          }
+        },
+        {
+          "nodeKey": "pl_quocte",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Điều ước quốc tế mà Việt Nam đã ký kết và phê chuẩn cần được:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tôn trọng và thực hiện nghiêm túc trên tinh thần thiện chí (Pacta sunt servanda)"
+              },
+              {
+                "id": "b",
+                "text": "Bỏ qua khi không thích"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ thực hiện một phần nhỏ"
+              },
+              {
+                "id": "d",
+                "text": "Hủy bỏ đơn phương"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khẳng định Việt Nam là thành viên có trách nhiệm."
+          }
+        },
+        {
+          "nodeKey": "pl_quocte",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công dân Việt Nam khi sinh sống, học tập ở nước ngoài có nghĩa vụ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tuân thủ pháp luật nước sở tại và giữ gìn hình ảnh quốc gia"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ nghe theo tin đồn"
+              },
+              {
+                "id": "c",
+                "text": "Không tuân thủ luật giao thông"
+              },
+              {
+                "id": "d",
+                "text": "Tự ý vi phạm visa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Và được cơ quan đại diện Việt Nam bảo hộ công dân theo luật."
+          }
+        },
+        {
+          "nodeKey": "pl_tangtruong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tình huống: Quốc gia X có GDP tăng 7%/năm nhưng tỉ lệ thất nghiệp và ô nhiễm tăng mạnh. Quốc gia X đang:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Có tăng trưởng kinh tế nhưng phát triển chưa bền vững"
+              },
+              {
+                "id": "b",
+                "text": "Phát triển hoàn hảo nhất thế giới"
+              },
+              {
+                "id": "c",
+                "text": "Suy thoái hoàn toàn"
+              },
+              {
+                "id": "d",
+                "text": "Không có tăng trưởng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cần cân bằng giữa kinh tế, xã hội và môi trường."
+          }
+        },
+        {
+          "nodeKey": "pl_hoinhap",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Xu hướng thương mại điện tử xuyên biên giới tạo cơ hội nào cho hàng Việt?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đưa nông sản và sản phẩm thủ công tiếp cận trực tiếp khách hàng toàn cầu"
+              },
+              {
+                "id": "b",
+                "text": "Cấm bán hàng online"
+              },
+              {
+                "id": "c",
+                "text": "Tăng chi phí trung gian tối đa"
+              },
+              {
+                "id": "d",
+                "text": "Hạn chế người mua"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cần chú trọng tiêu chuẩn đóng gói, truy xuất nguồn gốc."
+          }
+        },
+        {
+          "nodeKey": "pl_baohiem",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tham gia bảo hiểm nhân thọ là hình thức thuộc nhóm:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bảo hiểm thương mại (tự nguyện)"
+              },
+              {
+                "id": "b",
+                "text": "Bảo hiểm xã hội bắt buộc"
+              },
+              {
+                "id": "c",
+                "text": "Trợ giúp xã hội"
+              },
+              {
+                "id": "d",
+                "text": "Thuế tài sản"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Dựa trên hợp đồng giữa khách hàng và công ty bảo hiểm."
+          }
+        },
+        {
+          "nodeKey": "pl_quyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quyền tố cáo khác với quyền khiếu nại ở điểm nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tố cáo nhằm báo hành vi vi phạm pháp luật gây hại chung; khiếu nại để bảo vệ quyền lợi trực tiếp bị xâm phạm"
+              },
+              {
+                "id": "b",
+                "text": "Hai quyền giống hệt nhau 100%"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ trẻ em mới có quyền tố cáo"
+              },
+              {
+                "id": "d",
+                "text": "Không được pháp luật bảo vệ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phân biệt chính xác để áp dụng đúng tình huống thi."
+          }
+        },
+        {
+          "nodeKey": "pl_quocte",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công ước Liên hợp quốc về Luật Biển được thông qua năm {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1982"
+              ]
+            },
+            "explanation": "UNCLOS 1982 — 'Hiến pháp của đại dương'."
+          }
+        },
+        {
+          "nodeKey": "pl_quocte",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép mỗi nguyên tắc quốc tế với ý nghĩa đúng:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Bình đẳng chủ quyền"
+              },
+              {
+                "id": "l2",
+                "text": "Không can thiệp nội bộ"
+              },
+              {
+                "id": "l3",
+                "text": "Biện pháp hòa bình"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Thương lượng, hòa giải thay vì vũ lực"
+              },
+              {
+                "id": "r2",
+                "text": "Mỗi nước tự chọn con đường phát triển"
+              },
+              {
+                "id": "r3",
+                "text": "Nước lớn và nhỏ đều bình đẳng"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r3",
+              "l2": "r2",
+              "l3": "r1"
+            },
+            "explanation": "Ba nguyên tắc trụ cột của pháp luật quốc tế hiện đại."
+          }
+        },
+        {
+          "nodeKey": "pl_kehoach",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Việc người trẻ học kỹ năng số và ngoại ngữ trước khi đi làm là cách:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nâng cao chất lượng nguồn nhân lực và năng lực cạnh tranh bản thân"
+              },
+              {
+                "id": "b",
+                "text": "Lãng phí thời gian"
+              },
+              {
+                "id": "c",
+                "text": "Tránh nghĩa vụ công dân"
+              },
+              {
+                "id": "d",
+                "text": "Không có lợi ích kinh tế"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chìa khóa thành công trong thời đại chuyển đổi số."
+          }
+        }
+      ]
+    }
+  ]
+}

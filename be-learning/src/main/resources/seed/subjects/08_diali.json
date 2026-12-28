@@ -1,0 +1,2206 @@
+{
+  "subject": {
+    "code": "DIALI",
+    "name": "Địa lí THPT",
+    "description": "Địa lí Tự nhiên Việt Nam, Dân cư - Đô thị hóa, Chuyển dịch cơ cấu kinh tế, Địa lí ngành và các vùng kinh tế (GDPT 2018).",
+    "teacherUsername": "teacher1"
+  },
+  "nodes": [
+    {
+      "key": "dia_tunhien",
+      "name": "Vị trí địa lí & Thiên nhiên NĐAGM",
+      "description": "Vị trí địa lí, gió mùa Đông Bắc/Tây Nam và phân hóa thiên nhiên."
+    },
+    {
+      "key": "dia_dancu",
+      "name": "Dân cư, Lao động & Đô thị hóa",
+      "description": "Quy mô, cơ cấu dân số vàng, mật độ dân số và quá trình đô thị hóa."
+    },
+    {
+      "key": "dia_nong",
+      "name": "Nông, Lâm & Thủy sản",
+      "description": "Cơ cấu nông nghiệp xanh, cây công nghiệp lâu năm và thủy sản."
+    },
+    {
+      "key": "dia_cong",
+      "name": "Công nghiệp & Dịch vụ",
+      "description": "Năng lượng, chế biến chế tạo, giao thông vận tải và du lịch."
+    },
+    {
+      "key": "dia_vung",
+      "name": "Các vùng kinh tế trọng điểm",
+      "description": "ĐB sông Hồng, Đông Nam Bộ, Tây Nguyên và ĐB sông Cửu Long."
+    },
+    {
+      "key": "dia_solieu",
+      "name": "Kỹ năng Xử lí Bảng số liệu",
+      "description": "Tính tốc độ tăng trưởng, mật độ dân số, tỉ trọng và cán cân XNK."
+    }
+  ],
+  "prerequisites": [
+    {
+      "from": "dia_tunhien",
+      "to": "dia_dancu"
+    },
+    {
+      "from": "dia_tunhien",
+      "to": "dia_nong"
+    },
+    {
+      "from": "dia_dancu",
+      "to": "dia_cong"
+    },
+    {
+      "from": "dia_nong",
+      "to": "dia_vung"
+    },
+    {
+      "from": "dia_cong",
+      "to": "dia_vung"
+    },
+    {
+      "from": "dia_vung",
+      "to": "dia_solieu"
+    }
+  ],
+  "course": {
+    "title": "Địa lí 12 — Tự nhiên, Kinh tế & Kỹ năng Số liệu (GDPT 2018)",
+    "description": "Phân tích toàn diện địa lí Việt Nam, nắm vững công thức tính bảng số liệu và luyện 5 đề thi thử chuẩn cấu trúc mới."
+  },
+  "chapters": [
+    {
+      "title": "Chương 1: Địa lí Tự nhiên Việt Nam",
+      "lessons": [
+        {
+          "title": "Bài 1.1: Vị trí địa lí & Phạm vi lãnh thổ",
+          "nodeKey": "dia_tunhien",
+          "materials": [
+            {
+              "type": "PDF",
+              "title": "Sổ tay Trọng tâm Địa lí 12 (PDF)",
+              "fileUrl": "/uploads/materials/dia_li_12_chuyen_de.pdf",
+              "totalSlides": 14,
+              "textContent": "Tổng hợp Địa lí Tự nhiên, Dân cư, Kinh tế ngành, Vùng kinh tế và Biển đảo Việt Nam."
+            },
+            {
+              "type": "DOCUMENT",
+              "title": "Ý nghĩa vị trí địa lí",
+              "textContent": "Việt Nam nằm hoàn toàn trong vùng nội chí tuyến Bắc bán cầu, giáp Biển Đông rộng lớn, là cầu nối giữa lục địa Á – Âu và Thái Bình Dương."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.2: Thiên nhiên nhiệt đới ẩm gió mùa",
+          "nodeKey": "dia_tunhien",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Hai mùa gió chính",
+              "textContent": "- **Gió mùa Đông Bắc:** Nửa đầu đông lạnh khô, nửa sau đông lạnh ẩm có mưa phùn.\n- **Gió mùa Tây Nam:** Mưa lớn mùa hạ ở Nam Bộ và Tây Nguyên."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.3: Sự phân hóa đa dạng của thiên nhiên",
+          "nodeKey": "dia_tunhien",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Phân hóa Bắc – Nam & Đông – Tây",
+              "textContent": "Ranh giới giữa phần lãnh thổ phía Bắc và phía Nam là **dãy Bạch Mã** ($16^{\\circ}\\text{B}$)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2: Dân cư, Lao động & Đô thị hóa",
+      "lessons": [
+        {
+          "title": "Bài 2.1: Đặc điểm dân số & Cơ cấu dân số vàng",
+          "nodeKey": "dia_dancu",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Lợi thế và thách thức dân số",
+              "textContent": "Việt Nam có quy mô dân số lớn (~100 triệu người), nguồn lao động dồi dào nhưng đang đối mặt xu hướng **già hóa dân số**."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.2: Phân bố dân cư & Lao động",
+          "nodeKey": "dia_dancu",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Chênh lệch giữa đồng bằng và miền núi",
+              "textContent": "Đồng bằng sông Hồng có mật độ dân số cao nhất cả nước; Tây Nguyên có mật độ thấp hơn nhiều."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.3: Quá trình đô thị hóa",
+          "nodeKey": "dia_dancu",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Xu hướng đô thị hóa",
+              "textContent": "Tỉ lệ dân thành thị tăng nhanh nhưng vẫn còn thấp so với các nước phát triển; hai cực lớn nhất là Hà Nội và TP. Hồ Chí Minh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3: Địa lí các ngành Kinh tế",
+      "lessons": [
+        {
+          "title": "Bài 3.1: Nông nghiệp, Lâm nghiệp & Thủy sản",
+          "nodeKey": "dia_nong",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Chuyển dịch theo hướng xanh, bền vững",
+              "textContent": "Cây công nghiệp lâu năm nổi bật: cà phê (Tây Nguyên), cao su (Đông Nam Bộ), chè (Trung du miền núi Bắc Bộ)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.2: Công nghiệp năng lượng & Chế biến",
+          "nodeKey": "dia_cong",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Xu hướng chuyển dịch năng lượng",
+              "textContent": "Tăng tỉ trọng năng lượng tái tạo (điện mặt trời, điện gió), giảm dần phụ thuộc vào nhiệt điện than."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.3: Giao thông vận tải & Du lịch",
+          "nodeKey": "dia_cong",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Vai trò từng loại hình GTVT",
+              "textContent": "- **Đường bộ:** Khối lượng vận chuyển hàng hóa lớn nhất.\n- **Đường biển:** Khối lượng luân chuyển hàng hóa lớn nhất."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 4: Vùng kinh tế & Kỹ năng Bảng số liệu",
+      "lessons": [
+        {
+          "title": "Bài 4.1: Đồng bằng sông Hồng & Đông Nam Bộ",
+          "nodeKey": "dia_vung",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Hai đầu tàu kinh tế",
+              "textContent": "Đông Nam Bộ dẫn đầu về thu hút FDI và xuất khẩu; ĐB sông Hồng dẫn đầu về mật độ dân số và nhân lực chất lượng cao."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.2: Đồng bằng sông Cửu Long & Biển đảo",
+          "nodeKey": "dia_vung",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Thế mạnh và thách thức ĐBSCL",
+              "textContent": "Vùng sản xuất lương thực, trái cây và thủy sản lớn nhất cả nước; chịu tác động mạnh bởi **xâm nhập mặn** và biến đổi khí hậu."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.3: Công thức xử lí bảng số liệu",
+          "nodeKey": "dia_solieu",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "4 công thức tính nhanh",
+              "textContent": "- Mật độ dân số = Dân số / Diện tích (người/$\\text{km}^2$)\n- Cán cân XNK = Xuất khẩu − Nhập khẩu\n- Tốc độ tăng trưởng = (Năm sau / Năm gốc) × 100%\n- Tỉ trọng = (Bộ phận / Tổng) × 100%."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Địa lí (Đề số 01 - Tự nhiên Việt Nam)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ranh giới tự nhiên chia cắt phần lãnh thổ phía Bắc và phía Nam nước ta là dãy núi nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Dãy Bạch Mã"
+              },
+              {
+                "id": "b",
+                "text": "Dãy Hoàng Liên Sơn"
+              },
+              {
+                "id": "c",
+                "text": "Dãy Trường Sơn Bắc"
+              },
+              {
+                "id": "d",
+                "text": "Dãy Tam Điệp"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Dãy Bạch Mã nằm ở khoảng vĩ tuyến $16^{\\circ}\\text{B}$."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Vào mùa đông ở miền Bắc nước ta chịu ảnh hưởng mạnh nhất của loại gió nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Gió mùa Đông Bắc"
+              },
+              {
+                "id": "b",
+                "text": "Gió mùa Tây Nam"
+              },
+              {
+                "id": "c",
+                "text": "Gió Phơn Tây Nam"
+              },
+              {
+                "id": "d",
+                "text": "Gió biển"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nửa đầu mùa đông lạnh khô, nửa sau lạnh ẩm có mưa phùn."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Việt Nam nằm hoàn toàn trong vùng nào của Trái Đất?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nội chí tuyến Bắc bán cầu"
+              },
+              {
+                "id": "b",
+                "text": "Ôn đới Bắc bán cầu"
+              },
+              {
+                "id": "c",
+                "text": "Cận cực"
+              },
+              {
+                "id": "d",
+                "text": "Nam bán cầu"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhận được lượng bức xạ Mặt Trời lớn quanh năm."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hệ sinh thái rừng ngập mặn phát triển mạnh nhất ở vùng nào của nước ta?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nam Bộ (ven biển ĐBSCL)"
+              },
+              {
+                "id": "b",
+                "text": "Tây Nguyên"
+              },
+              {
+                "id": "c",
+                "text": "Trung du miền núi Bắc Bộ"
+              },
+              {
+                "id": "d",
+                "text": "Bắc Trung Bộ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhờ nền nhiệt cao, nhiều phù sa sông và triều cường ổn định."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đất feralit ở đồi núi nước ta có màu đỏ vàng đặc trưng chủ yếu do tích tụ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Oxit sắt ($\\text{Fe}_2\\text{O}_3$) và oxit nhôm ($\\text{Al}_2\\text{O}_3$)"
+              },
+              {
+                "id": "b",
+                "text": "Muối ăn"
+              },
+              {
+                "id": "c",
+                "text": "Đá vôi trắng"
+              },
+              {
+                "id": "d",
+                "text": "Than đá"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Quá trình feralit đặc trưng của khí hậu nhiệt đới ẩm gió mùa."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sông ngòi nước ta có đặc điểm chung là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nhiều nước, giàu phù sa, chế độ nước theo mùa"
+              },
+              {
+                "id": "b",
+                "text": "Ít nước, đóng băng vào mùa đông"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ chảy theo hướng Tây – Đông"
+              },
+              {
+                "id": "d",
+                "text": "Không có mùa lũ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phản ánh trực tiếp đặc điểm khí hậu nhiệt đới ẩm gió mùa."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thiên tai thường xuyên xảy ra nhất ở vùng ven biển miền Trung vào mùa thu – đông là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bão và lũ lụt"
+              },
+              {
+                "id": "b",
+                "text": "Tuyết rơi"
+              },
+              {
+                "id": "c",
+                "text": "Động đất mạnh"
+              },
+              {
+                "id": "d",
+                "text": "Băng tan"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mùa bão chậm dần từ Bắc vào Nam."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quốc gia có quy mô dân số đứng thứ 3 Đông Nam Á hiện nay là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Việt Nam"
+              },
+              {
+                "id": "b",
+                "text": "Singapore"
+              },
+              {
+                "id": "c",
+                "text": "Lào"
+              },
+              {
+                "id": "d",
+                "text": "Brunei"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Sau Indonesia và Philippines."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quần đảo Hoàng Sa thuộc thành phố nào của Việt Nam?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đà Nẵng"
+              },
+              {
+                "id": "b",
+                "text": "Khánh Hòa"
+              },
+              {
+                "id": "c",
+                "text": "Hải Phòng"
+              },
+              {
+                "id": "d",
+                "text": "Kiên Giang"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Quần đảo Trường Sa thuộc tỉnh Khánh Hòa."
+          }
+        },
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một tỉnh có diện tích $2000\\,\\text{km}^2$ và dân số $1\\,000\\,000$ người. Mật độ dân số là {{b1}} người/$\\text{km}^2$.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "500"
+              ]
+            },
+            "explanation": "Mật độ = $1\\,000\\,000 / 2000 = 500$ người/$\\text{km}^2$."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép đặc điểm thiên nhiên với vùng lãnh thổ:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Mùa đông lạnh có mưa phùn"
+              },
+              {
+                "id": "l2",
+                "text": "Khí hậu cận xích đạo nóng quanh năm"
+              },
+              {
+                "id": "l3",
+                "text": "Gió Phơn Tây Nam khô nóng"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Nam Bộ"
+              },
+              {
+                "id": "r2",
+                "text": "Bắc Trung Bộ"
+              },
+              {
+                "id": "r3",
+                "text": "Đồng bằng sông Hồng"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r3",
+              "l2": "r1",
+              "l3": "r2"
+            },
+            "explanation": "Sự phân hóa khí hậu rõ rệt theo không gian."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tác động lớn nhất của Biển Đông đối với khí hậu Việt Nam là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Làm tăng độ ẩm, điều hòa khí hậu nhiệt đới bớt khắc nghiệt"
+              },
+              {
+                "id": "b",
+                "text": "Làm mùa đông lạnh hơn châu Âu"
+              },
+              {
+                "id": "c",
+                "text": "Ngăn cản toàn bộ mưa"
+              },
+              {
+                "id": "d",
+                "text": "Biến Việt Nam thành hoang mạc"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Biển Đông mang lại nguồn ẩm dồi dào."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Địa lí (Đề số 02 - Dân cư & Đô thị hóa)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Vùng nào ở nước ta có **mật độ dân số cao nhất**?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đồng bằng sông Hồng"
+              },
+              {
+                "id": "b",
+                "text": "Tây Nguyên"
+              },
+              {
+                "id": "c",
+                "text": "Đông Nam Bộ"
+              },
+              {
+                "id": "d",
+                "text": "Đồng bằng sông Cửu Long"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "ĐB sông Hồng có lịch sử khai thác lâu đời và diện tích đồng bằng nhỏ."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "“Cơ cấu dân số vàng” mang lại lợi thế lớn nhất nào cho phát triển kinh tế?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nguồn lao động dồi dào, năng động"
+              },
+              {
+                "id": "b",
+                "text": "Tỉ lệ người phụ thuộc cực cao"
+              },
+              {
+                "id": "c",
+                "text": "Thiếu hụt lao động trầm trọng"
+              },
+              {
+                "id": "d",
+                "text": "Không cần đào tạo nghề"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Số người trong độ tuổi lao động gấp đôi trở lên nhóm phụ thuộc."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khó khăn lớn nhất về chất lượng lao động của nước ta hiện nay là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tỉ lệ lao động qua đào tạo còn chưa cao so với yêu cầu công nghiệp hóa"
+              },
+              {
+                "id": "b",
+                "text": "Không có người trẻ tuổi"
+              },
+              {
+                "id": "c",
+                "text": "Dân số quá ít"
+              },
+              {
+                "id": "d",
+                "text": "Không biết chữ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cần đẩy mạnh giáo dục nghề nghiệp và kỹ năng số."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thách thức lớn đi kèm với quá trình đô thị hóa nhanh ở các thành phố lớn là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Quá tải hạ tầng giao thông, nhà ở và ô nhiễm môi trường"
+              },
+              {
+                "id": "b",
+                "text": "Thiếu hụt hoàn toàn dịch vụ"
+              },
+              {
+                "id": "c",
+                "text": "Dân số giảm đột ngột"
+              },
+              {
+                "id": "d",
+                "text": "Ngập lụt biến mất"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cần quy hoạch đô thị xanh và thông minh."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hai đô thị đặc biệt lớn nhất cả nước là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hà Nội và TP. Hồ Chí Minh"
+              },
+              {
+                "id": "b",
+                "text": "Đà Nẵng và Cần Thơ"
+              },
+              {
+                "id": "c",
+                "text": "Hải Phòng và Huế"
+              },
+              {
+                "id": "d",
+                "text": "Nha Trang và Vinh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Là hai trung tâm kinh tế, văn hóa, khoa học hàng đầu."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Việt Nam hiện nay có bao nhiêu dân tộc anh em cùng sinh sống?",
+            "options": [
+              {
+                "id": "a",
+                "text": "54 dân tộc"
+              },
+              {
+                "id": "b",
+                "text": "34 dân tộc"
+              },
+              {
+                "id": "c",
+                "text": "63 dân tộc"
+              },
+              {
+                "id": "d",
+                "text": "45 dân tộc"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Trong đó dân tộc Kinh chiếm đa số (~85%)."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Xu hướng chuyển dịch lao động theo ngành kinh tế ở nước ta là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Giảm tỉ trọng ở nông nghiệp, tăng ở công nghiệp – xây dựng và dịch vụ"
+              },
+              {
+                "id": "b",
+                "text": "Tăng mạnh tỉ trọng nông nghiệp"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ tập trung khai khoáng"
+              },
+              {
+                "id": "d",
+                "text": "Không thay đổi"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phù hợp quy luật công nghiệp hóa, hiện đại hóa."
+          }
+        },
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nếu tỉ lệ dân thành thị tăng từ $30\\%$ lên $38\\%$ trong 10 năm thì mức tăng thêm là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "$8$ điểm phần trăm"
+              },
+              {
+                "id": "b",
+                "text": "$38\\%$"
+              },
+              {
+                "id": "c",
+                "text": "$68\\%$"
+              },
+              {
+                "id": "d",
+                "text": "$1,8\\%$"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "$38\\% - 30\\% = 8$ điểm %."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sự phân bố dân cư chưa hợp lí giữa đồng bằng và miền núi dẫn đến hậu quả:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Khó khăn trong sử dụng lao động và khai thác tài nguyên ở miền núi"
+              },
+              {
+                "id": "b",
+                "text": "Đồng bằng bị bỏ hoang"
+              },
+              {
+                "id": "c",
+                "text": "Miền núi dư thừa nhân lực công nghệ cao"
+              },
+              {
+                "id": "d",
+                "text": "Không có ảnh hưởng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cần chính sách phát triển hạ tầng và thu hút nhân lực về vùng khó khăn."
+          }
+        },
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một nước có $100$ triệu dân, trong đó $38$ triệu sống ở thành thị. Tỉ lệ dân thành thị là {{b1}} %.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "38"
+              ]
+            },
+            "explanation": "$(38/100) \\times 100\\% = 38\\%$."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các vùng theo mật độ dân số từ CAO xuống THẤP:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Đồng bằng sông Hồng"
+              },
+              {
+                "id": "s2",
+                "text": "Đông Nam Bộ"
+              },
+              {
+                "id": "s3",
+                "text": "Tây Nguyên"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "explanation": "ĐBSH > ĐNB > Tây Nguyên."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguyên nhân chính khiến tỉ lệ gia tăng dân số tự nhiên nước ta giảm trong những thập kỉ qua là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thực hiện tốt chính sách dân số – kế hoạch hóa gia đình và nâng cao đời sống"
+              },
+              {
+                "id": "b",
+                "text": "Thiên tai liên tục"
+              },
+              {
+                "id": "c",
+                "text": "Không có dịch vụ y tế"
+              },
+              {
+                "id": "d",
+                "text": "Tuổi thọ giảm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chất lượng dân số ngày càng được nâng cao."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Địa lí (Đề số 03 - Chuyển dịch & Ngành kinh tế)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quan sát bảng số liệu cơ cấu GDP, nhận xét nào sau đây ĐÚNG?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tỉ trọng Nông–Lâm–Thủy sản giảm mạnh, Dịch vụ tăng rõ rệt"
+              },
+              {
+                "id": "b",
+                "text": "Nông nghiệp tăng liên tục"
+              },
+              {
+                "id": "c",
+                "text": "Công nghiệp giảm xuống 0%"
+              },
+              {
+                "id": "d",
+                "text": "Dịch vụ luôn thấp nhất"
+              }
+            ],
+            "passage": "| Năm | Nông – Lâm – Thủy sản (%) | Công nghiệp – Xây dựng (%) | Dịch vụ (%) |\n|---|---|---|---|\n| 2010 | 18,9 | 38,2 | 42,9 |\n| 2022 | 11,9 | 38,3 | 49,8 |"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Từ 2010 đến 2022, NLTS giảm 7,0%, Dịch vụ tăng 6,9%."
+          }
+        },
+        {
+          "nodeKey": "dia_nong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cây cà phê được trồng tập trung lớn nhất ở vùng nào nước ta?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tây Nguyên"
+              },
+              {
+                "id": "b",
+                "text": "Đồng bằng sông Hồng"
+              },
+              {
+                "id": "c",
+                "text": "Duyên hải Nam Trung Bộ"
+              },
+              {
+                "id": "d",
+                "text": "Bắc Trung Bộ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhờ đất đỏ bazan màu mỡ và khí hậu cận xích đạo có mùa khô rõ rệt."
+          }
+        },
+        {
+          "nodeKey": "dia_nong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Vùng chuyên canh cây cao su lớn nhất cả nước là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đông Nam Bộ"
+              },
+              {
+                "id": "b",
+                "text": "Đồng bằng sông Hồng"
+              },
+              {
+                "id": "c",
+                "text": "Trung du miền núi Bắc Bộ"
+              },
+              {
+                "id": "d",
+                "text": "Đồng bằng sông Cửu Long"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đông Nam Bộ có đất xám, đất bazan và kinh nghiệm thâm canh lâu đời."
+          }
+        },
+        {
+          "nodeKey": "dia_nong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Vùng dẫn đầu cả nước về sản lượng thủy sản nuôi trồng là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đồng bằng sông Cửu Long"
+              },
+              {
+                "id": "b",
+                "text": "Tây Nguyên"
+              },
+              {
+                "id": "c",
+                "text": "Đông Nam Bộ"
+              },
+              {
+                "id": "d",
+                "text": "Bắc Trung Bộ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Sở hữu mạng lưới sông ngòi, kênh rạch và vùng bãi triều rộng lớn."
+          }
+        },
+        {
+          "nodeKey": "dia_cong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Loại hình giao thông vận tải nào chiếm **khối lượng luân chuyển** hàng hóa lớn nhất ở nước ta?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đường biển"
+              },
+              {
+                "id": "b",
+                "text": "Đường bộ"
+              },
+              {
+                "id": "c",
+                "text": "Đường hàng không"
+              },
+              {
+                "id": "d",
+                "text": "Đường sắt"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đường biển vận chuyển khối lượng lớn trên quãng đường dài (xuất nhập khẩu)."
+          }
+        },
+        {
+          "nodeKey": "dia_cong",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Loại hình giao thông vận tải nào chiếm **khối lượng vận chuyển** hàng hóa lớn nhất?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đường bộ"
+              },
+              {
+                "id": "b",
+                "text": "Đường biển"
+              },
+              {
+                "id": "c",
+                "text": "Đường hàng không"
+              },
+              {
+                "id": "d",
+                "text": "Đường sông"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đường bộ linh hoạt, kết nối trực tiếp đến từng nhà máy, kho bãi."
+          }
+        },
+        {
+          "nodeKey": "dia_cong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguồn năng lượng nào sau đây thuộc nhóm năng lượng tái tạo đang phát triển mạnh tại Ninh Thuận, Bình Thuận?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Điện mặt trời và điện gió"
+              },
+              {
+                "id": "b",
+                "text": "Nhiệt điện than"
+              },
+              {
+                "id": "c",
+                "text": "Dầu mỏ"
+              },
+              {
+                "id": "d",
+                "text": "Khí hóa lỏng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khu vực này có số giờ nắng cao và tốc độ gió ổn định."
+          }
+        },
+        {
+          "nodeKey": "dia_cong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ngành công nghiệp nào hiện đóng góp kim ngạch xuất khẩu rất lớn cho Việt Nam?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Điện tử – tin học, dệt may, da giày"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ khai thác than"
+              },
+              {
+                "id": "c",
+                "text": "Đúc đồng thủ công"
+              },
+              {
+                "id": "d",
+                "text": "Sản xuất giấy thủ công"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhờ thu hút các tập đoàn công nghệ lớn."
+          }
+        },
+        {
+          "nodeKey": "dia_nong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mục tiêu của phát triển nông nghiệp công nghệ cao ở Việt Nam là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nâng cao năng suất, chất lượng, giá trị gia tăng và thân thiện môi trường"
+              },
+              {
+                "id": "b",
+                "text": "Tăng tối đa thuốc trừ sâu hóa học"
+              },
+              {
+                "id": "c",
+                "text": "Phá rừng làm nương rẫy"
+              },
+              {
+                "id": "d",
+                "text": "Giảm hoàn toàn xuất khẩu"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đáp ứng tiêu chuẩn khắt khe của thị trường quốc tế."
+          }
+        },
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một nước có giá trị xuất khẩu $350$ tỉ USD và nhập khẩu $320$ tỉ USD. Cán cân xuất nhập khẩu (xuất siêu) bằng {{b1}} tỉ USD.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "30"
+              ]
+            },
+            "explanation": "$350 - 320 = 30$ tỉ USD."
+          }
+        },
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Theo bảng số liệu trên, tỉ trọng ngành Dịch vụ năm 2022 tăng thêm {{b1}} % so với năm 2010 (dùng dấu chấm).",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "6.9",
+                "6,9"
+              ]
+            },
+            "explanation": "$49,8 - 42,9 = 6,9\\%$."
+          }
+        },
+        {
+          "nodeKey": "dia_nong",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép cây trồng chủ lực với vùng chuyên canh nổi bật:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Cà phê"
+              },
+              {
+                "id": "l2",
+                "text": "Chè"
+              },
+              {
+                "id": "l3",
+                "text": "Lúa gạo xuất khẩu"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Đồng bằng sông Cửu Long"
+              },
+              {
+                "id": "r2",
+                "text": "Tây Nguyên"
+              },
+              {
+                "id": "r3",
+                "text": "Trung du và miền núi Bắc Bộ"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Cần nắm chắc bản đồ phân bố nông nghiệp."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Địa lí (Đề số 04 - Các vùng kinh tế)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Vùng kinh tế phát triển năng động nhất và thu hút vốn FDI dẫn đầu cả nước là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đông Nam Bộ"
+              },
+              {
+                "id": "b",
+                "text": "Tây Nguyên"
+              },
+              {
+                "id": "c",
+                "text": "Bắc Trung Bộ"
+              },
+              {
+                "id": "d",
+                "text": "Trung du miền núi Bắc Bộ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Với hạt nhân là TP. Hồ Chí Minh, Bình Dương, Đồng Nai, Bà Rịa – Vũng Tàu."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Vùng nào được mệnh danh là “vựa lúa lớn nhất cả nước”?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đồng bằng sông Cửu Long"
+              },
+              {
+                "id": "b",
+                "text": "Đồng bằng sông Hồng"
+              },
+              {
+                "id": "c",
+                "text": "Tây Nguyên"
+              },
+              {
+                "id": "d",
+                "text": "Đông Nam Bộ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chiếm hơn 50% sản lượng lúa và ~90% lượng gạo xuất khẩu."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thách thức tự nhiên nghiêm trọng nhất đối với sản xuất nông nghiệp ở Đồng bằng sông Cửu Long hiện nay là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Xâm nhập mặn, hạn hán và biến đổi khí hậu"
+              },
+              {
+                "id": "b",
+                "text": "Sương muối kéo dài"
+              },
+              {
+                "id": "c",
+                "text": "Bão tuyết"
+              },
+              {
+                "id": "d",
+                "text": "Núi lửa phun trào"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mực nước biển dâng ảnh hưởng trực tiếp tới vùng trũng thấp."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trung du và miền núi Bắc Bộ có thế mạnh nổi bật nhất về:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thủy điện, khoáng sản và cây công nghiệp cận nhiệt (chè)"
+              },
+              {
+                "id": "b",
+                "text": "Đồng bằng rộng nhất nước"
+              },
+              {
+                "id": "c",
+                "text": "Nuôi tôm nước lợ lớn nhất"
+              },
+              {
+                "id": "d",
+                "text": "Cảng biển quốc tế dày đặc nhất"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hệ thống sông Đà có trữ năng thủy điện lớn nhất cả nước."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nhà máy thủy điện lớn nhất Đông Nam Á đặt trên sông Đà là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thủy điện Sơn La"
+              },
+              {
+                "id": "b",
+                "text": "Thủy điện Yaly"
+              },
+              {
+                "id": "c",
+                "text": "Thủy điện Trị An"
+              },
+              {
+                "id": "d",
+                "text": "Thủy điện Đa Nhim"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Công suất lắp máy 2.400 MW."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Bắc Trung Bộ có thế mạnh phát triển du lịch di sản nổi tiếng với:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cố đô Huế, Vườn quốc gia Phong Nha – Kẻ Bàng"
+              },
+              {
+                "id": "b",
+                "text": "Phố cổ Hội An"
+              },
+              {
+                "id": "c",
+                "text": "Chợ nổi Cái Răng"
+              },
+              {
+                "id": "d",
+                "text": "Đà Lạt"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Di sản thiên nhiên và văn hóa thế giới nổi tiếng."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Duyên hải Nam Trung Bộ có điều kiện thuận lợi đặc biệt để xây dựng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hệ thống cảng nước sâu và phát triển du lịch biển đảo"
+              },
+              {
+                "id": "b",
+                "text": "Trồng lúa nước diện tích lớn nhất"
+              },
+              {
+                "id": "c",
+                "text": "Trồng chè cận nhiệt"
+              },
+              {
+                "id": "d",
+                "text": "Khai thác than đá lớn nhất"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhiều vịnh biển sâu, kín gió (Vân Phong, Cam Ranh, Quy Nhơn)."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tỉnh nào của Việt Nam nổi tiếng với trữ lượng than đá lớn nhất cả nước?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Quảng Ninh"
+              },
+              {
+                "id": "b",
+                "text": "Cà Mau"
+              },
+              {
+                "id": "c",
+                "text": "An Giang"
+              },
+              {
+                "id": "d",
+                "text": "Tây Ninh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Quảng Ninh là trung tâm khai thác than lớn của Đồng bằng sông Hồng."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ngành công nghiệp dầu khí nước ta tập trung khai thác chủ yếu ở:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thềm lục địa phía Nam (Đông Nam Bộ)"
+              },
+              {
+                "id": "b",
+                "text": "Cao nguyên đá Đồng Văn"
+              },
+              {
+                "id": "c",
+                "text": "Sông Hồng"
+              },
+              {
+                "id": "d",
+                "text": "Dãy Hoàng Liên Sơn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tiêu biểu là bể Cửu Long, Nam Côn Sơn."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tuyến đường bộ huyết mạch nối liền hai miền Bắc – Nam nước ta là Quốc lộ {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1",
+                "1A"
+              ]
+            },
+            "explanation": "Quốc lộ 1A đi qua phần lớn các tỉnh ven biển."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các vùng kinh tế theo thứ tự từ BẮC vào NAM:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Trung du và miền núi Bắc Bộ"
+              },
+              {
+                "id": "s2",
+                "text": "Đồng bằng sông Hồng"
+              },
+              {
+                "id": "s3",
+                "text": "Tây Nguyên"
+              },
+              {
+                "id": "s4",
+                "text": "Đồng bằng sông Cửu Long"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "Vị trí địa lí chuẩn từ Bắc xuống Nam."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tầm quan trọng chiến lược của việc phát triển kinh tế biển đảo Việt Nam là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Kết hợp chặt chẽ phát triển kinh tế bền vững với bảo vệ chủ quyền quốc gia"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ để khai thác cát"
+              },
+              {
+                "id": "c",
+                "text": "Giảm giao thương quốc tế"
+              },
+              {
+                "id": "d",
+                "text": "Không liên quan an ninh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chiến lược biển Việt Nam đến năm 2030, tầm nhìn 2045."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Địa lí (Đề số 05 - Tổng hợp Kỹ năng & Biển đảo)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công thức tính tốc độ tăng trưởng (%) của một đối tượng so với năm gốc là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "(Giá trị năm sau / Giá trị năm gốc) × 100%"
+              },
+              {
+                "id": "b",
+                "text": "Giá trị năm sau − Giá trị năm gốc"
+              },
+              {
+                "id": "c",
+                "text": "Giá trị năm gốc / Giá trị năm sau"
+              },
+              {
+                "id": "d",
+                "text": "Tổng các năm chia 2"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Năm gốc luôn lấy bằng 100%."
+          }
+        },
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Để thể hiện **cơ cấu** của một hiện tượng trong 2 hoặc 3 năm, loại biểu đồ thích hợp nhất là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Biểu đồ tròn hoặc cột chồng"
+              },
+              {
+                "id": "b",
+                "text": "Biểu đồ đường đơn"
+              },
+              {
+                "id": "c",
+                "text": "Biểu đồ phân tán"
+              },
+              {
+                "id": "d",
+                "text": "Không cần vẽ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Biểu đồ tròn thể hiện rõ tỉ trọng từng thành phần."
+          }
+        },
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Để thể hiện **tốc độ tăng trưởng** của nhiều đối tượng khác đơn vị qua nhiều năm, nên chọn:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Biểu đồ đường (xuất phát từ 100%)"
+              },
+              {
+                "id": "b",
+                "text": "Biểu đồ tròn"
+              },
+              {
+                "id": "c",
+                "text": "Biểu đồ bản đồ"
+              },
+              {
+                "id": "d",
+                "text": "Biểu đồ hộp"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đưa về cùng đơn vị % để so sánh tốc độ tăng trưởng."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Vùng biển thuộc chủ quyền hoàn toàn của Việt Nam bao gồm:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nội thủy và lãnh hải (rộng 12 hải lí)"
+              },
+              {
+                "id": "b",
+                "text": "Vùng đặc quyền kinh tế"
+              },
+              {
+                "id": "c",
+                "text": "Vùng biển quốc tế"
+              },
+              {
+                "id": "d",
+                "text": "Thềm lục địa xa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Theo Luật Biển Việt Nam 2012 và UNCLOS 1982."
+          }
+        },
+        {
+          "nodeKey": "dia_nong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Động vật thủy sản xuất khẩu chủ lực của Đồng bằng sông Cửu Long là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tôm sú, tôm thẻ chân trắng và cá tra"
+              },
+              {
+                "id": "b",
+                "text": "Cá hồi Na Uy"
+              },
+              {
+                "id": "c",
+                "text": "Sư tử biển"
+              },
+              {
+                "id": "d",
+                "text": "Cá mập trắng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mang lại hàng tỉ USD kim ngạch xuất khẩu mỗi năm."
+          }
+        },
+        {
+          "nodeKey": "dia_cong",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cảng hàng không quốc tế lớn nhất miền Bắc nước ta hiện nay là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nội Bài (Hà Nội)"
+              },
+              {
+                "id": "b",
+                "text": "Tân Sơn Nhất"
+              },
+              {
+                "id": "c",
+                "text": "Đà Nẵng"
+              },
+              {
+                "id": "d",
+                "text": "Phú Quốc"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Là cửa ngõ hàng không quốc tế trọng điểm."
+          }
+        },
+        {
+          "nodeKey": "dia_dancu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ngành kinh tế nào thu hút tỉ trọng lao động giảm dần nhưng vẫn tạo sinh kế quan trọng ở nông thôn?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nông – Lâm – Thủy sản"
+              },
+              {
+                "id": "b",
+                "text": "Tài chính – Ngân hàng"
+              },
+              {
+                "id": "c",
+                "text": "Công nghệ phần mềm"
+              },
+              {
+                "id": "d",
+                "text": "Hàng không"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tỉ trọng lao động đang dịch chuyển sang công nghiệp và dịch vụ."
+          }
+        },
+        {
+          "nodeKey": "dia_vung",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thành phố nào được coi là trung tâm kinh tế, du lịch lớn nhất của vùng Tây Nguyên?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đà Lạt / Buôn Ma Thuột"
+              },
+              {
+                "id": "b",
+                "text": "Cần Thơ"
+              },
+              {
+                "id": "c",
+                "text": "Hải Phòng"
+              },
+              {
+                "id": "d",
+                "text": "Hạ Long"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Buôn Ma Thuột là thủ phủ cà phê; Đà Lạt là trung tâm du lịch nổi tiếng."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiện tượng thời tiết cực đoan xảy ra ở đỉnh Hoàng Liên Sơn (Sa Pa) vào một số đợt rét đậm là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Băng giá và mưa tuyết"
+              },
+              {
+                "id": "b",
+                "text": "Nắng nóng $42^{\\circ}\\text{C}$"
+              },
+              {
+                "id": "c",
+                "text": "Hạn mặn"
+              },
+              {
+                "id": "d",
+                "text": "Triều cường"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Do độ cao địa hình lớn kết hợp không khí lạnh mạnh."
+          }
+        },
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sản lượng gạo năm 2020 là $40$ triệu tấn, năm 2024 là $44$ triệu tấn. Tốc độ tăng trưởng năm 2024 so với 2020 là {{b1}} %.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "110"
+              ]
+            },
+            "explanation": "$(44 / 40) \\times 100\\% = 110\\%$."
+          }
+        },
+        {
+          "nodeKey": "dia_tunhien",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chiều rộng lãnh hải của Việt Nam theo UNCLOS 1982 là {{b1}} hải lí tính từ đường cơ sở.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "12"
+              ]
+            },
+            "explanation": "Lãnh hải rộng 12 hải lí."
+          }
+        },
+        {
+          "nodeKey": "dia_solieu",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Năng suất lúa (tạ/ha) được tính bằng công thức:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sản lượng / Diện tích"
+              },
+              {
+                "id": "b",
+                "text": "Diện tích / Sản lượng"
+              },
+              {
+                "id": "c",
+                "text": "Sản lượng × Diện tích"
+              },
+              {
+                "id": "d",
+                "text": "Dân số / Diện tích"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chú ý đổi đúng đơn vị (1 tấn = 10 tạ)."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -27,6 +27,7 @@ from services import sse
 from services.config import get_settings
 from services.exam_compiler import compile_exam_questions, extract_answers_and_explanations
 from services.exam_extractor import extract_exam_text
+from services.exam_media import get_exam_media_dir, new_import_id, save_media_bytes
 from services.llm import build_provider_chain, default_circuit_breaker, stream_answer
 from services.rag_service import RagService
 from services.resilience import ResponseCache, SlidingWindowRateLimiter
@@ -155,6 +156,52 @@ def _save_debug_import(
         return None
 
 
+@app.get("/api/v1/ai/exams/media/{import_id}/{filename}")
+async def get_exam_media(import_id: str, filename: str) -> Any:
+    """Serve an extracted or uploaded exam illustration image."""
+    safe_import = re.sub(r"[^a-zA-Z0-9_-]", "", import_id)
+    safe_name = Path(filename).name
+    if not safe_import or not safe_name:
+        return JSONResponse(status_code=400, content={"success": False, "message": "Đường dẫn ảnh không hợp lệ."})
+    base_dir = get_exam_media_dir().resolve()
+    target = (base_dir / safe_import / safe_name).resolve()
+    if base_dir not in target.parents or not target.is_file():
+        return JSONResponse(status_code=404, content={"success": False, "message": "Không tìm thấy ảnh minh họa."})
+    ext = target.suffix.lower()
+    media_type = {
+        ".png": "image/png",
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".webp": "image/webp",
+        ".bmp": "image/bmp",
+    }.get(ext, "application/octet-stream")
+    return FileResponse(
+        path=str(target),
+        media_type=media_type,
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
+
+@app.post("/api/v1/ai/exams/media/upload")
+async def upload_exam_media(
+    file: UploadFile = File(...),
+    importId: str = Form(""),  # noqa: N803
+) -> Any:
+    """Allow teachers to upload/attach an illustration image during exam review."""
+    raw_bytes = await file.read()
+    if not raw_bytes:
+        return JSONResponse(status_code=400, content={"success": False, "message": "Tệp ảnh bị rỗng."})
+    if len(raw_bytes) > 5 * 1024 * 1024:
+        return JSONResponse(status_code=400, content={"success": False, "message": "Ảnh vượt quá 5MB."})
+    ext = Path(file.filename or "image.png").suffix.lower()
+    if ext not in {".png", ".jpg", ".jpeg", ".webp", ".bmp"}:
+        return JSONResponse(status_code=400, content={"success": False, "message": "Chỉ hỗ trợ ảnh PNG, JPG, WEBP, BMP."})
+    target_import = re.sub(r"[^a-zA-Z0-9_-]", "", importId) or new_import_id()
+    safe_name = f"manual_{new_import_id()[:8]}{ext}"
+    url = save_media_bytes(target_import, safe_name, raw_bytes)
+    return {"success": True, "data": {"importId": target_import, "url": url, "filename": safe_name}}
+
+
 @app.get("/api/v1/ai/exams/debug/{debug_name}")
 async def download_debug_import(debug_name: str) -> Any:
     """Download a temporary JSON comparison file produced during exam import."""
@@ -184,12 +231,14 @@ async def parse_exam_file(
             content={"success": False, "message": "Kích thước tệp vượt quá 15MB."},
         )
 
+    import_id = new_import_id()
     try:
         extracted = await extract_exam_text(
             filename=file.filename or "exam.pdf",
             raw_bytes=raw_bytes,
             subject_code=subjectCode,
             ocr_mode=ocrMode,
+            import_id=import_id,
         )
     except ValueError as exc:
         return JSONResponse(
@@ -206,9 +255,12 @@ async def parse_exam_file(
             },
         )
 
+    media_map = {aid: asset.url for aid, asset in extracted.media_assets.items()}
     try:
         questions, provider = await compile_exam_questions(
-            extracted.text, subject_code=subjectCode
+            extracted.text,
+            subject_code=subjectCode,
+            media_map=media_map,
         )
     except Exception as exc:
         logger.exception("compile_exam_questions failed: %s", exc)
@@ -247,6 +299,8 @@ async def parse_exam_file(
             "missingAnswerCount": missing_answer_count,
             "groupCount": len(group_ids),
             "cleanedNoiseCount": extracted.cleaned_noise_count,
+            "importId": import_id,
+            "mediaCount": len(extracted.media_assets),
             "debugFile": debug_file,
             "rawTextPreview": extracted.text[:1200],
             "questions": questions,
@@ -290,6 +344,8 @@ async def parse_exam_file_stream(
             ("progress", {"stage": "compile", "current": current, "total": total, "percent": pct, "message": message})
         )
 
+    import_id = new_import_id()
+
     async def worker() -> None:
         try:
             await queue.put(
@@ -300,6 +356,7 @@ async def parse_exam_file_stream(
                 raw_bytes=raw_bytes,
                 subject_code=subjectCode,
                 ocr_mode=ocrMode,
+                import_id=import_id,
                 on_progress=on_extract_progress,
             )
             if not extracted.text.strip():
@@ -311,9 +368,11 @@ async def parse_exam_file_stream(
             await queue.put(
                 ("progress", {"stage": "compile", "current": 0, "total": 1, "percent": 15, "message": "Đang phân tích cấu trúc & biên dịch câu hỏi…"})
             )
+            media_map = {aid: asset.url for aid, asset in extracted.media_assets.items()}
             questions, provider = await compile_exam_questions(
                 extracted.text,
                 subject_code=subjectCode,
+                media_map=media_map,
                 on_progress=on_compile_progress,
             )
             answered_count = sum(1 for q in questions if q.get("hasAnswer"))
@@ -347,7 +406,9 @@ async def parse_exam_file_stream(
                             "missingAnswerCount": missing_answer_count,
                             "groupCount": len(group_ids),
                             "cleanedNoiseCount": extracted.cleaned_noise_count,
-                            "debugFile": debug_file,
+                            "importId": import_id,
+            "mediaCount": len(extracted.media_assets),
+            "debugFile": debug_file,
                             "rawTextPreview": extracted.text[:1200],
                             "questions": questions,
                         },

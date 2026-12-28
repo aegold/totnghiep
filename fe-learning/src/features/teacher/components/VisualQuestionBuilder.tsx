@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/input';
+import { RichFormulaTextarea } from '@/components/ui/RichFormulaTextarea';
 import {
   DynamicQuestionRenderer,
   QuestionType,
@@ -274,13 +275,18 @@ export function VisualQuestionBuilder({
               Hỗ trợ Markdown và LaTeX. Với câu điền vào ô trống, hãy chèn các ô theo cú pháp{' '}
               <code className="rounded bg-slate-100 px-1 font-mono">{'{{blank_name}}'}</code>.
             </p>
-            <textarea
-              id="prompt"
-              rows={4}
-              {...register('prompt')}
-              className="mt-2 w-full rounded-[--radius-field] border border-slate-300 px-3 py-2 text-sm shadow-subtle focus-visible:border-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/25"
-              aria-invalid={branchErrors.prompt !== undefined}
-            />
+            <div className="mt-2">
+              <RichFormulaTextarea
+                id="prompt"
+                rows={4}
+                value={values.prompt ?? ''}
+                onChange={(nextVal) =>
+                  setValue('prompt', nextVal, { shouldValidate: true, shouldDirty: true })
+                }
+                aria-invalid={branchErrors.prompt !== undefined}
+                className="shadow-subtle focus-visible:border-brand-400 focus-visible:ring-2 focus-visible:ring-brand-500/25"
+              />
+            </div>
             <FieldError message={branchErrors.prompt?.message} />
 
             <div className="mt-3">
@@ -682,12 +688,17 @@ export function VisualQuestionBuilder({
             <Label htmlFor="gradingNote">
               Ghi chú chấm điểm (nội bộ, không hiển thị cho học sinh)
             </Label>
-            <textarea
-              id="gradingNote"
-              rows={2}
-              {...register('gradingNote')}
-              className="mt-1.5 w-full rounded-[--radius-field] border border-amber-200 bg-white px-3 py-2 text-sm shadow-subtle focus-visible:border-amber-400 focus-visible:outline-none"
-            />
+            <div className="mt-1.5">
+              <RichFormulaTextarea
+                id="gradingNote"
+                rows={2}
+                value={values.gradingNote ?? ''}
+                onChange={(nextVal) =>
+                  setValue('gradingNote', nextVal, { shouldValidate: true, shouldDirty: true })
+                }
+                className="border-amber-200 bg-white shadow-subtle focus-visible:border-amber-400"
+              />
+            </div>
           </Card>
 
           <div className="flex items-center justify-end gap-2">

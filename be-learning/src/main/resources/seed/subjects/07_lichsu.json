@@ -1,0 +1,2229 @@
+{
+  "subject": {
+    "code": "LICHSU",
+    "name": "Lịch sử THPT",
+    "description": "Thế giới trong & sau Chiến tranh lạnh, ASEAN, Cách mạng tháng Tám & Kháng chiến 1945-1975, Công cuộc Đổi mới 1986 và Hồ Chí Minh.",
+    "teacherUsername": "teacher1"
+  },
+  "nodes": [
+    {
+      "key": "su_thegioi",
+      "name": "Liên hợp quốc & Trật tự thế giới",
+      "description": "LHQ, trật tự hai cực Ianta, Chiến tranh lạnh và xu thế đa cực."
+    },
+    {
+      "key": "su_asean",
+      "name": "ASEAN & Cộng đồng ASEAN",
+      "description": "Quá trình hình thành, phát triển và ba trụ cột Cộng đồng ASEAN."
+    },
+    {
+      "key": "su_cmt8",
+      "name": "Cách mạng tháng Tám 1945",
+      "description": "Bối cảnh, diễn biến, nguyên nhân thắng lợi và ý nghĩa lịch sử."
+    },
+    {
+      "key": "su_khangchien",
+      "name": "Kháng chiến 1945 - 1975",
+      "description": "Chống Pháp (Điện Biên Phủ 1954) và chống Mỹ (Đại thắng mùa Xuân 1975)."
+    },
+    {
+      "key": "su_doimoi",
+      "name": "Công cuộc Đổi mới từ 1986",
+      "description": "Đường lối Đại hội VI và thành tựu hội nhập quốc tế."
+    },
+    {
+      "key": "su_hcm",
+      "name": "Hồ Chí Minh & Lịch sử đối ngoại",
+      "description": "Vai trò của Chủ tịch Hồ Chí Minh và đường lối đối ngoại Việt Nam."
+    }
+  ],
+  "prerequisites": [
+    {
+      "from": "su_thegioi",
+      "to": "su_asean"
+    },
+    {
+      "from": "su_cmt8",
+      "to": "su_khangchien"
+    },
+    {
+      "from": "su_khangchien",
+      "to": "su_doimoi"
+    },
+    {
+      "from": "su_asean",
+      "to": "su_doimoi"
+    },
+    {
+      "from": "su_cmt8",
+      "to": "su_hcm"
+    },
+    {
+      "from": "su_doimoi",
+      "to": "su_hcm"
+    }
+  ],
+  "course": {
+    "title": "Lịch sử 12 — Hệ thống Mốc sự kiện & Tư duy Lịch sử",
+    "description": "Tổng ôn trọng tâm Lịch sử thế giới, ASEAN, Cách mạng Việt Nam hiện đại và 5 đề thi thử THPT Quốc gia."
+  },
+  "chapters": [
+    {
+      "title": "Chương 1: Thế giới hiện đại & ASEAN",
+      "lessons": [
+        {
+          "title": "Bài 1.1: Liên hợp quốc & Trật tự hai cực Ianta",
+          "nodeKey": "su_thegioi",
+          "materials": [
+            {
+              "type": "PDF",
+              "title": "Sổ tay Trọng tâm Lịch sử 12 (PDF)",
+              "fileUrl": "/uploads/materials/lich_su_12_chuyen_de.pdf",
+              "totalSlides": 14,
+              "textContent": "Hệ thống sự kiện Lịch sử thế giới, ASEAN, 1945-1975 và Đổi mới."
+            },
+            {
+              "type": "DOCUMENT",
+              "title": "Những mốc lớn sau Thế chiến II",
+              "textContent": "- **24/10/1945:** Liên hợp quốc chính thức thành lập.\n- **1945–1991:** Trật tự hai cực Ianta (Mỹ – Liên Xô).\n- **12/1991:** Liên Xô tan rã, mở ra xu thế **đa cực**."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.2: Quá trình hình thành & phát triển ASEAN",
+          "nodeKey": "su_asean",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Từ ASEAN-5 đến ASEAN-10",
+              "textContent": "Thành lập ngày **08/8/1967** tại Bangkok (Thái Lan). Việt Nam gia nhập ngày **28/7/1995**."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.3: Cộng đồng ASEAN (AC - 2015)",
+          "nodeKey": "su_asean",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Ba trụ cột Cộng đồng ASEAN",
+              "textContent": "1. Chính trị – An ninh (**APSC**)\n2. Kinh tế (**AEC**)\n3. Văn hóa – Xã hội (**ASCC**)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2: Cách mạng tháng Tám & Kháng chiến 1945–1975",
+      "lessons": [
+        {
+          "title": "Bài 2.1: Cách mạng tháng Tám năm 1945",
+          "nodeKey": "su_cmt8",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Diễn biến chính và ý nghĩa",
+              "textContent": "Ngày **02/9/1945**, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc *Tuyên ngôn Độc lập*, khai sinh nước Việt Nam Dân chủ Cộng hòa."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.2: Kháng chiến chống thực dân Pháp (1945–1954)",
+          "nodeKey": "su_khangchien",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Các chiến dịch bước ngoặt",
+              "textContent": "- Việt Bắc thu–đông 1947\n- Biên giới thu–đông 1950\n- Điện Biên Phủ (**07/5/1954**) & Hiệp định Giơnevơ (21/7/1954)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.3: Kháng chiến chống Mỹ cứu nước (1954–1975)",
+          "nodeKey": "su_khangchien",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Từ Đồng khởi đến Đại thắng 1975",
+              "textContent": "Đồng khởi (1960) $\\rightarrow$ Mậu Thân (1968) $\\rightarrow$ Điện Biên Phủ trên không (1972) & Hiệp định Paris (1973) $\\rightarrow$ Đại thắng mùa Xuân (**30/4/1975**)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3: Công cuộc Đổi mới (1986 – nay)",
+      "lessons": [
+        {
+          "title": "Bài 3.1: Đường lối Đổi mới tại Đại hội VI (12/1986)",
+          "nodeKey": "su_doimoi",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Trọng tâm đổi mới kinh tế",
+              "textContent": "Chuyển từ cơ chế tập trung bao cấp sang nền kinh tế hàng hóa nhiều thành phần, định hướng xã hội chủ nghĩa."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.2: Thành tựu Kinh tế – Xã hội thời kì Đổi mới",
+          "nodeKey": "su_doimoi",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Dấu ấn hội nhập",
+              "textContent": "Thoát khủng hoảng kinh tế (1996), gia nhập **ASEAN (1995)**, **APEC (1998)**, **WTO (2007)**."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.3: Ý nghĩa lịch sử của công cuộc Đổi mới",
+          "nodeKey": "su_doimoi",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Bài học kinh nghiệm",
+              "textContent": "Lấy dân làm gốc, kết hợp sức mạnh dân tộc với sức mạnh thời đại."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 4: Hồ Chí Minh & Đối ngoại Việt Nam",
+      "lessons": [
+        {
+          "title": "Bài 4.1: Hành trình tìm đường cứu nước",
+          "nodeKey": "su_hcm",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Mốc son 1911–1930",
+              "textContent": "Năm **1911** ra đi tìm đường cứu nước; năm **1920** tìm thấy con đường cách mạng vô sản; năm **1930** sáng lập Đảng Cộng sản Việt Nam."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.2: Vai trò lãnh đạo cách mạng giải phóng dân tộc",
+          "nodeKey": "su_hcm",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Tư tưởng độc lập dân tộc",
+              "textContent": "Kết hợp nhuần nhuyễn độc lập dân tộc và chủ nghĩa xã hội."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.3: Đường lối đối ngoại hiện đại",
+          "nodeKey": "su_hcm",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Đa phương hóa, đa dạng hóa",
+              "textContent": "Việt Nam là bạn, là đối tác tin cậy và thành viên có trách nhiệm của cộng đồng quốc tế."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Lịch sử (Đề số 01 - Thế giới & ASEAN)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "su_thegioi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tổ chức Liên hợp quốc chính thức được thành lập vào ngày tháng năm nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "24/10/1945"
+              },
+              {
+                "id": "b",
+                "text": "02/9/1945"
+              },
+              {
+                "id": "c",
+                "text": "08/8/1967"
+              },
+              {
+                "id": "d",
+                "text": "30/4/1975"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hiến chương LHQ có hiệu lực ngày 24/10/1945."
+          }
+        },
+        {
+          "nodeKey": "su_thegioi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mục tiêu hàng đầu của Liên hợp quốc là gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Duy trì hòa bình và an ninh quốc tế"
+              },
+              {
+                "id": "b",
+                "text": "Thống nhất tiền tệ toàn cầu"
+              },
+              {
+                "id": "c",
+                "text": "Thành lập liên minh quân sự"
+              },
+              {
+                "id": "d",
+                "text": "Xóa bỏ mọi biên giới quốc gia"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Được quy định ngay trong Điều 1 Hiến chương LHQ."
+          }
+        },
+        {
+          "nodeKey": "su_thegioi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trật tự thế giới hai cực Ianta chính thức sụp đổ khi nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Liên Xô tan rã (12/1991)"
+              },
+              {
+                "id": "b",
+                "text": "Kết thúc Thế chiến II (1945)"
+              },
+              {
+                "id": "c",
+                "text": "Thành lập ASEAN (1967)"
+              },
+              {
+                "id": "d",
+                "text": "Việt Nam thống nhất (1975)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Sự sụp đổ của Liên Xô đánh dấu chấm dứt trật tự hai cực."
+          }
+        },
+        {
+          "nodeKey": "su_asean",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) thành lập năm 1967 tại thủ đô nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bangkok (Thái Lan)"
+              },
+              {
+                "id": "b",
+                "text": "Hà Nội (Việt Nam)"
+              },
+              {
+                "id": "c",
+                "text": "Jakarta (Indonesia)"
+              },
+              {
+                "id": "d",
+                "text": "Manila (Philippines)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tuyên bố Bangkok ký ngày 08/8/1967."
+          }
+        },
+        {
+          "nodeKey": "su_asean",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Việt Nam chính thức trở thành thành viên thứ 7 của ASEAN vào năm nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "1995"
+              },
+              {
+                "id": "b",
+                "text": "1986"
+              },
+              {
+                "id": "c",
+                "text": "1999"
+              },
+              {
+                "id": "d",
+                "text": "2007"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ngày 28/7/1995 đánh dấu bước ngoặt hội nhập khu vực của Việt Nam."
+          }
+        },
+        {
+          "nodeKey": "su_asean",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cộng đồng ASEAN (AC) chính thức thành lập vào cuối năm 2015 dựa trên mấy trụ cột?",
+            "options": [
+              {
+                "id": "a",
+                "text": "3 trụ cột"
+              },
+              {
+                "id": "b",
+                "text": "2 trụ cột"
+              },
+              {
+                "id": "c",
+                "text": "4 trụ cột"
+              },
+              {
+                "id": "d",
+                "text": "5 trụ cột"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Gồm APSC (Chính trị-An ninh), AEC (Kinh tế), ASCC (Văn hóa-Xã hội)."
+          }
+        },
+        {
+          "nodeKey": "su_thegioi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Xu thế phát triển chủ đạo của quan hệ quốc tế sau Chiến tranh lạnh là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đa cực, hòa bình, hợp tác và phát triển"
+              },
+              {
+                "id": "b",
+                "text": "Đối đầu quân sự hai cực"
+              },
+              {
+                "id": "c",
+                "text": "Chạy đua vũ trang hạt nhân"
+              },
+              {
+                "id": "d",
+                "text": "Cô lập kinh tế hoàn toàn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Các nước ưu tiên phát triển kinh tế và hợp tác đa phương."
+          }
+        },
+        {
+          "nodeKey": "su_asean",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Quốc gia nào sau đây KHÔNG phải thành viên sáng lập ASEAN năm 1967?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Việt Nam"
+              },
+              {
+                "id": "b",
+                "text": "Thái Lan"
+              },
+              {
+                "id": "c",
+                "text": "Malaysia"
+              },
+              {
+                "id": "d",
+                "text": "Singapore"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "5 nước sáng lập: Thái Lan, Indonesia, Malaysia, Singapore, Philippines."
+          }
+        },
+        {
+          "nodeKey": "su_thegioi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cơ quan nào của Liên hợp quốc chịu trách nhiệm chính trong việc duy trì hòa bình và an ninh thế giới?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hội đồng Bảo an"
+              },
+              {
+                "id": "b",
+                "text": "Tòa án Quốc tế"
+              },
+              {
+                "id": "c",
+                "text": "Đại hội đồng"
+              },
+              {
+                "id": "d",
+                "text": "UNESCO"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Hội đồng Bảo an gồm 5 ủy viên thường trực và 10 ủy viên không thường trực."
+          }
+        },
+        {
+          "nodeKey": "su_asean",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Năm {{b1}}, Cộng đồng ASEAN chính thức được thành lập.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "2015"
+              ]
+            },
+            "explanation": "Ngày 31/12/2015."
+          }
+        },
+        {
+          "nodeKey": "su_thegioi",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các sự kiện lịch sử thế giới theo trình tự thời gian:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Liên hợp quốc thành lập"
+              },
+              {
+                "id": "s2",
+                "text": "ASEAN thành lập"
+              },
+              {
+                "id": "s3",
+                "text": "Liên Xô tan rã"
+              },
+              {
+                "id": "s4",
+                "text": "Cộng đồng ASEAN thành lập"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "1945 → 1967 → 1991 → 2015."
+          }
+        },
+        {
+          "nodeKey": "su_asean",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép tên viết tắt với trụ cột Cộng đồng ASEAN:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "APSC"
+              },
+              {
+                "id": "l2",
+                "text": "AEC"
+              },
+              {
+                "id": "l3",
+                "text": "ASCC"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Cộng đồng Kinh tế"
+              },
+              {
+                "id": "r2",
+                "text": "Cộng đồng Văn hóa - Xã hội"
+              },
+              {
+                "id": "r3",
+                "text": "Cộng đồng Chính trị - An ninh"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r3",
+              "l2": "r1",
+              "l3": "r2"
+            },
+            "explanation": "Ba trụ cột chính của Cộng đồng ASEAN."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Lịch sử (Đề số 02 - Cách mạng tháng Tám & Chống Pháp)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "su_cmt8",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thắng lợi của Cách mạng tháng Tám 1945 đã khai sinh ra nhà nước nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Việt Nam Dân chủ Cộng hòa"
+              },
+              {
+                "id": "b",
+                "text": "Cộng hòa Xã hội Chủ nghĩa Việt Nam"
+              },
+              {
+                "id": "c",
+                "text": "Liên bang Đông Dương"
+              },
+              {
+                "id": "d",
+                "text": "Việt Nam Cộng hòa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ngày 02/9/1945."
+          }
+        },
+        {
+          "nodeKey": "su_cmt8",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nhân tố chủ quan quyết định thắng lợi của Cách mạng tháng Tám 1945 là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sự lãnh đạo đúng đắn, kịp thời của Đảng và Chủ tịch Hồ Chí Minh"
+              },
+              {
+                "id": "b",
+                "text": "Nhật Bản đầu hàng Đồng minh"
+              },
+              {
+                "id": "c",
+                "text": "Liên Xô giúp đỡ quân sự trực tiếp"
+              },
+              {
+                "id": "d",
+                "text": "Mỹ ủng hộ hoàn toàn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Điều kiện khách quan chỉ là thời cơ; sự chuẩn bị chủ quan mang tính quyết định."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chiến dịch nào đã đánh bại hoàn toàn kế hoạch Nava của thực dân Pháp năm 1954?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chiến dịch Điện Biên Phủ"
+              },
+              {
+                "id": "b",
+                "text": "Chiến dịch Việt Bắc 1947"
+              },
+              {
+                "id": "c",
+                "text": "Chiến dịch Biên giới 1950"
+              },
+              {
+                "id": "d",
+                "text": "Chiến dịch Hồ Chí Minh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ngày 07/5/1954, Điện Biên Phủ toàn thắng."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiệp định quốc tế chấm dứt chiến tranh, lập lại hòa bình ở Đông Dương năm 1954 là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hiệp định Giơnevơ"
+              },
+              {
+                "id": "b",
+                "text": "Hiệp định Paris"
+              },
+              {
+                "id": "c",
+                "text": "Hiệp định Sơ bộ"
+              },
+              {
+                "id": "d",
+                "text": "Tạm ước 1946"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ký ngày 21/7/1954 tại Thụy Sĩ."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chiến thắng nào đánh dấu quân dân ta giành được thế chủ động chiến lược trên chiến trường chính Bắc Bộ?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chiến dịch Biên giới thu–đông 1950"
+              },
+              {
+                "id": "b",
+                "text": "Việt Bắc 1947"
+              },
+              {
+                "id": "c",
+                "text": "Điện Biên Phủ 1954"
+              },
+              {
+                "id": "d",
+                "text": "Đồng khởi 1960"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mở thông biên giới Việt – Trung và phá vỡ vòng vây."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đường lối kháng chiến chống Pháp (1945–1954) của Đảng ta là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Toàn dân, toàn diện, trường kì, tự lực cánh sinh"
+              },
+              {
+                "id": "b",
+                "text": "Đánh nhanh thắng nhanh"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ dựa vào viện trợ nước ngoài"
+              },
+              {
+                "id": "d",
+                "text": "Đàm phán không đánh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đường lối xuyên suốt đưa cuộc kháng chiến đến thắng lợi."
+          }
+        },
+        {
+          "nodeKey": "su_cmt8",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Bốn tỉnh giành chính quyền sớm nhất trong Tổng khởi nghĩa tháng Tám 1945 là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam"
+              },
+              {
+                "id": "b",
+                "text": "Hà Nội, Huế, Sài Gòn, Đà Nẵng"
+              },
+              {
+                "id": "c",
+                "text": "Cao Bằng, Lạng Sơn, Thái Nguyên, Tuyên Quang"
+              },
+              {
+                "id": "d",
+                "text": "Nam Định, Ninh Bình, Thanh Hóa, Nghệ An"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đều giành chính quyền ngay ngày 18/8/1945."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chiến thắng Việt Bắc thu–đông năm 1947 đã làm phá sản hoàn toàn chiến lược nào của Pháp?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đánh nhanh thắng nhanh"
+              },
+              {
+                "id": "b",
+                "text": "Việt Nam hóa chiến tranh"
+              },
+              {
+                "id": "c",
+                "text": "Chiến tranh đặc biệt"
+              },
+              {
+                "id": "d",
+                "text": "Chiến tranh cục bộ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Buộc Pháp phải chuyển sang đánh lâu dài với ta."
+          }
+        },
+        {
+          "nodeKey": "su_cmt8",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ý nghĩa quốc tế của Cách mạng tháng Tám 1945 là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Góp phần vào chiến thắng chủ nghĩa phát xít và cổ vũ phong trào giải phóng dân tộc"
+              },
+              {
+                "id": "b",
+                "text": "Mở ra Chiến tranh lạnh"
+              },
+              {
+                "id": "c",
+                "text": "Chấm dứt toàn bộ xung đột ở châu Âu"
+              },
+              {
+                "id": "d",
+                "text": "Thành lập NATO"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mở đầu sự tan rã của hệ thống thuộc địa trên thế giới."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chiến thắng lịch sử Điện Biên Phủ kết thúc vào ngày 07 tháng 05 năm {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1954"
+              ]
+            },
+            "explanation": "Lừng lẫy năm châu, chấn động địa cầu."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các mốc kháng chiến chống Pháp theo thứ tự thời gian:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Toàn quốc kháng chiến (1946)"
+              },
+              {
+                "id": "s2",
+                "text": "Chiến dịch Việt Bắc (1947)"
+              },
+              {
+                "id": "s3",
+                "text": "Chiến dịch Biên giới (1950)"
+              },
+              {
+                "id": "s4",
+                "text": "Chiến dịch Điện Biên Phủ (1954)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "Tiến trình từ phòng ngự đến tổng phản công."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh được phát đi đêm:",
+            "options": [
+              {
+                "id": "a",
+                "text": "19/12/1946"
+              },
+              {
+                "id": "b",
+                "text": "02/9/1945"
+              },
+              {
+                "id": "c",
+                "text": "07/5/1954"
+              },
+              {
+                "id": "d",
+                "text": "30/4/1975"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khởi đầu cuộc kháng chiến toàn quốc chống thực dân Pháp."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Lịch sử (Đề số 03 - Kháng chiến chống Mỹ 1954–1975)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phong trào nào năm 1959–1960 đánh dấu bước ngoặt chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phong trào Đồng khởi"
+              },
+              {
+                "id": "b",
+                "text": "Chiến dịch Tây Nguyên"
+              },
+              {
+                "id": "c",
+                "text": "Chiến dịch Hồ Chí Minh"
+              },
+              {
+                "id": "d",
+                "text": "Bình dân học vụ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tiêu biểu là cuộc Đồng khởi ở Bến Tre (17/01/1960)."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiệp định Paris (27/01/1973) buộc Mỹ phải cam kết điều gì quan trọng nhất?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Rút hết quân Mỹ và quân đồng minh khỏi miền Nam Việt Nam"
+              },
+              {
+                "id": "b",
+                "text": "Tài trợ vô điều kiện cho Pháp"
+              },
+              {
+                "id": "c",
+                "text": "Chia cắt lâu dài vĩ tuyến 17"
+              },
+              {
+                "id": "d",
+                "text": "Tăng thêm quân viễn chinh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tạo ra thời cơ chiến lược 'đánh cho Mỹ cút, đánh cho ngụy nhào'."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chiến dịch nào kết thúc thắng lợi hoàn toàn cuộc Tổng tiến công và nổi dậy mùa Xuân 1975?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chiến dịch Hồ Chí Minh"
+              },
+              {
+                "id": "b",
+                "text": "Chiến dịch Huế – Đà Nẵng"
+              },
+              {
+                "id": "c",
+                "text": "Chiến dịch Tây Nguyên"
+              },
+              {
+                "id": "d",
+                "text": "Chiến dịch Đường 9"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "11 giờ 30 phút ngày 30/4/1975, giải phóng hoàn toàn miền Nam."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968 có tác động lớn nhất là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Mở ra bước ngoặt, buộc Mỹ phải xuống thang và ngồi vào bàn đàm phán Paris"
+              },
+              {
+                "id": "b",
+                "text": "Kết thúc hoàn toàn chiến tranh ngay năm 1968"
+              },
+              {
+                "id": "c",
+                "text": "Bắt đầu chiến tranh chống Pháp"
+              },
+              {
+                "id": "d",
+                "text": "Thành lập ASEAN"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Làm lung lay ý chí xâm lược của Mỹ."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trận “Điện Biên Phủ trên không” tháng 12/1972 diễn ra chủ yếu tại:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hà Nội, Hải Phòng"
+              },
+              {
+                "id": "b",
+                "text": "Sài Gòn"
+              },
+              {
+                "id": "c",
+                "text": "Huế"
+              },
+              {
+                "id": "d",
+                "text": "Đà Nẵng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đánh bại cuộc tập kích bằng máy bay chiến lược B-52 của Mỹ."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong kháng chiến chống Mỹ, miền Bắc giữ vai trò chiến lược gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hậu phương lớn chi viện cho tiền tuyến lớn miền Nam"
+              },
+              {
+                "id": "b",
+                "text": "Trung lập hoàn toàn"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ ngoại giao"
+              },
+              {
+                "id": "d",
+                "text": "Tiền tuyến duy nhất"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Vừa xây dựng CNXH vừa chi viện sức người sức của cho miền Nam."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ba chiến dịch lớn liên tiếp trong cuộc Tổng tiến công và nổi dậy mùa Xuân 1975 lần lượt là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tây Nguyên $\\rightarrow$ Huế – Đà Nẵng $\\rightarrow$ Hồ Chí Minh"
+              },
+              {
+                "id": "b",
+                "text": "Biên giới $\\rightarrow$ Việt Bắc $\\rightarrow$ Điện Biên Phủ"
+              },
+              {
+                "id": "c",
+                "text": "Đồng khởi $\\rightarrow$ Ấp Bắc $\\rightarrow$ Bình Giã"
+              },
+              {
+                "id": "d",
+                "text": "Hồ Chí Minh $\\rightarrow$ Tây Nguyên $\\rightarrow$ Huế"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Diễn ra thần tốc từ tháng 3 đến 30/4/1975."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ý nghĩa vĩ đại của Đại thắng mùa Xuân 1975 là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Kết thúc 30 năm chiến tranh giải phóng, thống nhất đất nước"
+              },
+              {
+                "id": "b",
+                "text": "Chia cắt đất nước thêm 20 năm"
+              },
+              {
+                "id": "c",
+                "text": "Gia nhập NATO"
+              },
+              {
+                "id": "d",
+                "text": "Bắt đầu thời kì Pháp thuộc"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mở ra kỉ nguyên độc lập, thống nhất, đi lên CNXH."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mặt trận Dân tộc Giải phóng miền Nam Việt Nam ra đời vào ngày nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "20/12/1960"
+              },
+              {
+                "id": "b",
+                "text": "19/12/1946"
+              },
+              {
+                "id": "c",
+                "text": "07/5/1954"
+              },
+              {
+                "id": "d",
+                "text": "27/01/1973"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Là kết quả trực tiếp của phong trào Đồng khởi."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký ngày 27/01/{{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1973"
+              ]
+            },
+            "explanation": "Mốc son ngoại giao lịch sử."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các sự kiện kháng chiến chống Mỹ theo thứ tự thời gian:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Phong trào Đồng khởi (1960)"
+              },
+              {
+                "id": "s2",
+                "text": "Tết Mậu Thân (1968)"
+              },
+              {
+                "id": "s3",
+                "text": "Hiệp định Paris (1973)"
+              },
+              {
+                "id": "s4",
+                "text": "Đại thắng mùa Xuân (1975)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "Tiến trình 4 cột mốc lớn."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sau ngày thống nhất, Việt Nam chính thức đổi tên thành Cộng hòa Xã hội Chủ nghĩa Việt Nam vào năm nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "1976"
+              },
+              {
+                "id": "b",
+                "text": "1975"
+              },
+              {
+                "id": "c",
+                "text": "1986"
+              },
+              {
+                "id": "d",
+                "text": "1995"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Kỳ họp thứ nhất Quốc hội khóa VI (tháng 7/1976)."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Lịch sử (Đề số 04 - Công cuộc Đổi mới 1986)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đại hội đại biểu toàn quốc nào của Đảng đã khởi xướng đường lối Đổi mới đất nước?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đại hội VI (12/1986)"
+              },
+              {
+                "id": "b",
+                "text": "Đại hội IV (1976)"
+              },
+              {
+                "id": "c",
+                "text": "Đại hội IX (2001)"
+              },
+              {
+                "id": "d",
+                "text": "Đại hội XIII (2021)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đổi mới toàn diện, trọng tâm là đổi mới kinh tế."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong đường lối Đổi mới năm 1986, lĩnh vực nào được xác định là **trọng tâm**?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Kinh tế"
+              },
+              {
+                "id": "b",
+                "text": "Quân sự"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ nghệ thuật"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ thể thao"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đổi mới kinh tế là nền tảng ổn định xã hội."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một trong những thành tựu nổi bật nhất về nông nghiệp Việt Nam thời kì đầu Đổi mới là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Từ nước thiếu lương thực trở thành nước xuất khẩu gạo hàng đầu thế giới"
+              },
+              {
+                "id": "b",
+                "text": "Giảm hoàn toàn sản xuất lúa gạo"
+              },
+              {
+                "id": "c",
+                "text": "Đóng cửa thị trường nông sản"
+              },
+              {
+                "id": "d",
+                "text": "Không ứng dụng khoa học kĩ thuật"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhờ chính sách Khoán 10 (1988)."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Việt Nam chính thức gia nhập Tổ chức Thương mại Thế giới (WTO) vào năm nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "2007"
+              },
+              {
+                "id": "b",
+                "text": "1995"
+              },
+              {
+                "id": "c",
+                "text": "1986"
+              },
+              {
+                "id": "d",
+                "text": "2015"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tháng 1/2007, Việt Nam trở thành thành viên thứ 150 của WTO."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Bản chất của công cuộc Đổi mới ở Việt Nam là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đổi mới cách thức, cơ chế quản lí để xây dựng CNXH hiệu quả hơn"
+              },
+              {
+                "id": "b",
+                "text": "Từ bỏ hoàn toàn độc lập dân tộc"
+              },
+              {
+                "id": "c",
+                "text": "Đóng cửa nền kinh tế"
+              },
+              {
+                "id": "d",
+                "text": "Phủ nhận toàn bộ lịch sử"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Không thay đổi mục tiêu độc lập dân tộc gắn liền CNXH."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Việt Nam và Hoa Kỳ chính thức bình thường hóa quan hệ ngoại giao vào năm nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "1995"
+              },
+              {
+                "id": "b",
+                "text": "1986"
+              },
+              {
+                "id": "c",
+                "text": "2000"
+              },
+              {
+                "id": "d",
+                "text": "2007"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ngày 11/7/1995."
+          }
+        },
+        {
+          "nodeKey": "su_hcm",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đường lối đối ngoại cơ bản của Việt Nam hiện nay là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Độc lập, tự chủ, hòa bình, hợp tác, đa phương hóa, đa dạng hóa"
+              },
+              {
+                "id": "b",
+                "text": "Liên minh quân sự khép kín"
+              },
+              {
+                "id": "c",
+                "text": "Đối đầu với các nước lớn"
+              },
+              {
+                "id": "d",
+                "text": "Cô lập khỏi khu vực"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đảm bảo lợi ích quốc gia – dân tộc trên cơ sở luật pháp quốc tế."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sự kiện nào đánh dấu Việt Nam chính thức thoát khỏi khủng hoảng kinh tế – xã hội?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Năm 1996 (Đại hội VIII)"
+              },
+              {
+                "id": "b",
+                "text": "Năm 1986"
+              },
+              {
+                "id": "c",
+                "text": "Năm 1975"
+              },
+              {
+                "id": "d",
+                "text": "Năm 1990"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mở đầu thời kì đẩy mạnh công nghiệp hóa, hiện đại hóa."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong hội nhập quốc tế, Việt Nam đã tham gia nhiều hiệp định thương mại tự do thế hệ mới như:",
+            "options": [
+              {
+                "id": "a",
+                "text": "CPTPP và EVFTA"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ các hiệp ước quân sự"
+              },
+              {
+                "id": "c",
+                "text": "Không kí hiệp định nào"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ thương mại nội địa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Giúp mở rộng thị trường xuất khẩu toàn cầu."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Công cuộc Đổi mới ở Việt Nam chính thức bắt đầu từ tháng 12 năm {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1986"
+              ]
+            },
+            "explanation": "Đại hội đại biểu toàn quốc lần thứ VI."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép năm với dấu mốc hội nhập quốc tế của Việt Nam:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "1995"
+              },
+              {
+                "id": "l2",
+                "text": "1998"
+              },
+              {
+                "id": "l3",
+                "text": "2007"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Gia nhập WTO"
+              },
+              {
+                "id": "r2",
+                "text": "Gia nhập ASEAN"
+              },
+              {
+                "id": "r3",
+                "text": "Gia nhập APEC"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Tiến trình hội nhập sâu rộng của Việt Nam."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Bài học hàng đầu được Đảng ta rút ra trong suốt quá trình Đổi mới là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Quán triệt tư tưởng 'lấy dân làm gốc'"
+              },
+              {
+                "id": "b",
+                "text": "Tách rời phát triển kinh tế và xã hội"
+              },
+              {
+                "id": "c",
+                "text": "Hạn chế giao lưu quốc tế"
+              },
+              {
+                "id": "d",
+                "text": "Bỏ qua đổi mới công nghệ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Sức mạnh nhân dân là cội nguồn mọi thành công."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề thi thử THPT Quốc gia 2026 — Lịch sử (Đề số 05 - Hồ Chí Minh & Tổng hợp)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "su_hcm",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ngày 05/6/1911, Nguyễn Tất Thành rời Bến cảng Nhà Rồng ra đi tìm đường cứu nước nhằm mục đích gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tìm con đường giải phóng dân tộc đúng đắn cho nhân dân Việt Nam"
+              },
+              {
+                "id": "b",
+                "text": "Du lịch châu Âu"
+              },
+              {
+                "id": "c",
+                "text": "Kinh doanh hàng hải"
+              },
+              {
+                "id": "d",
+                "text": "Học vẽ tranh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mở đầu hành trình vĩ đại kéo dài 30 năm."
+          }
+        },
+        {
+          "nodeKey": "su_hcm",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Năm 1920, sự kiện nào giúp Nguyễn Ái Quốc tìm thấy con đường cứu nước đúng đắn?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đọc Sơ thảo lần thứ nhất Luận cương về vấn đề dân tộc và thuộc địa của Lênin"
+              },
+              {
+                "id": "b",
+                "text": "Ký Hiệp định Giơnevơ"
+              },
+              {
+                "id": "c",
+                "text": "Về nước ở Cao Bằng"
+              },
+              {
+                "id": "d",
+                "text": "Thành lập ASEAN"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Khẳng định con đường cách mạng vô sản."
+          }
+        },
+        {
+          "nodeKey": "su_hcm",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đầu năm 1930, Nguyễn Ái Quốc chủ trì Hội nghị hợp nhất các tổ chức cộng sản để thành lập:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Đảng Cộng sản Việt Nam"
+              },
+              {
+                "id": "b",
+                "text": "Liên hợp quốc"
+              },
+              {
+                "id": "c",
+                "text": "Mặt trận Việt Minh"
+              },
+              {
+                "id": "d",
+                "text": "UNESCO"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chấm dứt khủng hoảng về đường lối và giai cấp lãnh đạo."
+          }
+        },
+        {
+          "nodeKey": "su_hcm",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Năm 1987, UNESCO đã vinh danh Chủ tịch Hồ Chí Minh là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam"
+              },
+              {
+                "id": "b",
+                "text": "Tổng thư kí Liên hợp quốc"
+              },
+              {
+                "id": "c",
+                "text": "Chủ tịch Hội đồng Bảo an"
+              },
+              {
+                "id": "d",
+                "text": "Nhà vật lí học"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nghị quyết 24C/18.65 của UNESCO."
+          }
+        },
+        {
+          "nodeKey": "su_hcm",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Mặt trận Việt Minh (1941) do Nguyễn Ái Quốc sáng lập đặt nhiệm vụ hàng đầu là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Giải phóng dân tộc"
+              },
+              {
+                "id": "b",
+                "text": "Phát triển thương mại quốc tế"
+              },
+              {
+                "id": "c",
+                "text": "Đánh thuế đất"
+              },
+              {
+                "id": "d",
+                "text": "Xây dựng đường sắt"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đặt quyền lợi tối cao của dân tộc lên trên hết."
+          }
+        },
+        {
+          "nodeKey": "su_thegioi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tổ chức nào của Liên hợp quốc có nhiệm vụ hợp tác về giáo dục, khoa học và văn hóa?",
+            "options": [
+              {
+                "id": "a",
+                "text": "UNESCO"
+              },
+              {
+                "id": "b",
+                "text": "WHO"
+              },
+              {
+                "id": "c",
+                "text": "UNICEF"
+              },
+              {
+                "id": "d",
+                "text": "IMF"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "UNESCO vinh danh nhiều di sản thế giới của Việt Nam."
+          }
+        },
+        {
+          "nodeKey": "su_cmt8",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong Cách mạng tháng Tám 1945, ba thành phố lớn giành chính quyền lần lượt là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hà Nội (19/8) $\\rightarrow$ Huế (23/8) $\\rightarrow$ Sài Gòn (25/8)"
+              },
+              {
+                "id": "b",
+                "text": "Sài Gòn $\\rightarrow$ Huế $\\rightarrow$ Hà Nội"
+              },
+              {
+                "id": "c",
+                "text": "Huế $\\rightarrow$ Hà Nội $\\rightarrow$ Sài Gòn"
+              },
+              {
+                "id": "d",
+                "text": "Hà Nội $\\rightarrow$ Sài Gòn $\\rightarrow$ Huế"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tạo hiệu ứng dây chuyền quyết định thắng lợi toàn quốc."
+          }
+        },
+        {
+          "nodeKey": "su_khangchien",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chiến dịch nào được mệnh danh là 'lừng lẫy năm châu, chấn động địa cầu'?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Điện Biên Phủ (1954)"
+              },
+              {
+                "id": "b",
+                "text": "Việt Bắc (1947)"
+              },
+              {
+                "id": "c",
+                "text": "Biên giới (1950)"
+              },
+              {
+                "id": "d",
+                "text": "Đồng khởi (1960)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cổ vũ mạnh mẽ phong trào giải phóng dân tộc Á, Phi, Mỹ Latinh."
+          }
+        },
+        {
+          "nodeKey": "su_doimoi",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nguyên tắc quan trọng trong hội nhập kinh tế quốc tế của Việt Nam là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hòa nhập nhưng không hòa tan, giữ vững độc lập chủ quyền"
+              },
+              {
+                "id": "b",
+                "text": "Từ bỏ bản sắc văn hóa dân tộc"
+              },
+              {
+                "id": "c",
+                "text": "Phụ thuộc hoàn toàn vào một đối tác"
+              },
+              {
+                "id": "d",
+                "text": "Đóng cửa biên giới"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bảo đảm tự chủ kinh tế và bản sắc văn hóa."
+          }
+        },
+        {
+          "nodeKey": "su_hcm",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Chủ tịch Hồ Chí Minh đọc bản *Tuyên ngôn Độc lập* vào ngày 02 tháng 09 năm {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "1945"
+              ]
+            },
+            "explanation": "Khai sinh nước Việt Nam Dân chủ Cộng hòa."
+          }
+        },
+        {
+          "nodeKey": "su_hcm",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các dấu mốc cuộc đời hoạt động của Hồ Chí Minh:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Ra đi tìm đường cứu nước (1911)"
+              },
+              {
+                "id": "s2",
+                "text": "Sáng lập Đảng Cộng sản Việt Nam (1930)"
+              },
+              {
+                "id": "s3",
+                "text": "Đọc Tuyên ngôn Độc lập (1945)"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "explanation": "Ba cột mốc lịch sử trọng đại."
+          }
+        },
+        {
+          "nodeKey": "su_asean",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Di sản văn hóa nào của Việt Nam được UNESCO ghi danh là Di sản văn hóa thế giới?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phố cổ Hội An và Quần thể di tích Cố đô Huế"
+              },
+              {
+                "id": "b",
+                "text": "Tháp Eiffel"
+              },
+              {
+                "id": "c",
+                "text": "Kim tự tháp Giza"
+              },
+              {
+                "id": "d",
+                "text": "Vạn Lý Trường Thành"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Việt Nam sở hữu nhiều di sản thiên nhiên và văn hóa thế giới."
+          }
+        }
+      ]
+    }
+  ]
+}

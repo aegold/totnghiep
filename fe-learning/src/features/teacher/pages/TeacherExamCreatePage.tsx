@@ -20,6 +20,7 @@ import { Input } from '@/components/ui/input';
 import {
   createEmptyResponse,
   DynamicQuestionRenderer,
+  RichText,
   type AnyQuestionPayload,
   type QuestionType,
 } from '@/features/question-engine';
@@ -487,7 +488,10 @@ export function TeacherExamCreatePage(): ReactElement {
                               <span className="text-xs text-slate-500">{row.nodeName}</span>
                             )}
                           </div>
-                          <p className="line-clamp-2 text-sm text-slate-800">{row.prompt}</p>
+                          <RichText
+                            content={row.prompt}
+                            className="line-clamp-2 text-sm text-slate-800"
+                          />
                         </div>
                         <Button
                           type="button"

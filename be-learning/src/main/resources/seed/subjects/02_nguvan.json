@@ -1,0 +1,2248 @@
+{
+  "subject": {
+    "code": "NGUVAN",
+    "name": "Ngữ văn THPT",
+    "description": "Đọc hiểu ngữ liệu ngoài SGK, Thực hành Tiếng Việt, Nghị luận xã hội và Nghị luận văn học theo chương trình GDPT 2018.",
+    "teacherUsername": "teacher1"
+  },
+  "nodes": [
+    {
+      "key": "van_truyen",
+      "name": "Truyện truyền kì & Truyện hiện đại",
+      "description": "Điểm nhìn trần thuật, người kể chuyện, tình huống truyện và nhân vật."
+    },
+    {
+      "key": "van_tho",
+      "name": "Thơ trữ tình & Yếu tố tượng trưng",
+      "description": "Cấu tứ, hình ảnh biểu tượng, vần nhịp và mạch cảm xúc."
+    },
+    {
+      "key": "van_kich",
+      "name": "Hài kịch, Phóng sự & Nhật kí",
+      "description": "Xung đột hài kịch, thủ pháp trào phúng và tính xác thực trong kí."
+    },
+    {
+      "key": "van_tiengviet",
+      "name": "Thực hành Tiếng Việt & Tu từ",
+      "description": "Biện pháp tu từ, phép liên kết, lỗi logic và phong cách ngôn ngữ."
+    },
+    {
+      "key": "van_nlxh",
+      "name": "Kĩ năng Nghị luận Xã hội",
+      "description": "Lập luận, dẫn chứng, phản đề và cấu trúc đoạn văn/bài văn NLXH."
+    },
+    {
+      "key": "van_nlvh",
+      "name": "Kĩ năng Nghị luận Văn học",
+      "description": "Phân tích, đánh giá và so sánh tác phẩm văn học."
+    }
+  ],
+  "prerequisites": [
+    {
+      "from": "van_tiengviet",
+      "to": "van_truyen"
+    },
+    {
+      "from": "van_tiengviet",
+      "to": "van_tho"
+    },
+    {
+      "from": "van_truyen",
+      "to": "van_kich"
+    },
+    {
+      "from": "van_tiengviet",
+      "to": "van_nlxh"
+    },
+    {
+      "from": "van_truyen",
+      "to": "van_nlvh"
+    },
+    {
+      "from": "van_tho",
+      "to": "van_nlvh"
+    }
+  ],
+  "course": {
+    "title": "Ngữ văn 12 — Đọc hiểu Ngữ liệu mới & Viết Nghị luận (GDPT 2018)",
+    "description": "Rèn luyện kỹ năng đọc hiểu nhanh, nắm vững đặc trưng thể loại và kỹ thuật viết bài đạt điểm cao theo cấu trúc đề mới."
+  },
+  "chapters": [
+    {
+      "title": "Chương 1: Thể loại Truyện & Điểm nhìn Trần thuật",
+      "lessons": [
+        {
+          "title": "Bài 1.1: Ngôi kể & Điểm nhìn trong truyện hiện đại",
+          "nodeKey": "van_truyen",
+          "materials": [
+            {
+              "type": "PDF",
+              "title": "Sổ tay Trọng tâm Ngữ văn 12 (PDF)",
+              "fileUrl": "/uploads/materials/ngu_van_12_chuyen_de.pdf",
+              "totalSlides": 14,
+              "textContent": "Tổng hợp đặc trưng thể loại, biện pháp tu từ và cấu trúc viết nghị luận Ngữ văn 12 GDPT 2018."
+            },
+            {
+              "type": "DOCUMENT",
+              "title": "Phân biệt Người kể chuyện và Điểm nhìn",
+              "textContent": "### 1. Ngôi thứ nhất (xưng *tôi*)\nTạo độ chân thực, trực tiếp bộc lộ tâm tư nhưng bị giới hạn thông tin.\n### 2. Ngôi thứ ba (giấu mình)\n- **Điểm nhìn toàn tri:** Biết mọi suy nghĩ, quá khứ, tương lai của các nhân vật.\n- **Điểm nhìn hạn tri:** Chỉ quan sát và kể qua lăng kính của một nhân vật cụ thể."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.2: Truyện truyền kì & Yếu tố kì ảo",
+          "nodeKey": "van_truyen",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Đặc trưng Truyện truyền kì",
+              "textContent": "Kết hợp hài hòa giữa **hiện thực** và **kì ảo** (thần tiên, ma quỷ, cõi âm). Yếu tố kì ảo không chỉ tạo sức hấp dẫn mà còn giúp tác giả phê phán hiện thực và gửi gắm khát vọng công lí, nhân nghĩa."
+            }
+          ]
+        },
+        {
+          "title": "Bài 1.3: Tình huống truyện & Chi tiết nghệ thuật",
+          "nodeKey": "van_truyen",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Cách khai thác tình huống truyện",
+              "textContent": "Tình huống truyện là **sự kiện đặc biệt** buộc nhân vật bộc lộ bản chất, tính cách và tư tưởng tác phẩm. Ví dụ: tình huống nhận thức, tình huống hành động, tình huống tâm lí."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 2: Thơ trữ tình, Hài kịch & Kí",
+      "lessons": [
+        {
+          "title": "Bài 2.1: Cấu tứ & Hình ảnh biểu tượng trong thơ",
+          "nodeKey": "van_tho",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Đọc hiểu Thơ hiện đại có yếu tố tượng trưng",
+              "textContent": "**Cấu tứ** là cách nhà thơ tổ chức mạch cảm xúc, hình ảnh và nhịp điệu. **Yếu tố tượng trưng** gợi ra tầng nghĩa hàm ẩn, khơi mở liên tưởng đa chiều thay vì chỉ tả thực bề mặt."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.2: Xung đột & Thủ pháp trào phúng trong Hài kịch",
+          "nodeKey": "van_kich",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Đặc trưng nghệ thuật Hài kịch",
+              "textContent": "Tiếng cười hài kịch bật ra từ sự mâu thuẫn giữa **vẻ ngoài** và **bản chất thật**. Các thủ pháp chính: phóng đại, tương phản, lặp lại, chơi chữ và nhại giọng."
+            }
+          ]
+        },
+        {
+          "title": "Bài 2.3: Phóng sự, Nhật kí & Tính phi hư cấu",
+          "nodeKey": "van_kich",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Giá trị thông tin trong thể loại Kí",
+              "textContent": "Phóng sự và nhật kí thuộc văn học **phi hư cấu**: đề cao sự kiện có thật, mốc thời gian, địa danh, số liệu xác thực đan xen cái nhìn chủ quan giàu cảm xúc của người viết."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 3: Thực hành Tiếng Việt & Đọc hiểu",
+      "lessons": [
+        {
+          "title": "Bài 3.1: Các biện pháp tu từ thường gặp",
+          "nodeKey": "van_tiengviet",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Công thức nêu tác dụng biện pháp tu từ",
+              "textContent": "1. **Chỉ ra** biện pháp và từ ngữ chứa nó.\n2. **Về nghệ thuật:** Tạo nhịp điệu, tăng tính gợi hình, gợi cảm, sinh động.\n3. **Về nội dung:** Nhấn mạnh đối tượng, tư tưởng chính của đoạn văn.\n4. **Về thái độ:** Thể hiện tình cảm của tác giả (yêu mến, trân trọng, phê phán...)."
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.2: Phép liên kết câu và đoạn văn",
+          "nodeKey": "van_tiengviet",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "5 phép liên kết hình thức cơ bản",
+              "textContent": "- **Phép lặp:** Lặp từ ngữ.\n- **Phép nối:** Dùng quan hệ từ (*nhưng, tuy nhiên, vì vậy...*).\n- **Phép thế:** Dùng đại từ hoặc từ đồng nghĩa (*họ, điều đó, ông...*).\n- **Phép liên tưởng:** Các từ cùng trường nghĩa.\n- **Phép đồng nghĩa/trái nghĩa.**"
+            }
+          ]
+        },
+        {
+          "title": "Bài 3.3: Nhận diện & sửa lỗi logic, lỗi câu",
+          "nodeKey": "van_tiengviet",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Các lỗi diễn đạt cần tránh",
+              "textContent": "Tránh **lỗi mơ hồ nghĩa** (hiểu nhiều cách), **lỗi dùng sai từ Hán Việt**, **thiếu chủ ngữ/vị ngữ** và **so sánh khập khiễng**."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chương 4: Kỹ năng Viết Nghị luận Xã hội & Văn học",
+      "lessons": [
+        {
+          "title": "Bài 4.1: Cấu trúc Đoạn văn Nghị luận xã hội",
+          "nodeKey": "van_nlxh",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Dàn ý chuẩn 5 phần cho đoạn NLXH 200 chữ",
+              "textContent": "1. Mở đoạn (nêu vấn đề).\n2. Giải thích ngắn gọn.\n3. Bàn luận (ý nghĩa/tác hại + 1 dẫn chứng tiêu biểu).\n4. Phản đề / Mở rộng.\n5. Bài học nhận thức và hành động."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.2: Bài văn Nghị luận so sánh hai tác phẩm",
+          "nodeKey": "van_nlvh",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Quy trình viết bài NLVH so sánh",
+              "textContent": "Giới thiệu 2 tác phẩm → Khái quát từng tác phẩm → Chỉ ra **điểm tương đồng** → Chỉ ra **điểm khác biệt** (nội dung & nghệ thuật) → **Lí giải** nguyên nhân (bối cảnh, phong cách tác giả) → Đánh giá chung."
+            }
+          ]
+        },
+        {
+          "title": "Bài 4.3: Luyện viết luận điểm & dẫn chứng thuyết phục",
+          "nodeKey": "van_nlvh",
+          "materials": [
+            {
+              "type": "DOCUMENT",
+              "title": "Tiêu chí đánh giá bài viết đạt điểm cao",
+              "textContent": "Luận điểm rõ ràng, mạch lạc; lí lẽ sắc bén kết hợp dẫn chứng xác thực, mới mẻ; diễn đạt giàu hình ảnh, không mắc lỗi chính tả và ngữ pháp."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "title": "Đề luyện tập Ngữ văn 12 (Đề số 01 - Đọc hiểu & Tiếng Việt)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Biện pháp tu từ nào được sử dụng trong câu “Những buổi sáng mùa thu ở vùng trung du bao giờ cũng đến rất khẽ”?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nhân hóa"
+              },
+              {
+                "id": "b",
+                "text": "So sánh"
+              },
+              {
+                "id": "c",
+                "text": "Hoán dụ"
+              },
+              {
+                "id": "d",
+                "text": "Nói quá"
+              }
+            ],
+            "passage": "“Những buổi sáng mùa thu ở vùng trung du bao giờ cũng đến rất khẽ. Sương còn vương trên từng lá chè xanh, mùi đất ẩm lẫn hương cốm mới thoảng qua gió nhẹ. Người làng tôi vẫn tin rằng, đi qua bao nhiêu phố thị ồn ào, thứ giữ chân con người ở lại sâu nhất vẫn là một góc sân cũ và tiếng gọi nhau đi học của tuổi thơ.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Động từ “đến” và từ láy “rất khẽ” nhân hóa mùa thu như một con người nhẹ nhàng bước tới."
+          }
+        },
+        {
+          "nodeKey": "van_truyen",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đoạn văn trên được viết theo ngôi kể nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ngôi thứ nhất"
+              },
+              {
+                "id": "b",
+                "text": "Ngôi thứ ba"
+              },
+              {
+                "id": "c",
+                "text": "Ngôi thứ hai"
+              },
+              {
+                "id": "d",
+                "text": "Đan xen ngôi thứ nhất và thứ hai"
+              }
+            ],
+            "passage": "“Những buổi sáng mùa thu ở vùng trung du bao giờ cũng đến rất khẽ. Sương còn vương trên từng lá chè xanh, mùi đất ẩm lẫn hương cốm mới thoảng qua gió nhẹ. Người làng tôi vẫn tin rằng, đi qua bao nhiêu phố thị ồn ào, thứ giữ chân con người ở lại sâu nhất vẫn là một góc sân cũ và tiếng gọi nhau đi học của tuổi thơ.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Người kể chuyện xưng “làng tôi”, thể hiện góc nhìn cá nhân ngôi thứ nhất."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phương thức biểu đạt chính của đoạn văn trên là gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Biểu cảm kết hợp miêu tả"
+              },
+              {
+                "id": "b",
+                "text": "Nghị luận"
+              },
+              {
+                "id": "c",
+                "text": "Thuyết minh"
+              },
+              {
+                "id": "d",
+                "text": "Hành chính - công vụ"
+              }
+            ],
+            "passage": "“Những buổi sáng mùa thu ở vùng trung du bao giờ cũng đến rất khẽ. Sương còn vương trên từng lá chè xanh, mùi đất ẩm lẫn hương cốm mới thoảng qua gió nhẹ. Người làng tôi vẫn tin rằng, đi qua bao nhiêu phố thị ồn ào, thứ giữ chân con người ở lại sâu nhất vẫn là một góc sân cũ và tiếng gọi nhau đi học của tuổi thơ.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Đoạn văn miêu tả cảnh thu trung du kết hợp bộc lộ cảm xúc hoài niệm."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Từ “mùi đất ẩm lẫn hương cốm mới” tác động trực tiếp vào giác quan nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thị giác"
+              },
+              {
+                "id": "b",
+                "text": "Khứu giác"
+              },
+              {
+                "id": "c",
+                "text": "Thính giác"
+              },
+              {
+                "id": "d",
+                "text": "Xúc giác"
+              }
+            ],
+            "passage": "“Những buổi sáng mùa thu ở vùng trung du bao giờ cũng đến rất khẽ. Sương còn vương trên từng lá chè xanh, mùi đất ẩm lẫn hương cốm mới thoảng qua gió nhẹ. Người làng tôi vẫn tin rằng, đi qua bao nhiêu phố thị ồn ào, thứ giữ chân con người ở lại sâu nhất vẫn là một góc sân cũ và tiếng gọi nhau đi học của tuổi thơ.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "“Mùi”, “hương” là các từ ngữ cảm nhận bằng khứu giác."
+          }
+        },
+        {
+          "nodeKey": "van_truyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ý nào sau đây thể hiện đúng nhất tư tưởng chính của đoạn trích?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phê phán đời sống phố thị hiện đại"
+              },
+              {
+                "id": "b",
+                "text": "Ca ngợi vẻ đẹp và sự gắn bó sâu nặng với quê hương tuổi thơ"
+              },
+              {
+                "id": "c",
+                "text": "Kể lại một chuyến du lịch vùng trung du"
+              },
+              {
+                "id": "d",
+                "text": "Giải thích quá trình làm cốm mới"
+              }
+            ],
+            "passage": "“Những buổi sáng mùa thu ở vùng trung du bao giờ cũng đến rất khẽ. Sương còn vương trên từng lá chè xanh, mùi đất ẩm lẫn hương cốm mới thoảng qua gió nhẹ. Người làng tôi vẫn tin rằng, đi qua bao nhiêu phố thị ồn ào, thứ giữ chân con người ở lại sâu nhất vẫn là một góc sân cũ và tiếng gọi nhau đi học của tuổi thơ.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Câu kết nhấn mạnh thứ giữ chân con người sâu nhất vẫn là góc sân cũ và kí ức tuổi thơ."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phép liên kết câu nào dùng các từ *tuy nhiên, nhưng, vì vậy, do đó*?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phép nối"
+              },
+              {
+                "id": "b",
+                "text": "Phép lặp"
+              },
+              {
+                "id": "c",
+                "text": "Phép thế"
+              },
+              {
+                "id": "d",
+                "text": "Phép liên tưởng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Các quan hệ từ và từ nối tạo nên phép liên kết nối."
+          }
+        },
+        {
+          "nodeKey": "van_truyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ưu điểm nổi bật của điểm nhìn ngôi thứ ba toàn tri là gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tạo cảm giác tâm sự riêng tư nhất"
+              },
+              {
+                "id": "b",
+                "text": "Bao quát được toàn bộ sự kiện và thế giới nội tâm của nhiều nhân vật"
+              },
+              {
+                "id": "c",
+                "text": "Giảm tính khách quan của câu chuyện"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ kể những gì nhân vật chính thấy"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Người kể chuyện toàn tri có thể di chuyển tự do và thấu hiểu nhiều nhân vật."
+          }
+        },
+        {
+          "nodeKey": "van_tho",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong thơ ca, yếu tố nào quyết định chủ yếu đến nhạc tính của câu thơ?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Vần và nhịp"
+              },
+              {
+                "id": "b",
+                "text": "Tên tác giả"
+              },
+              {
+                "id": "c",
+                "text": "Số trang in"
+              },
+              {
+                "id": "d",
+                "text": "Dung lượng khổ giấy"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Vần, thanh điệu và cách ngắt nhịp tạo nên nhạc tính đặc trưng của thơ."
+          }
+        },
+        {
+          "nodeKey": "van_kich",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Đặc điểm nổi bật nhất phân biệt văn học phi hư cấu (phóng sự, nhật kí) với truyện ngắn hư cấu là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tính xác thực của thông tin, thời gian, địa danh, số liệu"
+              },
+              {
+                "id": "b",
+                "text": "Luôn có yếu tố thần kì"
+              },
+              {
+                "id": "c",
+                "text": "Không có nhân vật"
+              },
+              {
+                "id": "d",
+                "text": "Viết hoàn toàn bằng vần thơ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thể loại phi hư cấu luôn đặt tính xác thực làm nền tảng."
+          }
+        },
+        {
+          "nodeKey": "van_nlxh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong đoạn văn nghị luận xã hội, phần “phản đề” nhằm mục đích gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Làm bài viết dài hơn"
+              },
+              {
+                "id": "b",
+                "text": "Xem xét vấn đề đa chiều, bác bỏ quan niệm lệch lạc để lập luận chặt chẽ hơn"
+              },
+              {
+                "id": "c",
+                "text": "Lặp lại nguyên văn phần mở đoạn"
+              },
+              {
+                "id": "d",
+                "text": "Thay thế hoàn toàn dẫn chứng"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Phản đề giúp tư duy biện chứng, tăng sức thuyết phục cho lập luận."
+          }
+        },
+        {
+          "nodeKey": "van_nlxh",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp đúng thứ tự cấu trúc chuẩn của đoạn văn nghị luận xã hội 200 chữ:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Mở đoạn: Nêu vấn đề cần nghị luận"
+              },
+              {
+                "id": "s2",
+                "text": "Giải thích ngắn gọn khái niệm cốt lõi"
+              },
+              {
+                "id": "s3",
+                "text": "Phân tích ý nghĩa và đưa dẫn chứng thực tế"
+              },
+              {
+                "id": "s4",
+                "text": "Phản đề và rút ra bài học hành động"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "Cấu trúc logic giúp đoạn NLXH mạch lạc, đầy đủ ý."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Biện pháp tu từ dùng tên sự vật này gọi tên sự vật khác dựa trên nét tương đồng được gọi là {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "ẩn dụ",
+                "Ẩn dụ"
+              ]
+            },
+            "explanation": "Ẩn dụ dựa trên quan hệ tương đồng; hoán dụ dựa trên quan hệ gần gũi."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề luyện tập Ngữ văn 12 (Đề số 02 - Đọc hiểu Nghị luận)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "van_nlxh",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Theo đoạn trích, thế nào là “người biết lắng nghe”?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Người im lặng chờ đến lượt nói"
+              },
+              {
+                "id": "b",
+                "text": "Người đủ kiên nhẫn hiểu cả những điều chưa thốt thành lời"
+              },
+              {
+                "id": "c",
+                "text": "Người luôn đồng ý với mọi ý kiến"
+              },
+              {
+                "id": "d",
+                "text": "Người ít giao tiếp"
+              }
+            ],
+            "passage": "“Người biết lắng nghe không phải là người im lặng chờ đến lượt mình nói, mà là người đủ kiên nhẫn để hiểu cả những điều chưa được thốt thành lời. Giữa một thế giới ai cũng vội vàng phát biểu, sự lắng nghe sâu sắc trở thành một món quà hiếm có.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Trích trực tiếp câu đầu tiên của ngữ liệu."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Biện pháp tu từ trong cụm “sự lắng nghe sâu sắc trở thành một món quà hiếm có” là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ẩn dụ"
+              },
+              {
+                "id": "b",
+                "text": "Hoán dụ"
+              },
+              {
+                "id": "c",
+                "text": "Nói giảm nói tránh"
+              },
+              {
+                "id": "d",
+                "text": "Điệp từ"
+              }
+            ],
+            "passage": "“Người biết lắng nghe không phải là người im lặng chờ đến lượt mình nói, mà là người đủ kiên nhẫn để hiểu cả những điều chưa được thốt thành lời. Giữa một thế giới ai cũng vội vàng phát biểu, sự lắng nghe sâu sắc trở thành một món quà hiếm có.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "So sánh ngầm “sự lắng nghe” với “món quà hiếm có” là biện pháp ẩn dụ."
+          }
+        },
+        {
+          "nodeKey": "van_nlxh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phong cách ngôn ngữ chính của đoạn trích trên là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chính luận"
+              },
+              {
+                "id": "b",
+                "text": "Sinh hoạt"
+              },
+              {
+                "id": "c",
+                "text": "Khoa học"
+              },
+              {
+                "id": "d",
+                "text": "Hành chính"
+              }
+            ],
+            "passage": "“Người biết lắng nghe không phải là người im lặng chờ đến lượt mình nói, mà là người đủ kiên nhẫn để hiểu cả những điều chưa được thốt thành lời. Giữa một thế giới ai cũng vội vàng phát biểu, sự lắng nghe sâu sắc trở thành một món quà hiếm có.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Ngữ liệu bàn luận về một vấn đề tư tưởng, đạo lí giao tiếp."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thao tác lập luận nổi bật nhất được sử dụng trong câu 1 của đoạn trích là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Giải thích (kết hợp bác bỏ)"
+              },
+              {
+                "id": "b",
+                "text": "Chứng minh"
+              },
+              {
+                "id": "c",
+                "text": "So sánh số liệu"
+              },
+              {
+                "id": "d",
+                "text": "Phân tích thơ"
+              }
+            ],
+            "passage": "“Người biết lắng nghe không phải là người im lặng chờ đến lượt mình nói, mà là người đủ kiên nhẫn để hiểu cả những điều chưa được thốt thành lời. Giữa một thế giới ai cũng vội vàng phát biểu, sự lắng nghe sâu sắc trở thành một món quà hiếm có.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Câu văn định nghĩa lại khái niệm 'lắng nghe' bằng cách bác bỏ cách hiểu hời hợt."
+          }
+        },
+        {
+          "nodeKey": "van_nlxh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thông điệp chính của tác giả trong đoạn trích là gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Khuyên mọi người hạn chế nói chuyện"
+              },
+              {
+                "id": "b",
+                "text": "Đề cao giá trị của sự lắng nghe chân thành, thấu cảm trong đời sống hiện đại"
+              },
+              {
+                "id": "c",
+                "text": "Phê phán sự phát triển của công nghệ"
+              },
+              {
+                "id": "d",
+                "text": "Khuyến khích tranh luận gay gắt"
+              }
+            ],
+            "passage": "“Người biết lắng nghe không phải là người im lặng chờ đến lượt mình nói, mà là người đủ kiên nhẫn để hiểu cả những điều chưa được thốt thành lời. Giữa một thế giới ai cũng vội vàng phát biểu, sự lắng nghe sâu sắc trở thành một món quà hiếm có.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Tác giả khẳng định sự lắng nghe sâu sắc là món quà hiếm và quý giá."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Từ “nhưng” trong câu văn thường biểu thị quan hệ ý nghĩa nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tương phản"
+              },
+              {
+                "id": "b",
+                "text": "Nguyên nhân - kết quả"
+              },
+              {
+                "id": "c",
+                "text": "Điều kiện - kết quả"
+              },
+              {
+                "id": "d",
+                "text": "Bổ sung"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "“Nhưng” là quan hệ từ chỉ sự tương phản, đối lập."
+          }
+        },
+        {
+          "nodeKey": "van_nlxh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Một dẫn chứng nghị luận xã hội được đánh giá tốt cần đảm bảo tiêu chí nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tiêu biểu, xác thực, gần gũi với vấn đề nghị luận"
+              },
+              {
+                "id": "b",
+                "text": "Càng dài càng tốt"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ lấy từ truyện cổ tích"
+              },
+              {
+                "id": "d",
+                "text": "Không cần gắn với luận điểm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Dẫn chứng cần đúng thực tế và phục vụ trực tiếp cho luận điểm."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Câu văn “Qua tác phẩm đã cho thấy tấm lòng nhân đạo của tác giả” mắc lỗi gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thiếu chủ ngữ do dùng thừa quan hệ từ “Qua”"
+              },
+              {
+                "id": "b",
+                "text": "Lỗi chính tả"
+              },
+              {
+                "id": "c",
+                "text": "Dùng sai dấu hỏi"
+              },
+              {
+                "id": "d",
+                "text": "Lặp từ quá nhiều"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bỏ từ “Qua” để “Tác phẩm” làm chủ ngữ của câu."
+          }
+        },
+        {
+          "nodeKey": "van_nlvh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi so sánh hai tác phẩm văn học, người viết KHÔNG nên bỏ qua bước nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Lí giải nguyên nhân của sự tương đồng và khác biệt"
+              },
+              {
+                "id": "b",
+                "text": "Chép nguyên văn cả hai tác phẩm"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ kể tiểu sử tác giả"
+              },
+              {
+                "id": "d",
+                "text": "Phủ nhận giá trị một tác phẩm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Lí giải từ bối cảnh, thời đại và phong cách giúp bài so sánh có chiều sâu."
+          }
+        },
+        {
+          "nodeKey": "van_kich",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong hài kịch, “mâu thuẫn giữa hình thức và bản chất” thường tạo ra điều gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tiếng cười châm biếm, phê phán"
+              },
+              {
+                "id": "b",
+                "text": "Cảm giác bi thương tuyệt đối"
+              },
+              {
+                "id": "c",
+                "text": "Thông tin khoa học khô khan"
+              },
+              {
+                "id": "d",
+                "text": "Nhịp điệu ru ngủ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Sự lệch pha giữa vỏ bọc sang trọng và bản chất tầm thường tạo nên tiếng cười trào phúng."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Biện pháp lặp lại một từ hoặc cụm từ ở đầu nhiều câu để nhấn mạnh ý gọi là {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "điệp ngữ",
+                "Điệp ngữ"
+              ]
+            },
+            "explanation": "Điệp ngữ (hoặc điệp cấu trúc) giúp nhấn mạnh và tạo nhịp điệu."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép mỗi biện pháp tu từ với đặc điểm nhận diện:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "So sánh"
+              },
+              {
+                "id": "l2",
+                "text": "Hoán dụ"
+              },
+              {
+                "id": "l3",
+                "text": "Nhân hóa"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Gán hành động, cảm xúc con người cho vật"
+              },
+              {
+                "id": "r2",
+                "text": "Đối chiếu hai sự vật qua từ như, là, tựa"
+              },
+              {
+                "id": "r3",
+                "text": "Gọi tên sự vật dựa trên quan hệ gần gũi"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r2",
+              "l2": "r3",
+              "l3": "r1"
+            },
+            "explanation": "Nhận diện đúng bản chất giúp phân tích tác dụng chính xác."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề luyện tập Ngữ văn 12 (Đề số 03 - Đọc hiểu Thơ trữ tình)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "van_tho",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khổ thơ trên được viết theo thể thơ nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thất ngôn tứ tuyệt"
+              },
+              {
+                "id": "b",
+                "text": "Thơ 7 chữ hiện đại"
+              },
+              {
+                "id": "c",
+                "text": "Lục bát"
+              },
+              {
+                "id": "d",
+                "text": "Song thất lục bát"
+              }
+            ],
+            "passage": "“Chiều buông mỏng mảnh trên triền đê,\nCánh cò chở nặng hoàng hôn về.\nAi đem câu hát phơi đầu ngõ,\nĐể nhớ thương rơi kín lối quê.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Mỗi dòng 7 tiếng, mang phong vị trữ tình hiện đại (không gò bó niêm luật Đường luật nghiêm ngặt)."
+          }
+        },
+        {
+          "nodeKey": "van_tho",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hai hình ảnh “triền đê” và “cánh cò” gợi lên không gian nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thành thị sôi động"
+              },
+              {
+                "id": "b",
+                "text": "Làng quê Việt Nam thanh bình, chiều muộn"
+              },
+              {
+                "id": "c",
+                "text": "Rừng núi hoang sơ"
+              },
+              {
+                "id": "d",
+                "text": "Biển cả rộng lớn"
+              }
+            ],
+            "passage": "“Chiều buông mỏng mảnh trên triền đê,\nCánh cò chở nặng hoàng hôn về.\nAi đem câu hát phơi đầu ngõ,\nĐể nhớ thương rơi kín lối quê.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Triền đê, cánh cò là biểu tượng quen thuộc của làng quê Bắc Bộ."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Biện pháp tu từ nổi bật trong câu “Cánh cò chở nặng hoàng hôn về” là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ẩn dụ chuyển đổi cảm giác / Nhân hóa"
+              },
+              {
+                "id": "b",
+                "text": "Chơi chữ"
+              },
+              {
+                "id": "c",
+                "text": "Liệt kê"
+              },
+              {
+                "id": "d",
+                "text": "Nói quá"
+              }
+            ],
+            "passage": "“Chiều buông mỏng mảnh trên triền đê,\nCánh cò chở nặng hoàng hôn về.\nAi đem câu hát phơi đầu ngõ,\nĐể nhớ thương rơi kín lối quê.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "“Chở nặng hoàng hôn” biến thời gian vô hình thành vật thể hữu hình có sức nặng."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Cụm từ “phơi đầu ngõ” và “rơi kín lối quê” gợi tả điều gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nỗi nhớ quê hương lan tỏa, thấm đẫm vào không gian chiều muộn"
+              },
+              {
+                "id": "b",
+                "text": "Công việc phơi nông sản của người dân"
+              },
+              {
+                "id": "c",
+                "text": "Thời tiết mưa nhiều"
+              },
+              {
+                "id": "d",
+                "text": "Âm thanh ồn ào nơi phố chợ"
+              }
+            ],
+            "passage": "“Chiều buông mỏng mảnh trên triền đê,\nCánh cò chở nặng hoàng hôn về.\nAi đem câu hát phơi đầu ngõ,\nĐể nhớ thương rơi kín lối quê.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Câu hát và nỗi nhớ được cụ thể hóa như vật thể hữu hình."
+          }
+        },
+        {
+          "nodeKey": "van_tho",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Âm hưởng chủ đạo của khổ thơ là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Trầm lắng, da diết, bâng khuâng"
+              },
+              {
+                "id": "b",
+                "text": "Hào hùng, sục sôi"
+              },
+              {
+                "id": "c",
+                "text": "Châm biếm, giễu cợt"
+              },
+              {
+                "id": "d",
+                "text": "Vui nhộn, tinh nghịch"
+              }
+            ],
+            "passage": "“Chiều buông mỏng mảnh trên triền đê,\nCánh cò chở nặng hoàng hôn về.\nAi đem câu hát phơi đầu ngõ,\nĐể nhớ thương rơi kín lối quê.”"
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bức tranh chiều muộn kết hợp nỗi nhớ thương tạo âm hưởng bâng khuâng, sâu lắng."
+          }
+        },
+        {
+          "nodeKey": "van_tho",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong thơ trữ tình, khái niệm “cấu tứ” dùng để chỉ:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Cách tổ chức, sắp xếp mạch cảm xúc và hình ảnh trong bài thơ"
+              },
+              {
+                "id": "b",
+                "text": "Số chữ của tiêu đề"
+              },
+              {
+                "id": "c",
+                "text": "Số năm sáng tác"
+              },
+              {
+                "id": "d",
+                "text": "Tên nhà xuất bản"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cấu tứ là khung xương nghệ thuật định hình toàn bộ bài thơ."
+          }
+        },
+        {
+          "nodeKey": "van_tho",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Nhân vật trữ tình trong bài thơ là ai?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chủ thể trực tiếp bộc lộ cảm xúc, suy tư trong bài thơ"
+              },
+              {
+                "id": "b",
+                "text": "Người minh họa bìa sách"
+              },
+              {
+                "id": "c",
+                "text": "Nhân vật phản diện"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ có thể là tác giả ngoài đời"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhân vật trữ tình có thể ẩn danh hoặc xưng 'tôi', 'anh', 'em'."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Từ “mỏng mảnh” thuộc loại từ nào?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Từ láy"
+              },
+              {
+                "id": "b",
+                "text": "Từ ghép đẳng lập"
+              },
+              {
+                "id": "c",
+                "text": "Từ ghép chính phụ"
+              },
+              {
+                "id": "d",
+                "text": "Từ đơn"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Lặp âm đầu 'm' tạo giá trị gợi hình, gợi cảm nhẹ nhàng."
+          }
+        },
+        {
+          "nodeKey": "van_nlvh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi phân tích một đoạn thơ, yếu tố nào cần kết hợp chặt chẽ với nhau?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Nội dung cảm xúc và hình thức nghệ thuật (từ ngữ, hình ảnh, nhịp điệu)"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ tóm tắt lại bằng văn xuôi"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ nêu tiểu sử tác giả"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ đếm số dấu câu"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nội dung và nghệ thuật luôn gắn bó hữu cơ trong tác phẩm thơ."
+          }
+        },
+        {
+          "nodeKey": "van_truyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Điểm khác biệt cơ bản giữa thơ trữ tình và truyện ngắn là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Thơ trữ tình tập trung bộc lộ cảm xúc trực tiếp; truyện xây dựng cốt truyện và nhân vật"
+              },
+              {
+                "id": "b",
+                "text": "Thơ không có hình ảnh"
+              },
+              {
+                "id": "c",
+                "text": "Truyện ngắn không dùng ngôn ngữ nghệ thuật"
+              },
+              {
+                "id": "d",
+                "text": "Không có sự khác biệt"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mỗi thể loại có đặc trưng thi pháp riêng."
+          }
+        },
+        {
+          "nodeKey": "van_tho",
+          "difficultyId": 1,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Dòng thơ “Chiều buông mỏng mảnh trên triền đê” ngắt nhịp phổ biến là 4/3 hay {{b1}}?",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "2/2/3",
+                "4/3"
+              ]
+            },
+            "explanation": "Nhịp 4/3 hoặc 2/2/3 tạo âm điệu dàn trải, êm đềm."
+          }
+        },
+        {
+          "nodeKey": "van_nlvh",
+          "difficultyId": 2,
+          "type": "ORDERING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Sắp xếp các bước đọc hiểu một văn bản thơ hiệu quả:",
+            "items": [
+              {
+                "id": "s1",
+                "text": "Xác định thể thơ, vần, nhịp"
+              },
+              {
+                "id": "s2",
+                "text": "Tìm hình ảnh trung tâm và biện pháp tu từ"
+              },
+              {
+                "id": "s3",
+                "text": "Nắm mạch cảm xúc của nhân vật trữ tình"
+              },
+              {
+                "id": "s4",
+                "text": "Khái quát chủ đề và thông điệp"
+              }
+            ]
+          },
+          "solution": {
+            "correctOrder": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "explanation": "Đi từ tín hiệu hình thức đến tầng nghĩa tư tưởng."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề luyện tập Ngữ văn 12 (Đề số 04 - Thể loại Truyện & Kí)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "van_truyen",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Yếu tố nào sau đây KHÔNG phải đặc trưng của truyện truyền kì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sử dụng số liệu thống kê khoa học tuyệt đối"
+              },
+              {
+                "id": "b",
+                "text": "Kết hợp hiện thực và kì ảo"
+              },
+              {
+                "id": "c",
+                "text": "Nhân vật thường có số phận đặc biệt"
+              },
+              {
+                "id": "d",
+                "text": "Gửi gắm bài học đạo lí, nhân nghĩa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Truyện truyền kì là sáng tác văn học hư cấu có yếu tố kì ảo."
+          }
+        },
+        {
+          "nodeKey": "van_truyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Lời nửa trực tiếp trong truyện hiện đại là gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sự hòa trộn giữa lời người kể chuyện và ý nghĩ, giọng điệu của nhân vật"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ dùng dấu ngoặc kép"
+              },
+              {
+                "id": "c",
+                "text": "Lời chú thích của biên tập viên"
+              },
+              {
+                "id": "d",
+                "text": "Lời nói trực tiếp của nhân vật phụ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Lời nửa trực tiếp giúp tái hiện sâu sắc dòng ý thức nhân vật."
+          }
+        },
+        {
+          "nodeKey": "van_kich",
+          "difficultyId": 1,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Điểm mạnh của thể loại phóng sự là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phản ánh nóng hổi, xác thực những vấn đề xã hội đang diễn ra"
+              },
+              {
+                "id": "b",
+                "text": "Miêu tả thế giới thần tiên"
+              },
+              {
+                "id": "c",
+                "text": "Không cần quan sát thực tế"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ viết về quá khứ xa xưa"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Phóng sự kết hợp tính thời sự, xác thực với giọng văn sinh động."
+          }
+        },
+        {
+          "nodeKey": "van_kich",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong nhật kí, tính chất nào giúp người đọc đồng cảm sâu sắc với tác giả?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sự chân thật, riêng tư và chiều sâu suy tư theo dòng thời gian"
+              },
+              {
+                "id": "b",
+                "text": "Cách kể hoàn toàn giấu kín cảm xúc"
+              },
+              {
+                "id": "c",
+                "text": "Việc sử dụng văn phong hành chính"
+              },
+              {
+                "id": "d",
+                "text": "Cốt truyện hư cấu ly kỳ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhật kí ghi lại suy nghĩ chân thành nhất của cá nhân."
+          }
+        },
+        {
+          "nodeKey": "van_kich",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thủ pháp “phóng đại” trong hài kịch có tác dụng gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Phơi bày rõ nét thói hư tật xấu để tạo tiếng cười phê phán"
+              },
+              {
+                "id": "b",
+                "text": "Làm câu chuyện trở nên khó hiểu"
+              },
+              {
+                "id": "c",
+                "text": "Che giấu khuyết điểm nhân vật"
+              },
+              {
+                "id": "d",
+                "text": "Tăng tính trang nghiêm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Cường điệu hóa giúp bản chất lố bịch lộ rõ."
+          }
+        },
+        {
+          "nodeKey": "van_truyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Tình huống “nhận thức” trong truyện ngắn thường kết thúc bằng:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sự thức tỉnh, thay đổi cách nhìn về cuộc đời và con người của nhân vật"
+              },
+              {
+                "id": "b",
+                "text": "Một trận chiến dữ dội"
+              },
+              {
+                "id": "c",
+                "text": "Sự xuất hiện của phép thuật"
+              },
+              {
+                "id": "d",
+                "text": "Việc nhân vật trúng số"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhận thức sâu sắc chính là đỉnh điểm tư tưởng của loại tình huống này."
+          }
+        },
+        {
+          "nodeKey": "van_nlvh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi phân tích nhân vật truyện, yếu tố nào KHÔNG nên bỏ qua?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Ngoại hình, hành động, ngôn ngữ, diễn biến tâm lí và hoàn cảnh sống"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ chép lại tên nhân vật"
+              },
+              {
+                "id": "c",
+                "text": "Chỉ đếm số lần xuất hiện"
+              },
+              {
+                "id": "d",
+                "text": "Bỏ qua chi tiết nghệ thuật"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Các phương diện này cùng khắc họa chiều sâu nhân vật."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Câu nào sau đây sử dụng phép thế?",
+            "options": [
+              {
+                "id": "a",
+                "text": "An học rất chăm. Cô ấy luôn đứng đầu lớp."
+              },
+              {
+                "id": "b",
+                "text": "Mưa rơi. Mưa rơi trắng xóa."
+              },
+              {
+                "id": "c",
+                "text": "Trời đẹp nhưng gió lạnh."
+              },
+              {
+                "id": "d",
+                "text": "Tôi thích đọc sách, viết văn."
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "“Cô ấy” thay thế cho “An” ở câu trước."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Từ Hán Việt “nhân đạo” có nghĩa là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tình yêu thương, lòng trắc ẩn và tôn trọng phẩm giá con người"
+              },
+              {
+                "id": "b",
+                "text": "Con đường đi bộ"
+              },
+              {
+                "id": "c",
+                "text": "Kĩ năng lãnh đạo"
+              },
+              {
+                "id": "d",
+                "text": "Sự nghiêm khắc tuyệt đối"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhân = lòng thương người; đạo = lẽ phải, đường lối."
+          }
+        },
+        {
+          "nodeKey": "van_nlvh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Giá trị hiện thực của một tác phẩm văn học thể hiện ở:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Sự phản ánh chân thực đời sống xã hội và số phận con người"
+              },
+              {
+                "id": "b",
+                "text": "Số lượng biện pháp tu từ"
+              },
+              {
+                "id": "c",
+                "text": "Độ dài của tác phẩm"
+              },
+              {
+                "id": "d",
+                "text": "Chính tả hoàn hảo"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Giá trị hiện thực gắn với bức tranh xã hội mà tác phẩm dựng lên."
+          }
+        },
+        {
+          "nodeKey": "van_truyen",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong văn xuôi, sự chuyển dịch góc nhìn từ người kể chuyện sang nhân vật được gọi là thay đổi {{b1}}.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "điểm nhìn",
+                "điểm nhìn trần thuật"
+              ]
+            },
+            "explanation": "Thay đổi điểm nhìn làm đa chiều hóa cái nhìn nghệ thuật."
+          }
+        },
+        {
+          "nodeKey": "van_kich",
+          "difficultyId": 2,
+          "type": "MATCHING",
+          "points": "1.00",
+          "content": {
+            "prompt": "Ghép mỗi thể loại với đặc trưng nổi bật:",
+            "leftItems": [
+              {
+                "id": "l1",
+                "text": "Hài kịch"
+              },
+              {
+                "id": "l2",
+                "text": "Nhật kí"
+              },
+              {
+                "id": "l3",
+                "text": "Truyện truyền kì"
+              }
+            ],
+            "rightItems": [
+              {
+                "id": "r1",
+                "text": "Ghi chép riêng tư theo từng ngày"
+              },
+              {
+                "id": "r2",
+                "text": "Yếu tố kì ảo xen hiện thực"
+              },
+              {
+                "id": "r3",
+                "text": "Xung đột tạo tiếng cười châm biếm"
+              }
+            ]
+          },
+          "solution": {
+            "correctPairs": {
+              "l1": "r3",
+              "l2": "r1",
+              "l3": "r2"
+            },
+            "explanation": "Nắm vững đặc trưng thể loại là chìa khóa đọc hiểu đề mới."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Đề luyện tập Ngữ văn 12 (Đề số 05 - Tổng hợp Đọc & Viết)",
+      "durationMinutes": 50,
+      "maxAttempts": 5,
+      "questions": [
+        {
+          "nodeKey": "van_nlxh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi gặp đề nghị luận về *Trách nhiệm của tuổi trẻ trước chuyển đổi số*, yếu tố nào làm bài viết thuyết phục nhất?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Gắn kết lí lẽ với thực tiễn học tập, đạo đức số và ví dụ cụ thể"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ kể lại lịch sử máy tính"
+              },
+              {
+                "id": "c",
+                "text": "Phủ nhận hoàn toàn công nghệ"
+              },
+              {
+                "id": "d",
+                "text": "Viết chung chung không có luận điểm"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Tính thực tiễn và góc nhìn công dân trẻ tạo sức nặng cho bài NLXH."
+          }
+        },
+        {
+          "nodeKey": "van_nlxh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Để mở bài nghị luận xã hội ấn tượng, cách nào sau đây hiệu quả?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Dẫn từ một nhận định, câu chuyện ngắn hoặc nghịch lí đời sống liên quan trực tiếp"
+              },
+              {
+                "id": "b",
+                "text": "Kể lê thê từ thời nguyên thủy"
+              },
+              {
+                "id": "c",
+                "text": "Sao chép lại nguyên đề bài 2 lần"
+              },
+              {
+                "id": "d",
+                "text": "Nêu kết luận trước khi đặt vấn đề"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mở bài ngắn gọn, trực tiếp và khơi gợi hứng thú."
+          }
+        },
+        {
+          "nodeKey": "van_nlvh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Câu văn “Phong cách nghệ thuật là dấu vân tay riêng biệt của người nghệ sĩ trên trang viết” nhấn mạnh điều gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Tính độc đáo, không lặp lại của mỗi nhà văn chân chính"
+              },
+              {
+                "id": "b",
+                "text": "Kỹ thuật in ấn sách"
+              },
+              {
+                "id": "c",
+                "text": "Việc nhà văn phải giống hệt nhau"
+              },
+              {
+                "id": "d",
+                "text": "Tầm quan trọng của bút danh"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Mỗi nghệ sĩ lớn đều mang dấu ấn sáng tạo riêng."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong văn bản nghị luận, thao tác “bác bỏ” nhằm:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Dùng lí lẽ và dẫn chứng chứng minh một ý kiến sai lệch là không có cơ sở"
+              },
+              {
+                "id": "b",
+                "text": "Đồng tình tuyệt đối"
+              },
+              {
+                "id": "c",
+                "text": "Chuyển sang kể chuyện"
+              },
+              {
+                "id": "d",
+                "text": "Liệt kê sự vật"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Bác bỏ góp phần bảo vệ chân lí và củng cố lập luận."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Thành phần chêm xen trong câu có tác dụng chính là:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bổ sung thông tin phụ, giải thích hoặc thể hiện thái độ người nói"
+              },
+              {
+                "id": "b",
+                "text": "Gọi đáp trực tiếp"
+              },
+              {
+                "id": "c",
+                "text": "Nối các đoạn văn"
+              },
+              {
+                "id": "d",
+                "text": "Thay thế chủ ngữ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Thường đặt giữa hai dấu phẩy, hai dấu gạch ngang hoặc dấu ngoặc đơn."
+          }
+        },
+        {
+          "nodeKey": "van_tho",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Hình ảnh “con đường” trong nhiều bài thơ hiện đại thường mang nghĩa biểu tượng cho:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Hành trình sống, lí tưởng và lựa chọn của con người"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ một công trình giao thông"
+              },
+              {
+                "id": "c",
+                "text": "Sự đứng yên bất động"
+              },
+              {
+                "id": "d",
+                "text": "Thời tiết mùa đông"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Biểu tượng mở ra ý nghĩa triết lí về cuộc đời."
+          }
+        },
+        {
+          "nodeKey": "van_truyen",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Khi phân tích chi tiết nghệ thuật nhỏ (như chiếc lá, bát cháo, ngọn đèn), cần tránh điều gì?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Chỉ kể lể sự kiện mà không khái quát ý nghĩa biểu tượng của chi tiết"
+              },
+              {
+                "id": "b",
+                "text": "Gắn chi tiết với chủ đề tác phẩm"
+              },
+              {
+                "id": "c",
+                "text": "Chú ý nghệ thuật miêu tả"
+              },
+              {
+                "id": "d",
+                "text": "Đánh giá đóng góp cho nhân vật"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Chi tiết nhỏ chỉ đắt giá khi soi chiếu được tư tưởng lớn."
+          }
+        },
+        {
+          "nodeKey": "van_kich",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Dữ liệu trong văn bản thông tin có thể bao gồm:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Số liệu, biểu đồ, hình ảnh, trích dẫn chuyên gia"
+              },
+              {
+                "id": "b",
+                "text": "Chỉ cảm xúc cá nhân không kiểm chứng"
+              },
+              {
+                "id": "c",
+                "text": "Lời thoại thần thoại"
+              },
+              {
+                "id": "d",
+                "text": "Chỉ vần thơ"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Văn bản thông tin dùng dữ liệu đa phương tiện để tăng độ tin cậy."
+          }
+        },
+        {
+          "nodeKey": "van_tiengviet",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Từ nào viết ĐÚNG chính tả tiếng Việt?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Bàng quan (thờ ơ)"
+              },
+              {
+                "id": "b",
+                "text": "Bàng quang (thờ ơ)"
+              },
+              {
+                "id": "c",
+                "text": "Sáng lạng"
+              },
+              {
+                "id": "d",
+                "text": "Chau chuốt"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "'Bàng quan' nghĩa là đứng ngoài thờ ơ; 'bàng quang' là cơ quan sinh học."
+          }
+        },
+        {
+          "nodeKey": "van_nlvh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Giá trị nhân đạo của tác phẩm văn học thường thể hiện qua:",
+            "options": [
+              {
+                "id": "a",
+                "text": "Lòng đồng cảm với nỗi đau, trân trọng vẻ đẹp và đấu tranh cho quyền sống con người"
+              },
+              {
+                "id": "b",
+                "text": "Số lượng nhân vật phản diện"
+              },
+              {
+                "id": "c",
+                "text": "Lối viết bí hiểm"
+              },
+              {
+                "id": "d",
+                "text": "Tốc độ diễn biến cốt truyện"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Nhân đạo là giá trị cốt lõi xuyên suốt văn học chân chính."
+          }
+        },
+        {
+          "nodeKey": "van_nlxh",
+          "difficultyId": 2,
+          "type": "FILL_IN_BLANK",
+          "points": "1.00",
+          "content": {
+            "prompt": "Trong một bài nghị luận hoàn chỉnh gồm 3 phần: Mở bài, {{b1}} và Kết bài.",
+            "blanks": [
+              {
+                "id": "b1",
+                "placeholder": "Nhập đáp án"
+              }
+            ]
+          },
+          "solution": {
+            "acceptedAnswers": {
+              "b1": [
+                "Thân bài",
+                "thân bài"
+              ]
+            },
+            "explanation": "Bố cục 3 phần kinh điển đảm bảo mạch lạc."
+          }
+        },
+        {
+          "nodeKey": "van_nlvh",
+          "difficultyId": 2,
+          "type": "MULTIPLE_CHOICE",
+          "points": "1.00",
+          "content": {
+            "prompt": "Phát biểu nào ĐÚNG về việc trích dẫn dẫn chứng văn học?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Trích chính xác, ngắn gọn và phân tích ngay sau khi trích"
+              },
+              {
+                "id": "b",
+                "text": "Trích càng dài càng tốt không cần phân tích"
+              },
+              {
+                "id": "c",
+                "text": "Tự bịa ra câu thơ"
+              },
+              {
+                "id": "d",
+                "text": "Không bao giờ dùng dấu ngoặc kép"
+              }
+            ]
+          },
+          "solution": {
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Trích dẫn chuẩn xác kết hợp bình luận sâu sẽ ghi điểm tối đa."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -99,7 +99,7 @@ Qua rà soát mã nguồn hiện tại (`be-learning`, `ai-learning`, `fe-learni
 
 2. **Rate Limiting (Sliding Window / Token Bucket trên Redis):**
    - Áp dụng tại Filter/Interceptor của `be-learning` và Middleware của `ai-learning`:
-     - `POST /api/v1/auth/login`: tối đa **10 lần / phút / IP** (chống brute-force).
+     - `POST /api/v1/auth/login`: tối đa **20 lần / phút / IP** (chống brute-force; cấu hình `APP_RATE_LIMIT_LOGIN` trong `application.yml`).
      - `POST /api/v1/ai/chat/stream`: tối đa **15 câu hỏi / phút / userId** (bảo vệ quota LLM).
    - Trả về HTTP `429 Too Many Requests` kèm header `Retry-After`.
 3. **Phân tuyến Đọc / Ghi (Read/Write Splitting):**
@@ -159,7 +159,7 @@ Qua rà soát mã nguồn hiện tại (`be-learning`, `ai-learning`, `fe-learni
 
 ## 5. Nhật ký Triển khai Thực tế & Kết quả Kiểm chứng (4/4 Giai đoạn)
 
-Toàn bộ 4 giai đoạn nâng cấp DDIA đã được cài đặt trực tiếp vào mã nguồn và xác minh bằng bộ kiểm thử tự động (**566/566 tests passed**):
+Toàn bộ 4 giai đoạn nâng cấp DDIA đã được cài đặt trực tiếp vào mã nguồn và xác minh bằng bộ kiểm thử tự động (**590/590 tests passed**):
 
 - **Giai đoạn 1 (Concurrency & Idempotency):** `V4__ddia_phase1_reliability.sql`, `IdempotencyService`, `@Version` trên `Course`/`Exam`/`Question`, khóa theo từng sinh viên (`UserRepository.findByIdForUpdate`), `LearningProgressRepository.upsertMonotonic`, FE gửi `X-Idempotency-Key` (`examApi.ts`). Kiểm chứng qua `DdiaPhase1ReliabilityIntegrationTest`.
 - **Giai đoạn 2 (Caching, Rate Limiting & Replication Routing):** `CacheConfig` (Redis + fallback `ConcurrentMapCacheManager`), `@Cacheable`/`@CacheEvict` trên `CourseService`, `LessonService`, `KnowledgeNodeService`, `AnalyticsService`, `ExamService`; `RateLimitFilter` (`429 + Retry-After`) trên `/auth/login`; `ReadWriteRoutingDataSource` + `LazyConnectionDataSourceProxy`. Kiểm chứng qua `DdiaPhase2ScalingIntegrationTest`.
@@ -167,26 +167,40 @@ Toàn bộ 4 giai đoạn nâng cấp DDIA đã được cài đặt trực ti�
 - **Giai đoạn 4 (AI Tutor Resilience & Tail Latency):** `services/resilience.py` (`CircuitBreaker`, `Bulkhead`, `ResponseCache`, `SlidingWindowRateLimiter`), tích hợp vào `services/llm.py` & `main.py` (`X-Cache: HIT/MISS`, `429 + Retry-After`, thống kê trên `/api/v1/health`), và worker lập chỉ mục tách riêng `worker_ingest.py`. Kiểm chứng qua `tests/test_ddia_resilience.py`.
 
 **Tổng hợp kết quả kiểm thử:**
-- `be-learning` (`mvn package`): **293/293 tests passed**
-- `fe-learning` (`npm run build && npm test`): **172/172 tests passed**
-- `ai-learning` (`pytest`): **101/101 tests passed**
+- `be-learning` (`mvn test`): **293/293 tests passed**
+- `fe-learning` (`vitest run`): **172/172 tests passed**
+- `ai-learning` (`pytest`): **125/125 tests passed**
 
 ---
 
 ## 6. Tính năng Bổ sung Hoàn thiện Hệ thống (12/2026)
 
 1. **AI Exam Importer — Nhập & Biên dịch đề thi từ Word / PDF / Ảnh (`ai-learning` + `be-learning` + `fe-learning`):**
-   - **Trích xuất đa định dạng & OCR (`services/exam_extractor.py`):** Hỗ trợ `.docx` (`python-docx`), `.pdf` văn bản gốc (`PyMuPDF`), ảnh (`.png`, `.jpg`) và PDF bản scan. Tự động phát hiện trang ít văn bản để định tuyến sang dịch vụ **PaddleOCR + VietOCR** (`http://100.117.83.71:8005/v1/ocr`).
-   - **Biên dịch sang cấu trúc đề thi chuẩn (`services/exam_compiler.py`, `POST /api/v1/ai/exams/parse-file`):** Chia nhỏ đề thi, gọi LLM sinh JSON chuẩn 4 dạng câu hỏi (`MULTIPLE_CHOICE`, `FILL_IN_BLANK`, `ORDERING`, `MATCHING`) kèm công thức LaTeX `$...$` và cờ cảnh báo kiểm tra (`warnings`).
+   - **Trích xuất đa định dạng & OCR (`services/exam_extractor.py`):** Hỗ trợ `.docx` (`python-docx`), `.pdf` văn bản gốc (`PyMuPDF`), ảnh (`.png`, `.jpg`) và PDF bản scan. Tự động phát hiện trang ít văn bản để định tuyến sang dịch vụ **PaddleOCR + VietOCR** độc lập (`http://100.117.83.71:8006/v1/ocr`) kết hợp **Vision LLM (`qwen3-vl:8b` tại `:11435`)** để tách hình ảnh/bảng biểu và lọc watermark.
+   - **Biên dịch sang cấu trúc đề thi chuẩn (`services/exam_compiler.py`, `POST /api/v1/ai/exams/parse-file`, `POST /api/v1/ai/exams/parse-file-stream`):** Chia nhỏ đề thi, gọi LLM sinh JSON chuẩn 4 dạng câu hỏi (`MULTIPLE_CHOICE`, `FILL_IN_BLANK`, `ORDERING`, `MATCHING`) kèm công thức LaTeX `$...$`, tự nhận diện bảng đáp án/lời giải gốc và cờ cảnh báo kiểm tra (`warnings`), phát tiến độ thời gian thực qua SSE.
    - **Quy trình rà soát & xuất bản trọn gói (`TeacherExamImportPage.tsx`, `POST /api/v1/teacher/exams`):** Giáo viên tải tệp, rà soát từng câu hỏi với xem trước KaTeX trực tiếp trước khi lưu nguyên bộ câu hỏi + đề thi vào MySQL trong một transaction (`TeacherExamService.createExamWithQuestions`).
 
 2. **Chuỗi Fallback LLM Đa tầng (`OpenRouter -> Gemini -> Mac Studio Qwen -> Local`):**
    - Tích hợp OpenRouter (`nvidia/nemotron-3.5-super-vl:free` và chuỗi model dự phòng) kết hợp `MacQwenProvider` (`qwen3-30b-a3b` tại `http://100.108.55.115:8000/v1`, tự động loại bỏ thẻ `<think>...</think>`) trong `services/llm.py` để đảm bảo khả năng biên dịch đề và trợ giảng AI hoạt động liên tục.
 
-3. **Bộ dữ liệu ôn thi THPT Quốc gia & Xem PDF trực tiếp:**
-   - Bổ sung `DemoRichDataSeeder` với 4 môn ôn thi THPT (Toán, Vật lý, Hóa học, Tiếng Anh) cùng 4 tài liệu PDF thực tế và `MaterialStreamController` cho phép hiển thị PDF trực tiếp trên giao diện học tập.
+3. **Bộ dữ liệu ôn thi THPT Quốc gia chuẩn hóa & Xem PDF trực tiếp:**
+   - Dữ liệu mẫu đầy đủ **9 môn THPT Quốc gia** (Toán, Ngữ văn, Tiếng Anh, Vật lí, Hóa học, Sinh học, Lịch sử, Địa lí, GDKT&PL) gồm **30 tài khoản**, **45 đề thi**, **540 câu hỏi**, **117 tài liệu PDF đã lập chỉ mục RAG**, **56 nút kiến thức** và **360 lượt nộp bài mẫu**.
+   - Bổ sung `MaterialStreamController` cho phép hiển thị PDF trực tiếp trên giao diện học tập.
 
-4. **Mở rộng Cổng Giáo viên, Học sinh & Quản trị viên:**
-   - **Xem nội dung đề thi & chi tiết bài làm:** Bổ sung `GET /api/v1/teacher/exams/{examId}` + `TeacherExamDetailPage.tsx` (xem câu hỏi KaTeX, đáp án chuẩn, bảng điểm theo từng đề) và `GET /api/v1/teacher/grading/{submissionId}` + hộp thoại xem chi tiết từng câu trả lời trên `TeacherGradingPage.tsx`.
-   - **Ngân hàng câu hỏi & Lịch sử làm bài:** Bổ sung `GET /api/v1/teacher/questions` + `TeacherQuestionsPage.tsx` cho giáo viên và lịch sử bài thi (`StudentSubmissionController`) cho học sinh.
-   - **Hồ sơ dùng chung & Thống kê Admin:** Bổ sung trang `ProfilePage.tsx` (`/profile`) cho mọi vai trò, bộ lọc Môn học/Đề thi trên `TeacherAnalyticsPage.tsx` và các chỉ số tổng quan người dùng/môn học trên `AdminDashboard.tsx`.
+4. **Mở rộng Cổng Giáo viên, Học sinh & Quản trị viên (Admin Ops Console):**
+   - **Xem nội dung đề thi, chi tiết bài làm & xuất CSV:** Bổ sung `GET /api/v1/teacher/exams/{examId}` + `TeacherExamDetailPage.tsx`, `GET /api/v1/teacher/grading/{submissionId}` + xem chi tiết từng câu trả lời và xuất bảng điểm CSV.
+   - **Ngân hàng câu hỏi & Lịch sử làm bài:** Bổ sung `GET /api/v1/teacher/questions` + `TeacherQuestionsPage.tsx` (áp dụng chính sách Shared Public Curriculum) và lịch sử bài thi kèm lời giải sau nộp (`StudentSubmissionController`).
+   - **Admin Ops Console & Telemetry 3 tầng:** Bổ sung `AdminSystemController`, `AdminSettingsController`, `AdminCourseController`, `ClientErrorTelemetryController` giúp theo dõi thời gian thực JVM, MySQL, Redis, cụm LLM, nhật ký lỗi FE/BE/AI, quản trị khóa học (chỉ Admin có quyền xóa) và cài đặt hệ thống động.
+
+---
+
+## 7. Kết quả Kiểm thử Tải & Chịu tải Thực nghiệm (Stress Test — 30/12/2026)
+
+| Kịch bản kiểm thử | Kết quả đo thực tế | Đánh giá |
+| :--- | :--- | :--- |
+| **Đọc đồng thời 50 luồng** (`1,000 req`) | **320.4 – 858.3 RPS**, P95 **89 – 547 ms**, lỗi **0.0%** | Đạt yêu cầu tải ổn định |
+| **Đọc đồng thời 100 luồng** (`1,500 req`) | **1,024 – 1,804 RPS** (API nghiệp vụ), P95 **< 50 ms**, lỗi **0.0%** | Tận dụng hiệu quả connection pool & JIT |
+| **Bão thi đồng thời** (15 SV × 2 đề = **30 lượt thi trọn vẹn**) | Start **30/30 (`201`, P95 133.6 ms)** · Sync **30/30 (`200`, P95 13.1 ms)** · Submit & Grade **30/30 (`200`, P95 235.9 ms)** | Không phát sinh deadlock |
+| **Race condition nộp trùng** (10 request cùng `X-Idempotency-Key`) | **1 `200 OK`**, **9 `409 Conflict`**, **0 lỗi `500`**, P95 **30.1 ms** | Khóa bi quan & idempotency hoạt động chuẩn |
+| **Bảo mật RBAC & Rate Limit** | **5/5** ca `401/403` PASS; probe brute-force kích hoạt **`429`** (7/10 req bị chặn) | Ngăn chặn truy cập trái phép & spam login |
+| **Tài nguyên sau tải** | JVM Heap **121 / 1,024 MB (11.8%)**, AI RSS **93.4 MB**, tổng RAM **1.346 / 4 GiB (33.64%)** | Dư tải lớn, không rò rỉ bộ nhớ |

@@ -17,7 +17,9 @@
 
 ---
 
-## 2. Chi tiết cấu trúc 21 bảng dữ liệu
+## 2. Chi tiết cấu trúc 25 bảng dữ liệu
+
+> **Ghi chú:** Ngoài 25 bảng nghiệp vụ và hạ tầng DDIA được đặc tả dưới đây, MySQL còn có bảng hệ thống `flyway_schema_history` do Flyway tự quản lý (tổng 26 bảng vật lý trong `adaptive_learning_db`).
 
 ### Phân hệ 1: Xác thực & Phân quyền
 
@@ -68,7 +70,7 @@
 | Cột | Kiểu dữ liệu | Ràng buộc | Mặc định | Mô tả |
 | :--- | :--- | :--- | :--- | :--- |
 | `subject_id` | `INT` | `PK`, `AI`, `NN` | — | Mã định danh môn học |
-| `subject_code` | `VARCHAR(30)` | `UQ`, `NN` | — | Mã môn học (ví dụ `CS101`, `DSA201`) |
+| `subject_code` | `VARCHAR(30)` | `UQ`, `NN` | — | Mã môn học (ví dụ `TOAN`, `NGUVAN`, `ANH`, `VATLY`, `HOA`, `SINH`, `LICHSU`, `DIALI`, `GDKTPL`) |
 | `subject_name` | `VARCHAR(150)` | `NN` | — | Tên môn học |
 | `description` | `TEXT` | `NULL` | `NULL` | Mô tả đề cương môn học |
 
@@ -176,7 +178,7 @@
 | `node_id` | `BIGINT` | `FK → knowledge_nodes.node_id`, `NN` | — | Nút kiến thức mà câu hỏi kiểm tra |
 | `author_id` | `BIGINT` | `FK → users.user_id`, `NN` | — | Giảng viên biên soạn câu hỏi |
 | `difficulty_id` | `INT` | `FK → difficulty_levels.difficulty_id`, `NN` | — | Mức độ khó câu hỏi |
-| `question_type` | `VARCHAR(30)` | `NN` | — | Loại câu hỏi (`SINGLE_CHOICE`, `MULTI_CHOICE`, `FILL_IN_BLANK`, `ORDERING`, `MATCHING`, `SHORT_ANSWER`) |
+| `question_type` | `VARCHAR(30)` | `NN` | — | Loại câu hỏi chuẩn hóa (`MULTIPLE_CHOICE`, `FILL_IN_BLANK`, `ORDERING`, `MATCHING`) |
 | `is_deleted` | `TINYINT(1)` | `NN` | `0` | Cờ xóa mềm |
 | `deleted_at` | `DATETIME` | `NULL` | `NULL` | Thời điểm xóa mềm |
 | `created_at` | `DATETIME` | `NN` | `CURRENT_TIMESTAMP` | Thời điểm khởi tạo |

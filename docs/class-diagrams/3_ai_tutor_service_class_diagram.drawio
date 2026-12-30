@@ -74,16 +74,16 @@
         <mxCell id="NumpyStore_meths" value="+ query(embedding, top_k)&lt;br&gt;+ add(...)&lt;br&gt;+ clear()" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;" vertex="1" parent="NumpyStore">
           <mxGeometry y="98" width="250" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="ChatEndpoint" value="&lt;b&gt;FastAPI ChatController (main.py)&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=12;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=1.5;fontColor=#312E81;" vertex="1" parent="1">
+        <mxCell id="ChatEndpoint" value="&lt;b&gt;FastAPI AI Controller (main.py)&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=12;fillColor=#EEF2FF;strokeColor=#4338CA;strokeWidth=1.5;fontColor=#312E81;" vertex="1" parent="1">
           <mxGeometry x="760" y="130" width="485" height="122" as="geometry" />
         </mxCell>
-        <mxCell id="ChatEndpoint_attrs" value="- _rag: RagService&lt;br&gt;- KEEPALIVE_INTERVAL_SECONDS: float = 15.0" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" vertex="1" parent="ChatEndpoint">
+        <mxCell id="ChatEndpoint_attrs" value="- _rag: RagService · _resilience: CircuitBreaker/Bulkhead/Cache&lt;br&gt;- _compiler: ExamCompiler · _extractor: ExamExtractor (OCR/VL)" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" vertex="1" parent="ChatEndpoint">
           <mxGeometry y="30" width="485" height="46" as="geometry" />
         </mxCell>
         <mxCell id="ChatEndpoint_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#4338CA;" vertex="1" parent="ChatEndpoint">
           <mxGeometry y="76" width="485" height="4" as="geometry" />
         </mxCell>
-        <mxCell id="ChatEndpoint_meths" value="+ health(): dict&lt;br&gt;+ chat_stream(req: ChatRequest): StreamingResponse" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;" vertex="1" parent="ChatEndpoint">
+        <mxCell id="ChatEndpoint_meths" value="+ chat_stream(req): StreamingResponse (9-subject prompts)&lt;br&gt;+ parse_file_stream() / admin_status() / logs() / reindex_rag()" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;" vertex="1" parent="ChatEndpoint">
           <mxGeometry y="80" width="485" height="46" as="geometry" />
         </mxCell>
         <mxCell id="Provider" value="«interface»&lt;br&gt;&lt;b&gt;Provider&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=12;fillColor=#F0F9FF;strokeColor=#0369A1;strokeWidth=1.5;fontColor=#0C4A6E;" vertex="1" parent="1">
@@ -98,10 +98,10 @@
         <mxCell id="Provider_meths" value="+ stream(question, chunks, selected, history): AsyncIterator" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;" vertex="1" parent="Provider">
           <mxGeometry y="74" width="455" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="GeminiProvider" value="&lt;b&gt;GeminiProvider&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=12;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E3A8A;" vertex="1" parent="1">
+        <mxCell id="GeminiProvider" value="&lt;b&gt;LocalQwenProvider&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=12;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E3A8A;" vertex="1" parent="1">
           <mxGeometry x="705" y="515" width="180" height="86" as="geometry" />
         </mxCell>
-        <mxCell id="GeminiProvider_attrs" value="+ name = 'gemini'" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" vertex="1" parent="GeminiProvider">
+        <mxCell id="GeminiProvider_attrs" value="+ qwen3-30b-a3b / vl:8b" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" vertex="1" parent="GeminiProvider">
           <mxGeometry y="30" width="180" height="28" as="geometry" />
         </mxCell>
         <mxCell id="GeminiProvider_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="GeminiProvider">
@@ -110,10 +110,10 @@
         <mxCell id="GeminiProvider_meths" value="+ stream(...): AsyncIter" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;" vertex="1" parent="GeminiProvider">
           <mxGeometry y="62" width="180" height="28" as="geometry" />
         </mxCell>
-        <mxCell id="OpenAIProvider" value="&lt;b&gt;OpenAIProvider&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=12;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E3A8A;" vertex="1" parent="1">
+        <mxCell id="OpenAIProvider" value="&lt;b&gt;OpenRouter / Gemini&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=12;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E3A8A;" vertex="1" parent="1">
           <mxGeometry x="912" y="515" width="180" height="86" as="geometry" />
         </mxCell>
-        <mxCell id="OpenAIProvider_attrs" value="+ name = 'openai'" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" vertex="1" parent="OpenAIProvider">
+        <mxCell id="OpenAIProvider_attrs" value="+ Cloud LLM Fallback" style="text;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=8;spacingRight=6;spacingTop=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Segoe UI;fontSize=11;fontColor=#1E293B;" vertex="1" parent="OpenAIProvider">
           <mxGeometry y="30" width="180" height="28" as="geometry" />
         </mxCell>
         <mxCell id="OpenAIProvider_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="OpenAIProvider">
@@ -187,7 +187,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_106" value="chuỗi fallback (Gemini → OpenAI → Local)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Segoe UI;fontSize=11;strokeWidth=1.4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;endArrow=open;endSize=10;strokeColor=#4338CA;labelBackgroundColor=#FFFFFF;fontColor=#334155;" edge="1" parent="1" source="ChatEndpoint" target="Provider">
+        <mxCell id="rel_106" value="chuỗi fallback (Local Qwen → OpenRouter → Gemini → Offline)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Segoe UI;fontSize=11;strokeWidth=1.4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;endArrow=open;endSize=10;strokeColor=#4338CA;labelBackgroundColor=#FFFFFF;fontColor=#334155;" edge="1" parent="1" source="ChatEndpoint" target="Provider">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_107" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Segoe UI;fontSize=11;strokeWidth=1.4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=11;strokeColor=#0369A1;labelBackgroundColor=#FFFFFF;fontColor=#334155;" edge="1" parent="1" source="GeminiProvider" target="Provider">

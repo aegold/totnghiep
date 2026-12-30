@@ -44,7 +44,7 @@
             <mxPoint x="429" y="175" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_108" value="2. POST /api/v1/auth/login" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#0F172A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m_108" value="2. POST /api/v1/auth/login (RateLimitFilter: 20 req/phút/IP → 429 nếu vượt)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#0F172A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="441" y="221" as="sourcePoint" />
             <mxPoint x="739" y="221" as="targetPoint" />

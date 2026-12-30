@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="920" viewBox="0 0 1380 920">
+  <defs>
+    <marker id="arr-solid" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#0F172A"/></marker>
+    <marker id="arr-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#475569" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arr-gen" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 1 1 L 12 7 L 1 13 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1380" height="920" fill="#FFFFFF"/>
+  <rect x="580.0" y="300.0" width="760.0" height="145.0" rx="3" fill="#F5F3FF" fill-opacity="0.25" stroke="#7C3AED" stroke-width="1.4"/>
+  <path d="M 580.0 300.0 L 928.0 300.0 L 920.0 322.0 L 580.0 322.0 Z" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/>
+  <text x="588.0" y="312.7" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5B21B6">alt [File scan / Ảnh / Trang PDF ít văn bản]</text>
+  <circle cx="105.0" cy="68.0" r="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <line x1="105.0" y1="76.0" x2="105.0" y2="90.0" stroke="#1D4ED8" stroke-width="1.6"/>
+  <line x1="93.0" y1="81.0" x2="117.0" y2="81.0" stroke="#1D4ED8" stroke-width="1.6"/>
+  <line x1="105.0" y1="90.0" x2="95.0" y2="102.0" stroke="#1D4ED8" stroke-width="1.6"/>
+  <line x1="105.0" y1="90.0" x2="115.0" y2="102.0" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="105.0" y="113.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">Giảng viên</text>
+  <line x1="105.0" y1="132.0" x2="105.0" y2="893.0" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <rect x="250.0" y="58.0" width="185.0" height="54.0" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="342.5" y="79.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E3A8A">TeacherExamImportPage</text>
+  <text x="342.5" y="94.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#1E3A8A">(SSE Progress + KaTeX)</text>
+  <line x1="342.5" y1="112.0" x2="342.5" y2="893.0" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <rect x="530.0" y="58.0" width="190.0" height="54.0" rx="6" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.4"/>
+  <text x="625.0" y="79.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#4C1D95">AI Service (FastAPI)</text>
+  <text x="625.0" y="94.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4C1D95">ExamExtractor/Compiler</text>
+  <line x1="625.0" y1="112.0" x2="625.0" y2="893.0" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <rect x="835.0" y="58.0" width="175.0" height="54.0" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+  <text x="922.5" y="79.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#78350F">OCR (:8006) &amp;</text>
+  <text x="922.5" y="94.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#78350F">Qwen-VL / LLM</text>
+  <line x1="922.5" y1="112.0" x2="922.5" y2="893.0" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <rect x="1125.0" y="58.0" width="185.0" height="54.0" rx="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.4"/>
+  <text x="1217.5" y="79.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#064E3B">TeacherExamService</text>
+  <text x="1217.5" y="94.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#064E3B">(MySQL DB)</text>
+  <line x1="1217.5" y1="112.0" x2="1217.5" y2="893.0" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <text x="690.0" y="28.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17.0" font-weight="700" fill="#0F172A">SD10 – Sơ đồ Tuần tự: Nhập &amp; Biên dịch Đề thi bằng OCR &amp; AI (PDF / DOCX / Ảnh)</text>
+  <path d="M 105.0 165.0 L 342.0 165.0" fill="none" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arr-solid)"/>
+  <rect x="80.3" y="148.1" width="286.3" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="223.5" y="158.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#0F172A">1. Tải lên file đề thi (.pdf / .docx / ảnh)</text>
+  <path d="M 342.0 215.0 L 625.0 215.0" fill="none" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arr-solid)"/>
+  <rect x="305.2" y="198.1" width="356.5" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="483.5" y="208.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#0F172A">2. POST /api/v1/ai/exams/parse-file-stream (multipart)</text>
+  <path d="M 625.0 265.0 L 342.0 265.0" fill="none" stroke="#6D28D9" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#arr-open)"/>
+  <rect x="298.9" y="248.1" width="369.3" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="483.5" y="258.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#4C1D95">3. Phát SSE progress (%) · tách ảnh/bảng · lọc watermark</text>
+  <path d="M 625.0 345.0 L 922.0 345.0" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#arr-solid)"/>
+  <rect x="579.3" y="328.1" width="388.4" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="773.5" y="338.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#78350F">4. Gọi PaddleOCR+VietOCR (:8006) &amp; Vision LLM (qwen3-vl:8b)</text>
+  <path d="M 922.0 405.0 L 625.0 405.0" fill="none" stroke="#B45309" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#arr-open)"/>
+  <rect x="592.0" y="388.1" width="362.9" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="773.5" y="398.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#78350F">5. Văn bản Markdown, công thức LaTeX, bảng &amp; đáp án gốc</text>
+  <path d="M 625.0 490.0 L 922.0 490.0" fill="none" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arr-solid)"/>
+  <rect x="585.7" y="473.1" width="375.7" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="773.5" y="483.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#0F172A">6. Biên dịch sang JSON 4 loại câu hỏi + gom nhóm đọc hiểu</text>
+  <path d="M 922.0 545.0 L 625.0 545.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#arr-open)"/>
+  <rect x="592.0" y="528.1" width="362.9" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="773.5" y="538.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#334155">7. Trả JSON câu hỏi + bảng đáp án + lời giải + warnings</text>
+  <path d="M 625.0 600.0 L 342.0 600.0" fill="none" stroke="#6D28D9" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#arr-open)"/>
+  <rect x="276.5" y="583.1" width="413.9" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="483.5" y="593.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#4C1D95">8. SSE frame cuối: done { questions[], mediaUrls[], answerKey }</text>
+  <path d="M 105.0 665.0 L 342.0 665.0" fill="none" stroke="#0F172A" stroke-width="1.4" marker-end="url(#arr-solid)"/>
+  <rect x="13.3" y="648.1" width="420.3" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="223.5" y="658.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#0F172A">9. Rà soát trực quan KaTeX, gán đáp án còn thiếu &amp; nhấn Xuất bản</text>
+  <path d="M 342.0 725.0 L 1217.0 725.0" fill="none" stroke="#047857" stroke-width="1.4" marker-end="url(#arr-solid)"/>
+  <rect x="563.0" y="708.1" width="433.1" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="779.5" y="718.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#065F46">10. POST /api/v1/teacher/exams (lưu nguyên bộ trong 1 Transaction)</text>
+  <path d="M 1217.0 785.0 L 342.0 785.0" fill="none" stroke="#047857" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#arr-open)"/>
+  <rect x="598.0" y="768.1" width="362.9" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="779.5" y="778.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#065F46">11. 201 Created { examId, questionCount } (đã xuất bản)</text>
+  <path d="M 342.0 840.0 L 105.0 840.0" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#arr-open)"/>
+  <rect x="19.7" y="823.1" width="407.6" height="17.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="223.5" y="833.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#334155">12. Thông báo xuất bản thành công &amp; chuyển tới chi tiết đề thi</text>
+</svg>

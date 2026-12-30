@@ -1,7 +1,7 @@
 # ĐẶC TẢ CHI TIẾT CÁC USE CASE HỆ THỐNG
 
 > **Hệ thống:** Hệ thống Quản lý Học tập Thích nghi & Trợ giảng AI (*Adaptive Learning Management System & AI Tutor*)
-> **Phạm vi:** 19 Use Case chính (`UC01`–`UC19`) và 1 Use Case mở rộng (`UC02a`), tương ứng trực tiếp với bộ 6 sơ đồ Use Case (`docs/usecases/`) và truy vết 1-1 sang 9 sơ đồ tuần tự (`docs/sequence-diagrams/`).
+> **Phạm vi:** 23 Use Case chính (`UC01`–`UC23`) và 1 Use Case mở rộng (`UC02a`), tương ứng trực tiếp với bộ 6 sơ đồ Use Case (`docs/usecases/`) và truy vết sang 11 sơ đồ tuần tự (`docs/sequence-diagrams/SD01`–`SD11`).
 
 ---
 
@@ -29,6 +29,10 @@
 | **UC17** | Xem phân bố điểm & tỉ lệ làm sai từng câu hỏi | Giảng viên, Quản trị viên | Phân tích học tập | `SD09` |
 | **UC18** | Theo dõi các kiến thức còn yếu của lớp | Giảng viên, Quản trị viên | Phân tích học tập | `SD09` |
 | **UC19** | Phát hiện & theo dõi sinh viên có nguy cơ | Giảng viên, Quản trị viên | Phân tích học tập | `SD09` |
+| **UC20** | Nhập & biên dịch đề thi tự động từ PDF/DOCX/Ảnh (OCR + AI) | Giảng viên, Quản trị viên *(phụ: Dịch vụ OCR & LLM)* | Học liệu & Đồ thị kiến thức | `SD10` |
+| **UC21** | Quản trị & xóa môn học / khóa học | Quản trị viên | Xác thực & Quản trị | `SD11` |
+| **UC22** | Giám sát hạ tầng, Nhật ký lỗi 3 tầng & Cài đặt hệ thống | Quản trị viên | Xác thực & Quản trị | `SD11` |
+| **UC23** | Xem chi tiết bài làm, chấm điểm & xuất bảng điểm CSV | Giảng viên, Quản trị viên | Phân tích học tập | `SD09` |
 
 ---
 
@@ -156,9 +160,9 @@
 | **Mô tả tóm tắt** | Tạo, cập nhật, xuất bản hoặc ẩn khóa học cùng cấu trúc phân cấp gồm Chương, Bài học, Học liệu (tài liệu PDF, slide, văn bản, video) và liên kết bài học với các nút kiến thức. |
 | **Tiền điều kiện** | Tác nhân đã đăng nhập với vai trò Giảng viên hoặc Quản trị viên; môn học tương ứng đã tồn tại. |
 | **Hậu điều kiện** | Cấu trúc khóa học và học liệu được lưu trữ nhất quán; nếu khóa học được xuất bản, sinh viên có thể nhìn thấy và theo học. |
-| **Luồng sự kiện chính** | 1. Giảng viên truy cập không gian quản lý khóa học.<br>2. Giảng viên tạo mới hoặc chọn một khóa học thuộc quyền phụ trách.<br>3. Giảng viên thêm/sửa/xóa chương, bài học, đính kèm học liệu (PDF, video, nội dung văn bản) và gắn thẻ nút kiến thức cho bài học.<br>4. Hệ thống kiểm tra quyền sở hữu khóa học và tính hợp lệ của dữ liệu.<br>5. Hệ thống lưu thay đổi và cập nhật đề cương khóa học. |
-| **Luồng thay thế / Ngoại lệ** | - **4a. Giảng viên thao tác trên khóa học của giảng viên khác**: Hệ thống từ chối quyền truy cập.<br>- **4b. Thiếu tiêu đề hoặc định dạng học liệu không hợp lệ**: Hệ thống báo lỗi và yêu cầu bổ sung. |
-| **Quy tắc nghiệp vụ** | Xóa khóa học/chương/bài học sử dụng cơ chế ẩn dữ liệu (xóa mềm) để không làm hỏng lịch sử học tập và kết quả thi của sinh viên. |
+| **Luồng sự kiện chính** | 1. Giảng viên truy cập không gian quản lý khóa học.<br>2. Giảng viên tạo mới hoặc chọn một khóa học trong chương trình chung.<br>3. Giảng viên thêm/sửa chương, bài học, đính kèm học liệu (PDF, video, nội dung văn bản) và gắn thẻ nút kiến thức cho bài học.<br>4. Hệ thống kiểm tra vai trò (`ROLE_TEACHER` hoặc `ROLE_ADMIN`) và tính hợp lệ của dữ liệu.<br>5. Hệ thống lưu thay đổi và cập nhật đề cương khóa học. |
+| **Luồng thay thế / Ngoại lệ** | - **4a. Sinh viên cố gắng truy cập chức năng quản lý khóa học**: Hệ thống từ chối với mã lỗi `403 FORBIDDEN`.<br>- **4b. Giảng viên thực hiện xóa khóa học/môn học**: Hệ thống từ chối (quyền xóa khóa học/môn học chỉ cấp riêng cho `ROLE_ADMIN`).<br>- **4c. Thiếu tiêu đề hoặc định dạng học liệu không hợp lệ**: Hệ thống báo lỗi và yêu cầu bổ sung. |
+| **Quy tắc nghiệp vụ** | Hệ thống áp dụng mô hình **Chương trình học công khai dùng chung (Shared Public Curriculum)**: mọi Giảng viên đều truy cập và biên soạn chung trên toàn bộ 9 môn học THPT Quốc gia. Riêng thao tác xóa khóa học/môn học chỉ dành cho Quản trị viên (`ROLE_ADMIN`). Xóa khóa học/chương/bài học sử dụng cơ chế ẩn dữ liệu (xóa mềm) để không làm hỏng lịch sử học tập và kết quả thi của sinh viên. |
 
 ---
 
@@ -187,12 +191,12 @@
 | **Tên Use Case** | Soạn thảo & cập nhật câu hỏi đa dạng |
 | **Tác nhân chính** | Giảng viên, Quản trị viên |
 | **Quan hệ** | Bao gồm (*«include»*) **Bảo mật đáp án & lưu lịch sử phiên bản câu hỏi** |
-| **Mô tả tóm tắt** | Tạo mới hoặc chỉnh sửa câu hỏi thuộc nhiều định dạng (trắc nghiệm một đáp án, nhiều đáp án, điền khuyết, sắp xếp, nối cặp, trả lời ngắn) gắn với nút kiến thức và mức độ khó. |
+| **Mô tả tóm tắt** | Tạo mới hoặc chỉnh sửa câu hỏi thuộc **4 định dạng chuẩn** (`MULTIPLE_CHOICE`, `FILL_IN_BLANK`, `ORDERING`, `MATCHING`) gắn với nút kiến thức và mức độ khó, hỗ trợ công thức LaTeX (KaTeX) và hình minh họa. |
 | **Tiền điều kiện** | Tác nhân đã đăng nhập với vai trò Giảng viên hoặc Quản trị viên; nút kiến thức và mức độ khó đã tồn tại. |
 | **Hậu điều kiện** | Phiên bản câu hỏi mới nhất được kích hoạt làm bản hiện hành; các phiên bản cũ vẫn được lưu giữ nguyên vẹn cho các đề thi đã phát hành trước đó. |
 | **Luồng sự kiện chính** | 1. Giảng viên mở ngân hàng câu hỏi và chọn *Tạo câu hỏi* hoặc *Chỉnh sửa câu hỏi*.<br>2. Giảng viên chọn nút kiến thức, độ khó, loại câu hỏi; nhập nội dung đề bài (phần hiển thị cho sinh viên) và phần đáp án/giải thích (phần chấm điểm).<br>3. Hệ thống kiểm tra cấu trúc câu hỏi và rà soát để chắc chắn nội dung đề bài không chứa lộ thông tin đáp án đúng.<br>4. Khi tạo mới, hệ thống lưu câu hỏi cùng phiên bản `v1`. Khi cập nhật, hệ thống đánh dấu phiên bản cũ là không còn hiện hành và tạo phiên bản tăng tiến mới (`v2`, `v3`, ...).<br>5. Hệ thống thông báo lưu thành công. |
-| **Luồng thay thế / Ngoại lệ** | - **3a. Phát hiện dữ liệu đáp án bị đặt nhầm vào nội dung hiển thị cho sinh viên**: Hệ thống từ chối lưu và cảnh báo vi phạm bảo mật đề.<br>- **3b. Giảng viên chỉnh sửa câu hỏi không do mình tạo**: Hệ thống từ chối quyền chỉnh sửa.<br>- **3c. Loại câu hỏi hoặc cấu trúc đáp án không hợp lệ**: Hệ thống báo lỗi chi tiết theo từng trường. |
-| **Quy tắc nghiệp vụ** | Mỗi câu hỏi tại một thời điểm chỉ có duy nhất một phiên bản đang kích hoạt; các bài thi cũ luôn tham chiếu đúng phiên bản đã dùng khi sinh viên làm bài. |
+| **Luồng thay thế / Ngoại lệ** | - **3a. Phát hiện dữ liệu đáp án bị đặt nhầm vào nội dung hiển thị cho sinh viên**: Hệ thống từ chối lưu và cảnh báo vi phạm bảo mật đề (`PayloadLeakageGuard`).<br>- **3b. Sinh viên truy cập API soạn thảo/đọc đáp án câu hỏi**: Hệ thống từ chối với mã lỗi `403 FORBIDDEN`.<br>- **3c. Loại câu hỏi hoặc cấu trúc đáp án không hợp lệ**: Hệ thống báo lỗi chi tiết theo từng trường. |
+| **Quy tắc nghiệp vụ** | Mỗi câu hỏi tại một thời điểm chỉ có duy nhất một phiên bản đang kích hoạt; các bài thi cũ luôn tham chiếu đúng phiên bản đã dùng khi sinh viên làm bài. Theo mô hình Shared Public Curriculum, mọi Giảng viên đều có thể xem, chỉnh sửa (tạo phiên bản mới) và xóa mềm câu hỏi dùng chung trong ngân hàng. |
 
 ---
 
@@ -306,10 +310,10 @@
 | **Tên Use Case** | Xem thống kê tổng quan khóa học |
 | **Tác nhân chính** | Giảng viên, Quản trị viên |
 | **Mô tả tóm tắt** | Cung cấp bức tranh tổng thể về tình hình học tập của lớp trong một khóa học gồm sĩ số tham gia, điểm trung bình, tỉ lệ đạt và số bài nộp. |
-| **Tiền điều kiện** | Tác nhân đã đăng nhập với vai trò Giảng viên (sở hữu khóa học) hoặc Quản trị viên. |
+| **Tiền điều kiện** | Tác nhân đã đăng nhập với vai trò Giảng viên (`ROLE_TEACHER`) hoặc Quản trị viên (`ROLE_ADMIN`). |
 | **Hậu điều kiện** | Các chỉ số tổng quan của khóa học được hiển thị trực quan trên bảng điều khiển phân tích. |
-| **Luồng sự kiện chính** | 1. Giảng viên mở màn hình *Phân tích học tập* của một khóa học.<br>2. Hệ thống kiểm tra quyền truy cập khóa học.<br>3. Hệ thống tổng hợp dữ liệu lượt nộp bài, điểm số và tiến độ học của sinh viên trong khóa học.<br>4. Hệ thống hiển thị các thẻ chỉ số tổng quan (tổng sinh viên, số bài thi đã nộp, điểm trung bình, tỉ lệ hoàn thành). |
-| **Luồng thay thế / Ngoại lệ** | - **2a. Giảng viên truy cập khóa học không thuộc quyền quản lý**: Hệ thống từ chối truy cập.<br>- **3a. Khóa học chưa có dữ liệu bài nộp**: Hệ thống hiển thị trạng thái trống kèm thông báo chưa có dữ liệu thống kê. |
+| **Luồng sự kiện chính** | 1. Giảng viên mở màn hình *Phân tích học tập* của một khóa học.<br>2. Hệ thống xác thực vai trò truy cập (`ROLE_TEACHER` hoặc `ROLE_ADMIN`) theo mô hình chương trình dùng chung.<br>3. Hệ thống tổng hợp dữ liệu lượt nộp bài, điểm số và tiến độ học của sinh viên trong khóa học (tối ưu bằng bảng tổng hợp `exam_analytics_summary` & cache Redis).<br>4. Hệ thống hiển thị các thẻ chỉ số tổng quan (tổng sinh viên, số bài thi đã nộp, điểm trung bình, tỉ lệ hoàn thành). |
+| **Luồng thay thế / Ngoại lệ** | - **2a. Sinh viên truy cập khu vực phân tích của giảng viên**: Hệ thống từ chối với mã lỗi `403 FORBIDDEN`.<br>- **3a. Khóa học chưa có dữ liệu bài nộp**: Hệ thống hiển thị trạng thái trống kèm thông báo chưa có dữ liệu thống kê. |
 
 ---
 
@@ -355,3 +359,65 @@
 | **Hậu điều kiện** | Danh sách sinh viên có nguy cơ được hiển thị kèm chỉ số đánh giá và lý do cảnh báo. |
 | **Luồng sự kiện chính** | 1. Giảng viên xem khu vực *Sinh viên cần chú ý* trên bảng điều khiển phân tích.<br>2. Hệ thống áp dụng tiêu chí đánh giá nguy cơ dựa trên điểm bài thi, điểm thành thạo kiến thức và/hoặc tiến độ hoàn thành học liệu.<br>3. Hệ thống lọc và liệt kê các sinh viên thuộc nhóm nguy cơ kèm thông tin chi tiết để giảng viên liên hệ hỗ trợ. |
 | **Luồng thay thế / Ngoại lệ** | - **2a. Không có sinh viên nào rơi vào nhóm nguy cơ**: Hệ thống hiển thị thông báo tình hình học tập của lớp đang ổn định. |
+
+---
+
+### Các Use Case mở rộng & hoàn thiện hệ thống (`UC20`–`UC23`)
+
+#### UC20 — Nhập & biên dịch đề thi tự động từ PDF/DOCX/Ảnh (OCR + AI)
+
+| Mục | Nội dung |
+| :--- | :--- |
+| **Mã Use Case** | `UC20` |
+| **Tên Use Case** | Nhập & biên dịch đề thi tự động từ PDF/DOCX/Ảnh (OCR + AI) |
+| **Tác nhân chính** | Giảng viên, Quản trị viên |
+| **Tác nhân phụ** | Dịch vụ OCR (`:8006`), Vision LLM (`qwen3-vl:8b`), LLM Compiler |
+| **Mô tả tóm tắt** | Cho phép tải lên file đề thi `.pdf`, `.docx` hoặc ảnh; hệ thống tự trích xuất văn bản, công thức LaTeX, hình/bảng, lọc watermark, gộp đoạn văn đọc hiểu, tự bắt bảng đáp án/lời giải gốc và phát tiến độ trực tiếp qua SSE để giáo viên rà soát trước khi xuất bản. |
+| **Tiền điều kiện** | Tác nhân đã đăng nhập với quyền `ROLE_TEACHER` hoặc `ROLE_ADMIN`. |
+| **Hậu điều kiện** | Bộ câu hỏi (chuẩn 4 loại) và đề thi mới được lưu trong 1 transaction nguyên tử vào MySQL; câu hỏi nào thiếu đáp án phải được gán trước khi xuất bản. |
+| **Luồng sự kiện chính** | 1. Giáo viên mở trang *Nhập đề thi bằng AI* (`/teacher/exams/import`) và chọn tệp PDF/DOCX/Ảnh.<br>2. Frontend gọi `POST /api/v1/ai/exams/parse-file-stream` nhận luồng tiến độ SSE.<br>3. Dịch vụ AI trích xuất nội dung (dùng `python-docx` / `PyMuPDF` hoặc định tuyến trang scan sang PaddleOCR `:8006` + `qwen3-vl:8b`).<br>4. Bộ biên dịch (`ExamCompiler`) lọc watermark, tách hình/bảng, gom nhóm đọc hiểu và tự điền đáp án/lời giải gốc (nếu có).<br>5. Giáo viên kiểm tra, chỉnh sửa bằng thanh công cụ ký tự Toán/Hóa và xem trước KaTeX trực tiếp.<br>6. Giáo viên nhấn *Xuất bản đề thi* → Backend gọi `POST /api/v1/teacher/exams` lưu nguyên bộ câu hỏi & đề thi. |
+| **Luồng thay thế / Ngoại lệ** | - **4a. Đề thi không có bảng đáp án**: Hệ thống gắn cờ cảnh báo; giáo viên bắt buộc gán đáp án thủ công trước khi được xuất bản.<br>- **3a. AI/OCR nội bộ quá tải**: Tự động chuyển mạch sang chuỗi LLM dự phòng (OpenRouter / Gemini). |
+
+---
+
+#### UC21 — Quản trị & xóa môn học / khóa học
+
+| Mục | Nội dung |
+| :--- | :--- |
+| **Mã Use Case** | `UC21` |
+| **Tên Use Case** | Quản trị & xóa môn học / khóa học |
+| **Tác nhân chính** | Quản trị viên (`ROLE_ADMIN`) |
+| **Mô tả tóm tắt** | Cho phép quản trị viên xem, chỉnh sửa thông tin và xóa mềm môn học / khóa học trên toàn hệ thống. |
+| **Tiền điều kiện** | Đăng nhập bằng tài khoản `ROLE_ADMIN`. |
+| **Hậu điều kiện** | Môn học/khóa học được cập nhật hoặc xóa mềm an toàn mà không làm mất lịch sử thi. |
+| **Luồng sự kiện chính** | 1. Admin mở mục *Quản lý môn học* trong trang Quản trị.<br>2. Admin chọn chỉnh sửa hoặc xóa khóa học/môn học.<br>3. Backend (`AdminCourseController`) kiểm tra quyền `ROLE_ADMIN` và thực thi cập nhật/xóa mềm.<br>4. Hệ thống cập nhật lại danh sách và xóa cache liên quan. |
+| **Luồng thay thế / Ngoại lệ** | - **3a. Giảng viên hoặc Sinh viên gọi API xóa môn/khóa học**: Hệ thống chặn với mã lỗi `403 FORBIDDEN`. |
+
+---
+
+#### UC22 — Giám sát hạ tầng, Nhật ký lỗi 3 tầng & Cài đặt hệ thống
+
+| Mục | Nội dung |
+| :--- | :--- |
+| **Mã Use Case** | `UC22` |
+| **Tên Use Case** | Giám sát hạ tầng, Nhật ký lỗi 3 tầng & Cài đặt hệ thống |
+| **Tác nhân chính** | Quản trị viên (`ROLE_ADMIN`) |
+| **Mô tả tóm tắt** | Bảng điều khiển Admin Ops Console hiển thị thời gian thực tình trạng JVM, MySQL, Redis, ChromaDB, các LLM Provider đang kết nối, nhật ký lỗi 3 tầng (FE/BE/AI), thao tác reindex RAG / xóa cache và chỉnh sửa cấu hình động (hot-reload). |
+| **Tiền điều kiện** | Đăng nhập bằng tài khoản `ROLE_ADMIN`. |
+| **Hậu điều kiện** | Admin nắm được sức khỏe toàn hệ thống và các thay đổi cấu hình được áp dụng ngay không cần khởi động lại. |
+| **Luồng sự kiện chính** | 1. Admin truy cập `/admin` → FE gọi `GET /api/v1/admin/system/overview`.<br>2. Backend tổng hợp chỉ số JVM, MySQL, Redis và gọi `/api/v1/ai/admin/status` từ AI Service.<br>3. Admin xem/lọc/xóa nhật ký lỗi FE (thu qua `ClientErrorTelemetryController`), BE và AI.<br>4. Admin thay đổi cấu hình hệ thống (provider AI, tham số vận hành) qua `AdminSettingsController` hoặc kích hoạt *Reindex RAG* / *Clear Cache*. |
+| **Luồng thay thế / Ngoại lệ** | - **2a. Dịch vụ AI tạm mất kết nối**: Vẫn hiển thị đầy đủ chỉ số JVM/MySQL/Redis kèm trạng thái cảnh báo `DOWN` cho riêng AI Service. |
+
+---
+
+#### UC23 — Xem chi tiết bài làm, chấm điểm & xuất bảng điểm CSV
+
+| Mục | Nội dung |
+| :--- | :--- |
+| **Mã Use Case** | `UC23` |
+| **Tên Use Case** | Xem chi tiết bài làm, chấm điểm & xuất bảng điểm CSV |
+| **Tác nhân chính** | Giảng viên, Quản trị viên |
+| **Mô tả tóm tắt** | Cho phép xem chi tiết từng câu trả lời, đáp án chuẩn, lời giải, số lần chuyển tab của từng lượt nộp bài và xuất bảng điểm ra tệp CSV để lưu trữ/báo cáo. |
+| **Tiền điều kiện** | Đăng nhập bằng tài khoản `ROLE_TEACHER` hoặc `ROLE_ADMIN`. |
+| **Hậu điều kiện** | Hiển thị chính xác chi tiết bài làm và tải xuống tệp `.csv` mã hóa UTF-8 (hiển thị đúng tiếng Việt trên Excel). |
+| **Luồng sự kiện chính** | 1. Giáo viên mở trang *Kết quả & Chấm điểm* (`/teacher/grading`) hoặc *Xem đề & Điểm*.<br>2. Chọn một lượt nộp bài để xem chi tiết từng câu (`GET /api/v1/teacher/grading/{submissionId}`).<br>3. Nhấn *Xuất CSV* để tải bảng điểm toàn lớp/theo đề thi. |

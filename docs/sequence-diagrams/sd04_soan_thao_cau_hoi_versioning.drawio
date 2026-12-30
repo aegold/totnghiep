@@ -69,7 +69,7 @@
             <mxPoint x="1209" y="321" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_111" value="5. Trả Question + kiểm tra quyền tác giả &amp; không đổi questionType" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m_111" value="5. Trả Question (Shared Public Curriculum; kiểm tra ROLE_TEACHER/ADMIN &amp;amp; không đổi questionType)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1209" y="367" as="sourcePoint" />
             <mxPoint x="676" y="367" as="targetPoint" />

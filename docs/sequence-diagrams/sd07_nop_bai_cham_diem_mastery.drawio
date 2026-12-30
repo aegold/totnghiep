@@ -44,7 +44,7 @@
             <mxPoint x="391" y="175" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_107" value="2. POST /exam-submissions/{examId}/submit { answers, tabSwitchCount }" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#0F172A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m_107" value="2. POST /student/exams/{examId}/submit (X-Idempotency-Key)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#0F172A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="403" y="221" as="sourcePoint" />
             <mxPoint x="664" y="221" as="targetPoint" />
@@ -100,7 +100,7 @@
             <mxPoint x="1209" y="619" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_115" value="10. Upsert knowledge_node_mastery (cập nhật điểm TB tích lũy)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#0F172A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m_115" value="10. Upsert mastery &amp;amp; ghi outbox_events (EXAM_SUBMITTED → Redis Streams)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeColor=#0F172A;strokeWidth=1.4;fontFamily=Segoe UI;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="676" y="665" as="sourcePoint" />
             <mxPoint x="1209" y="665" as="targetPoint" />
@@ -112,7 +112,7 @@
             <mxPoint x="676" y="711" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="m_117" value="12. 200 OK { ExamResultResponse: tổng điểm, chi tiết từng câu, isLate }" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="m_117" value="12. 200 OK { ExamResultResponse: điểm, lời giải chi tiết, isLate }" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.3;fontFamily=Segoe UI;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="664" y="757" as="sourcePoint" />
             <mxPoint x="403" y="757" as="targetPoint" />

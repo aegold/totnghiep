@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17" pages="1">
-  <diagram id="erd-overview" name="Sơ đồ Thực thể – Liên kết Tổng quát (ERD — 21 bảng)">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="1140" math="0" shadow="0">
+  <diagram id="erd-overview" name="Sơ đồ Thực thể – Liên kết Tổng quát (ERD — 25 bảng)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="1410" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title_11" value="&lt;b&gt;Sơ đồ Thực thể – Liên kết Tổng quát (ERD — 21 bảng)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:12px;color:#475569'&gt;Hệ thống Quản lý Học tập Thích nghi &amp; Trợ giảng AI  |  MySQL 8.0 (adaptive_learning_db)&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=18;fontColor=#0F172A;" vertex="1" parent="1">
+        <mxCell id="title_11" value="&lt;b&gt;Sơ đồ Thực thể – Liên kết Tổng quát (ERD — 25 bảng)&lt;/b&gt;&lt;br&gt;&lt;span style='font-size:12px;color:#475569'&gt;Hệ thống Quản lý Học tập Thích nghi &amp;amp; Trợ giảng AI  |  MySQL 8.0 (adaptive_learning_db) — 21 nghiệp vụ + 4 bảng DDIA (+ @Version)&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=18;fontColor=#0F172A;" vertex="1" parent="1">
           <mxGeometry x="40" y="12" width="1700" height="48" as="geometry" />
         </mxCell>
         <mxCell id="zone_12" value="1. XÁC THỰC &amp; PHÂN QUYỀN (4 bảng)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fontFamily=Segoe UI;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.4;fontColor=#1E3A8A;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
@@ -1012,6 +1012,33 @@
               <mxPoint x="1533" y="1048" />
             </Array>
           </mxGeometry>
+        </mxCell>
+        <mxCell id="zone_16" value="5. ĐỘ TIN CẬY, BẤT ĐỒNG BỘ &amp;amp; DỮ LIỆU DẪN XUẤT — DDIA V4–V5 (4 bảng)   |   Ghi chú: courses, questions, exams có thêm cột version BIGINT (@Version)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fontFamily=Segoe UI;fillColor=#FEF2F2;strokeColor=#FCA5A5;strokeWidth=1.4;fontColor=#991B1B;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="28" y="1120" width="1724" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_idem" value="idempotency_records" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#991B1B;fontColor=#FFFFFF;strokeColor=#991B1B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="58" y="1162" width="380" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_idem_b" value="PK  record_id : BIGINT&#10;UQ  idempotency_key : VARCHAR(100)&#10;UQ  user_id : BIGINT&#10;UQ  endpoint : VARCHAR(120)&#10;    http_status : INT&#10;    response_body : LONGTEXT&#10;IDX expires_at : DATETIME" style="text;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=none;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;" vertex="1" parent="tbl_idem">
+          <mxGeometry y="30" width="380" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_outbox" value="outbox_events" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#991B1B;fontColor=#FFFFFF;strokeColor=#991B1B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1162" width="380" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_outbox_b" value="PK  event_id : BIGINT&#10;    aggregate_type : VARCHAR(50)&#10;    aggregate_id : BIGINT&#10;    event_type : VARCHAR(80)&#10;    payload : LONGTEXT&#10;IDX status : VARCHAR(20)&#10;    retry_count : INT · published_at" style="text;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=none;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;" vertex="1" parent="tbl_outbox">
+          <mxGeometry y="30" width="380" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_proc" value="processed_events" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#991B1B;fontColor=#FFFFFF;strokeColor=#991B1B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="902" y="1162" width="380" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_proc_b" value="PK  consumer_name : VARCHAR(80)&#10;PK  event_id : BIGINT&#10;    processed_at : DATETIME" style="text;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=none;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;" vertex="1" parent="tbl_proc">
+          <mxGeometry y="30" width="380" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_sum" value="exam_analytics_summary" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fontFamily=Segoe UI;fontSize=12;fillColor=#991B1B;fontColor=#FFFFFF;strokeColor=#991B1B;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1324" y="1162" width="398" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_sum_b" value="PK  exam_id : BIGINT&#10;IDX course_id : BIGINT&#10;    submission_count : INT&#10;    total_score_sum : DECIMAL(12,2)&#10;    max_score_sum : DECIMAL(12,2)&#10;    bucket_fail / average / good / exc&#10;    updated_at : DATETIME" style="text;html=0;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#FFFFFF;strokeColor=none;fontSize=11;fontFamily=Consolas,Segoe UI;fontColor=#0F172A;" vertex="1" parent="tbl_sum">
+          <mxGeometry y="30" width="398" height="146" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

@@ -62,9 +62,9 @@ public class CourseController {
 
     @GetMapping("/teacher/courses/mine")
     @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
-    public ApiResponse<List<CourseOutlineDto>> mine(final Authentication authentication) {
+    public ApiResponse<List<CourseOutlineDto>> mine() {
         return ApiResponse.success(
-                courseService.findByTeacher(currentUserId(authentication)),
+                courseService.findAllForTeacher(),
                 "Lấy danh sách môn học thành công");
     }
 
@@ -96,7 +96,7 @@ public class CourseController {
      * never touched.
      */
     @DeleteMapping("/teacher/courses/{courseId}")
-    @PreAuthorize("hasAnyRole('TEACHER', 'ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ApiResponse<Void> delete(
             @PathVariable final Long courseId, final Authentication authentication) {
         courseService.softDelete(courseId, actor(authentication));
@@ -109,14 +109,6 @@ public class CourseController {
     @GetMapping("/student/courses")
     @PreAuthorize("hasRole('STUDENT')")
     public ApiResponse<List<CourseOutlineDto>> listForStudent() {
-        return ApiResponse.success(
-                courseService.findAllPublished(), "Lấy danh sách môn học thành công");
-    }
-
-    /** All published courses for administrators. */
-    @GetMapping("/admin/courses")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ApiResponse<List<CourseOutlineDto>> listForAdmin() {
         return ApiResponse.success(
                 courseService.findAllPublished(), "Lấy danh sách môn học thành công");
     }

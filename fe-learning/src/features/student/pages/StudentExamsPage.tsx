@@ -1,4 +1,16 @@
-import { ClipboardCheck, Clock, Eye, History, Loader2, Play, RotateCcw } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronRight,
+  ClipboardCheck,
+  Clock,
+  Eye,
+  History,
+  Loader2,
+  MessageSquare,
+  Play,
+  RotateCcw,
+  Search,
+} from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
@@ -12,6 +24,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { getSubjectTheme } from '@/features/knowledge-graph/utils/subjectTheme';
 import { http } from '@/lib/apiClient';
 import { getSubjectLabel, QUESTION_TYPE_LABEL } from '@/lib/i18n/labels';
 import { RichText, type QuestionType } from '@/features/question-engine';
@@ -57,7 +71,46 @@ interface SubmissionDetailItem {
   earnedPoints: number;
   maxPoints: number;
   correct: boolean;
+  explanation?: string | null;
+  solutionPayload?: string | null;
 }
+
+const formatCorrectAnswer = (questionType: string, rawSolution?: string | null): string | null => {
+  if (!rawSolution) return null;
+  try {
+    const parsed = JSON.parse(rawSolution) as Record<string, unknown>;
+    if (questionType === 'MULTIPLE_CHOICE') {
+      const ids = parsed['correctOptionIds'];
+      if (Array.isArray(ids) && ids.length > 0) {
+        return ids.map((x) => String(x).toUpperCase()).join(', ');
+      }
+    }
+    if (questionType === 'FILL_IN_BLANK') {
+      const acc = parsed['acceptedAnswers'];
+      if (acc && typeof acc === 'object') {
+        const vals = Object.values(acc as Record<string, unknown>)
+          .map((v) => (Array.isArray(v) ? String(v[0] ?? '') : String(v ?? '')))
+          .filter(Boolean);
+        return vals.length > 0 ? vals.join(', ') : null;
+      }
+    }
+    if (questionType === 'ORDERING') {
+      const ord = parsed['correctOrder'];
+      if (Array.isArray(ord) && ord.length > 0) return ord.join(' → ');
+    }
+    if (questionType === 'MATCHING') {
+      const pairs = parsed['correctPairs'];
+      if (pairs && typeof pairs === 'object') {
+        return Object.entries(pairs as Record<string, unknown>)
+          .map(([k, v]) => `${k} → ${String(v)}`)
+          .join(', ');
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+};
 
 interface SubmissionDetailDto extends SubmissionSummaryDto {
   items: SubmissionDetailItem[];
@@ -116,6 +169,8 @@ export function StudentExamsPage(): ReactElement {
   const [courses, setCourses] = useState<CourseSummaryDto[]>([]);
   const [submissions, setSubmissions] = useState<SubmissionSummaryDto[]>([]);
   const [subjectFilter, setSubjectFilter] = useState<string>('ALL');
+  const [query, setQuery] = useState<string>('');
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -158,13 +213,57 @@ export function StudentExamsPage(): ReactElement {
   const subjectCodes = useMemo(() => {
     const set = new Set<string>();
     for (const c of courses) set.add(c.code);
-    return ['ALL', ...set];
+    const sorted = [...set].sort(
+      (a, b) => getSubjectTheme(a).order - getSubjectTheme(b).order,
+    );
+    return ['ALL', ...sorted];
   }, [courses]);
 
+  const examCountBySubject = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const ex of exams) {
+      const code = courseById.get(ex.courseId)?.code;
+      if (code) map.set(code, (map.get(code) ?? 0) + 1);
+    }
+    return map;
+  }, [exams, courseById]);
+
   const filteredExams = useMemo(() => {
-    if (subjectFilter === 'ALL') return exams;
-    return exams.filter((e) => courseById.get(e.courseId)?.code === subjectFilter);
-  }, [exams, subjectFilter, courseById]);
+    const q = query.trim().toLowerCase();
+    return exams.filter((e) => {
+      const code = courseById.get(e.courseId)?.code ?? '';
+      if (subjectFilter !== 'ALL' && code !== subjectFilter) return false;
+      if (!q) return true;
+      return (
+        e.title.toLowerCase().includes(q) ||
+        getSubjectLabel(code).toLowerCase().includes(q)
+      );
+    });
+  }, [exams, subjectFilter, query, courseById]);
+
+  const groupedExams = useMemo(() => {
+    const map = new Map<
+      string,
+      { code: string; courseTitle: string; items: ExamSummaryDto[] }
+    >();
+    for (const ex of filteredExams) {
+      const course = courseById.get(ex.courseId);
+      const code = course?.code ?? 'OTHER';
+      const existing = map.get(code);
+      if (existing) {
+        existing.items.push(ex);
+      } else {
+        map.set(code, {
+          code,
+          courseTitle: course?.title ?? '',
+          items: [ex],
+        });
+      }
+    }
+    return [...map.values()].sort(
+      (a, b) => getSubjectTheme(a.code).order - getSubjectTheme(b.code).order,
+    );
+  }, [filteredExams, courseById]);
 
   const filteredSubmissions = useMemo(() => {
     if (subjectFilter === 'ALL') return submissions;
@@ -226,23 +325,52 @@ export function StudentExamsPage(): ReactElement {
         </div>
       </div>
 
-      {/* Subject filter bar */}
-      <div className="flex flex-wrap items-center gap-2">
-        {subjectCodes.map((code) => (
-          <button
-            key={code}
-            type="button"
-            onClick={() => setSubjectFilter(code)}
-            className={cn(
-              'rounded-[--radius-field] border px-3 py-1.5 text-xs font-medium transition-colors',
-              subjectFilter === code
-                ? 'border-brand-600 bg-brand-50 text-brand-700'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
-            )}
-          >
-            {code === 'ALL' ? 'Tất cả môn' : getSubjectLabel(code)}
-          </button>
-        ))}
+      {/* Subject filter bar + search */}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {subjectCodes.map((code) => {
+            const active = subjectFilter === code;
+            const theme = code === 'ALL' ? null : getSubjectTheme(code);
+            const count = code === 'ALL' ? exams.length : (examCountBySubject.get(code) ?? 0);
+            return (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setSubjectFilter(code)}
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors',
+                  active
+                    ? 'border-brand-600 bg-brand-600 text-white'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50',
+                )}
+              >
+                {theme && (
+                  <span
+                    className="size-2 rounded-full"
+                    style={{ backgroundColor: active ? '#ffffff' : theme.dot }}
+                    aria-hidden="true"
+                  />
+                )}
+                {code === 'ALL' ? `Tất cả môn (${count})` : `${getSubjectLabel(code)} (${count})`}
+              </button>
+            );
+          })}
+        </div>
+
+        {activeTab === 'exams' && (
+          <div className="relative w-full shrink-0 lg:w-64">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Tìm tên đề thi…"
+              className="pl-9 text-sm"
+            />
+          </div>
+        )}
       </div>
 
       {error && (
@@ -257,45 +385,114 @@ export function StudentExamsPage(): ReactElement {
           Đang tải dữ liệu…
         </div>
       ) : activeTab === 'exams' ? (
-        filteredExams.length === 0 ? (
+        groupedExams.length === 0 ? (
           <Card className="p-8 text-center text-sm text-slate-500">
-            Không có đề thi nào cho môn đã chọn.
+            Không có đề thi nào phù hợp với bộ lọc hiện tại.
           </Card>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
-            {filteredExams.map((exam) => {
-              const course = courseById.get(exam.courseId);
-              const attemptsUsed = submissions.filter((s) => s.examId === exam.examId).length;
+          <div className="space-y-6">
+            {groupedExams.map((group) => {
+              const theme = getSubjectTheme(group.code);
+              const isCollapsed =
+                subjectFilter === 'ALL' && !query.trim() && Boolean(collapsed[group.code]);
               return (
-                <Card key={exam.examId} className="flex flex-col justify-between">
-                  <CardHeader className="space-y-2 pb-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge variant="neutral">{getSubjectLabel(course?.code)}</Badge>
-                      <span className="text-xs tabular-nums text-slate-500">
-                        Đã làm {attemptsUsed}/{exam.maxAttempts} lượt
-                      </span>
+                <section key={group.code} className="space-y-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCollapsed((prev) => ({ ...prev, [group.code]: !prev[group.code] }))
+                    }
+                    className="flex w-full items-center justify-between border-b border-slate-200 pb-2 text-left"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      {isCollapsed ? (
+                        <ChevronRight className="size-4 text-slate-400" aria-hidden="true" />
+                      ) : (
+                        <ChevronDown className="size-4 text-slate-400" aria-hidden="true" />
+                      )}
+                      <span
+                        className="size-2.5 rounded-full"
+                        style={{ backgroundColor: theme.dot }}
+                        aria-hidden="true"
+                      />
+                      <h2 className="text-base font-semibold text-slate-900">
+                        {getSubjectLabel(group.code)}
+                      </h2>
+                      {group.courseTitle && (
+                        <span className="hidden text-xs text-slate-500 sm:inline">
+                          — {group.courseTitle}
+                        </span>
+                      )}
                     </div>
-                    <CardTitle className="text-base leading-snug">{exam.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="size-3.5" aria-hidden="true" />
-                        {exam.durationMinutes} phút
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <RotateCcw className="size-3.5" aria-hidden="true" />
-                        Tối đa {exam.maxAttempts} lượt
-                      </span>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                      {group.items.length} đề thi
+                    </span>
+                  </button>
+
+                  {!isCollapsed && (
+                    <div className="grid gap-4 md:grid-cols-2">
+                      {group.items.map((exam) => {
+                        const attempts = submissions.filter((s) => s.examId === exam.examId);
+                        const attemptsUsed = attempts.length;
+                        const bestPct =
+                          attemptsUsed > 0
+                            ? Math.max(...attempts.map((a) => a.percentage))
+                            : null;
+                        return (
+                          <Card
+                            key={exam.examId}
+                            className={cn(
+                              'flex flex-col justify-between border-t-4 transition-shadow hover:shadow-md',
+                              theme.topBorder,
+                            )}
+                          >
+                            <CardHeader className="space-y-2 pb-3">
+                              <div className="flex items-center justify-between gap-2">
+                                <span
+                                  className={cn(
+                                    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium',
+                                    theme.pill,
+                                  )}
+                                >
+                                  {getSubjectLabel(group.code)}
+                                </span>
+                                <div className="flex items-center gap-2">
+                                  {bestPct !== null && (
+                                    <Badge variant={bestPct >= 80 ? 'success' : 'neutral'}>
+                                      Cao nhất {bestPct}%
+                                    </Badge>
+                                  )}
+                                  <span className="text-xs tabular-nums text-slate-500">
+                                    {attemptsUsed}/{exam.maxAttempts} lượt
+                                  </span>
+                                </div>
+                              </div>
+                              <CardTitle className="text-base leading-snug">{exam.title}</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+                                <span className="inline-flex items-center gap-1">
+                                  <Clock className="size-3.5" aria-hidden="true" />
+                                  {exam.durationMinutes} phút
+                                </span>
+                                <span className="inline-flex items-center gap-1">
+                                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                                  Tối đa {exam.maxAttempts} lượt
+                                </span>
+                              </div>
+                              <Button asChild className="w-full">
+                                <Link to={ROUTES.student.examRun(exam.examId)}>
+                                  <Play className="size-4" aria-hidden="true" />
+                                  {attemptsUsed > 0 ? 'Làm lại đề thi' : 'Bắt đầu làm bài'}
+                                </Link>
+                              </Button>
+                            </CardContent>
+                          </Card>
+                        );
+                      })}
                     </div>
-                    <Button asChild className="w-full">
-                      <Link to={ROUTES.student.examRun(exam.examId)}>
-                        <Play className="size-4" aria-hidden="true" />
-                        Bắt đầu làm bài
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
+                  )}
+                </section>
               );
             })}
           </div>
@@ -413,6 +610,42 @@ export function StudentExamsPage(): ReactElement {
                             <span className="italic text-slate-400">Chưa trả lời câu này</span>
                           )}
                         </p>
+                        {(() => {
+                          const correctText = formatCorrectAnswer(
+                            item.questionType,
+                            item.solutionPayload,
+                          );
+                          const exp = item.explanation?.trim();
+                          if (!correctText && !exp && item.correct) return null;
+                          const matchedCourse = courses.find(
+                            (c) => c.code === selectedDetail.subjectCode,
+                          );
+                          const aiPrompt = `Hãy giải thích chi tiết câu hỏi sau và chỉ ra chỗ dễ nhầm:\n${item.prompt}\nĐáp án đúng: ${correctText ?? 'Xem lời giải'}\nCâu trả lời của em: ${parsedAnswer.text ?? 'Chưa trả lời'}`;
+                          return (
+                            <div className="mt-2 space-y-1.5 rounded-lg border border-slate-100 bg-slate-50 p-2.5 text-xs">
+                              {correctText && (
+                                <p className="text-emerald-700">
+                                  <span className="font-semibold">Đáp án đúng:</span> {correctText}
+                                </p>
+                              )}
+                              {exp && (
+                                <div className="text-slate-700">
+                                  <span className="font-semibold text-slate-900">Giải thích: </span>
+                                  <RichText content={exp} className="inline text-xs text-slate-700" />
+                                </div>
+                              )}
+                              {!item.correct && (
+                                <Link
+                                  to={`${ROUTES.student.aiTutor}?courseId=${matchedCourse?.courseId ?? ''}&prompt=${encodeURIComponent(aiPrompt)}`}
+                                  className="inline-flex items-center gap-1 pt-0.5 font-medium text-brand-600 hover:text-brand-700 hover:underline"
+                                >
+                                  <MessageSquare className="size-3.5" aria-hidden="true" />
+                                  Nhờ AI giải thích câu sai này
+                                </Link>
+                              )}
+                            </div>
+                          );
+                        })()}
                       </div>
                       <Badge variant={item.correct ? 'success' : 'danger'} className="shrink-0">
                         {item.correct ? 'Đúng' : 'Sai'} · {item.earnedPoints.toFixed(1)}/

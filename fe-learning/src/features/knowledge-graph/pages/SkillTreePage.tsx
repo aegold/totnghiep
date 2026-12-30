@@ -111,7 +111,8 @@ export function SkillTreePage(): ReactElement {
   }, []);
 
   return (
-    <KnowledgeGraphView
+    <div className="h-[calc(100vh-8rem)] w-full">
+      <KnowledgeGraphView
       nodes={nodes}
       prerequisiteEdges={edges}
       onContinueLesson={(detail: KnowledgeNodeDetail) => {
@@ -140,6 +141,7 @@ export function SkillTreePage(): ReactElement {
         });
       }}
     />
+    </div>
   );
 }
 

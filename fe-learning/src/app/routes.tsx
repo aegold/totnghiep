@@ -27,13 +27,6 @@ const CourseWorkspacePage = lazy<ComponentType>(
   () => import('@/features/course-learning/pages/CourseWorkspacePage'),
 );
 
-/**
- * The Skill Tree owns the whole viewport: panning and zooming a large graph
- * inside the padded, scrolling `AppLayout` area would be unusable.
- */
-const SkillTreePage = lazy<ComponentType>(
-  () => import('@/features/knowledge-graph/pages/SkillTreePage'),
-);
 import {
   ADMIN_SUBTREE,
   STUDENT_SUBTREE,
@@ -160,18 +153,6 @@ export const routes: RouteObject[] = [
       <ProtectedRoute allowedRoles={[RoleType.STUDENT]}>
         <Suspense fallback={<RouteFallback />}>
           <CourseWorkspacePage />
-        </Suspense>
-      </ProtectedRoute>
-    ),
-  },
-
-  /* ------------------------------ Skill tree --------------------------- */
-  {
-    path: ROUTES.student.skills,
-    element: (
-      <ProtectedRoute allowedRoles={[RoleType.STUDENT]}>
-        <Suspense fallback={<RouteFallback />}>
-          <SkillTreePage />
         </Suspense>
       </ProtectedRoute>
     ),

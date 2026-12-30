@@ -131,6 +131,8 @@ public class StudentSubmissionController {
                                 + "COALESCE(sa.earned_points, 0) AS earned_points, "
                                 + "COALESCE(sa.is_correct, 0) AS is_correct, "
                                 + "JSON_UNQUOTE(JSON_EXTRACT(qv.content_payload, '$.prompt')) AS prompt, "
+                                + "JSON_UNQUOTE(JSON_EXTRACT(qv.solution_payload, '$.explanation')) AS explanation, "
+                                + "qv.solution_payload, "
                                 + "sa.student_response "
                                 + "FROM exam_questions eq "
                                 + "JOIN question_versions qv ON qv.version_id = eq.version_id "
@@ -147,7 +149,9 @@ public class StudentSubmissionController {
                                         rs.getString("student_response"),
                                         rs.getBigDecimal("earned_points").doubleValue(),
                                         rs.getBigDecimal("max_points").doubleValue(),
-                                        rs.getBoolean("is_correct")),
+                                        rs.getBoolean("is_correct"),
+                                        rs.getString("explanation"),
+                                        rs.getString("solution_payload")),
                         submissionId,
                         header.examId());
 
@@ -220,7 +224,9 @@ public class StudentSubmissionController {
             String studentResponse,
             double earnedPoints,
             double maxPoints,
-            boolean correct) {}
+            boolean correct,
+            String explanation,
+            String solutionPayload) {}
 
     public record StudentSubmissionDetail(
             Long submissionId,

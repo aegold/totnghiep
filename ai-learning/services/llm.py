@@ -11,6 +11,7 @@ learner's transcript; instead the stream is closed cleanly.
 
 from __future__ import annotations
 
+import contextvars
 import logging
 from typing import Any, AsyncIterator, Protocol
 
@@ -20,28 +21,31 @@ from .config import Settings, get_settings
 from .heuristic import LocalHeuristicStreamer
 from .rag_service import RetrievedChunk
 from .resilience import Bulkhead, CircuitBreaker
+from .subject_prompts import build_system_prompt
 
 logger = logging.getLogger(__name__)
+
+# Active subject code for the current async request context.
+current_subject_code: contextvars.ContextVar[str | None] = contextvars.ContextVar(
+    "current_subject_code", default=None
+)
 
 # Module-level resilience guards shared across requests (DDIA Phase 4).
 default_circuit_breaker = CircuitBreaker(failure_threshold=3, recovery_seconds=60.0)
 default_bulkhead = Bulkhead(max_concurrent=20, acquire_timeout=2.0)
 
-SYSTEM_PROMPT = """Bạn là trợ giảng ảo chuyên ôn thi THPT Quốc gia (Toán học, Vật lý, Hóa học, Tiếng Anh).
-
-Nguyên tắc bắt buộc:
-1. Ưu tiên giải thích dựa trên nội dung tài liệu được cung cấp trong phần ngữ cảnh; nếu trích dẫn từ tài liệu, nêu rõ tên tệp và số trang.
-2. Không bịa đặt số liệu hoặc trích dẫn không có thật; nếu ngữ cảnh tài liệu chưa đề cập chi tiết, hãy nói rõ và hỗ trợ kiến thức chuẩn chương trình THPT.
-3. Trả lời bằng tiếng Việt rõ ràng, mạch lạc, mang tính sư phạm và khích lệ học sinh.
-4. Trình bày bằng Markdown: dùng tiêu đề con (###), gạch đầu dòng ngắn gọn, in đậm công thức/thuật ngữ chính, và dùng LaTeX ($...$ hoặc $$...$$) cho biểu thức Toán/Lý/Hóa.
-5. Nếu học sinh bôi đen một đoạn văn bản, hãy tập trung giải thích chính xác đoạn đó trước.
-"""
+SYSTEM_PROMPT = build_system_prompt(None)
 
 
 def build_messages(
-    question: str, chunks: list[RetrievedChunk], selected_text: str | None, history: list[dict[str, Any]]
+    question: str,
+    chunks: list[RetrievedChunk],
+    selected_text: str | None,
+    history: list[dict[str, Any]],
+    subject_code: str | None = None,
 ) -> list[dict[str, str]]:
     """Assemble the chat payload sent to the external provider."""
+    effective_subject = subject_code if subject_code is not None else current_subject_code.get()
     context_parts: list[str] = []
     if chunks:
         joined = "\n\n".join(
@@ -58,7 +62,9 @@ def build_messages(
             f"### Đoạn người học đã bôi đen\n{selected_text.strip()}"
         )
 
-    messages: list[dict[str, str]] = [{"role": "system", "content": SYSTEM_PROMPT}]
+    messages: list[dict[str, str]] = [
+        {"role": "system", "content": build_system_prompt(effective_subject)}
+    ]
     for turn in history[-6:]:
         # `history` is client-supplied and only validated as a list of objects,
         # so a stray string must be skipped rather than raise a 500.
@@ -113,7 +119,7 @@ class GeminiProvider:
         payload = {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": turns,
-            "generationConfig": {"temperature": 0.4, "maxOutputTokens": 2048},
+            "generationConfig": {"temperature": 0.25, "maxOutputTokens": 2048},
         }
         headers = {"x-goog-api-key": self._settings.gemini_api_key}
 
@@ -165,7 +171,7 @@ class OpenAIProvider:
             "model": self._settings.openai_model,
             "messages": build_messages(question, chunks, selected_text, history),
             "stream": True,
-            "temperature": 0.4,
+            "temperature": 0.25,
         }
         headers = {
             "Authorization": f"Bearer {self._settings.openai_api_key}",
@@ -233,7 +239,7 @@ class OpenRouterProvider:
             "model": model,
             "messages": messages,
             "stream": True,
-            "temperature": 0.4,
+            "temperature": 0.25,
             "max_tokens": 4096,
             "reasoning": {"effort": "low"},
         }
@@ -315,7 +321,7 @@ class MacQwenProvider:
             "model": self._settings.local_llm_model,
             "messages": build_messages(question, chunks, selected_text, history),
             "stream": True,
-            "temperature": 0.4,
+            "temperature": 0.25,
             "max_tokens": 2048,
         }
         headers = {"Content-Type": "application/json"}

@@ -105,6 +105,8 @@ export interface TutorChatRequest {
   selectedText: string | null;
   /** Material the selection came from, when applicable. */
   materialId: number | null;
+  /** Optional subject code (e.g. NGUVAN, TOAN, ANH) for strict prompt scoping. */
+  subjectCode?: string | null;
 }
 
 /* -------------------------------------------------------------------------- */

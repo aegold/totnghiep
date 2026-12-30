@@ -24,18 +24,20 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from services import sse
-from services.config import get_settings
+from services.config import get_runtime_settings_view, get_settings, update_runtime_settings
 from services.exam_compiler import compile_exam_questions, extract_answers_and_explanations
 from services.exam_extractor import extract_exam_text
 from services.exam_media import get_exam_media_dir, new_import_id, save_media_bytes
-from services.llm import build_provider_chain, default_circuit_breaker, stream_answer
+from services.llm import build_provider_chain, current_subject_code, default_circuit_breaker, stream_answer
 from services.rag_service import RagService
 from services.resilience import ResponseCache, SlidingWindowRateLimiter
+from services import system_monitor
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s  %(levelname)-7s %(name)s  %(message)s",
 )
+system_monitor.install_log_buffer()
 logger = logging.getLogger("ai-learning")
 
 ALLOWED_ORIGINS = [
@@ -61,6 +63,7 @@ class ChatRequest(BaseModel):
     history: list[dict[str, Any]] = Field(default_factory=list)
     selectedText: str | None = None  # noqa: N815
     materialId: int | None = None  # noqa: N815
+    subjectCode: str | None = None  # noqa: N815
 
 
 _rag = RagService()
@@ -114,6 +117,68 @@ async def health() -> dict[str, Any]:
         "cache": _response_cache.stats(),
         "circuitBreakers": default_circuit_breaker.snapshot(),
     }
+
+
+@app.get("/api/v1/ai/admin/status")
+async def admin_status(probe: bool = False) -> dict[str, Any]:
+    """Internal status endpoint consumed by Backend AdminSystemController."""
+    return system_monitor.get_ai_status(
+        rag_chunks=_rag.chunk_count,
+        cache_stats=_response_cache.stats(),
+        circuit_breakers=default_circuit_breaker.snapshot(),
+        live_probe=probe,
+    )
+
+
+@app.get("/api/v1/ai/admin/logs")
+async def admin_logs(level: str = "ALL", q: str = "", limit: int = 150) -> dict[str, Any]:
+    """Return buffered AI service logs for the Admin Ops Console."""
+    bounded = max(1, min(limit, 500))
+    return {
+        "logs": system_monitor.get_logs(level=level, query=q, limit=bounded),
+        "counts": system_monitor.log_counts(),
+    }
+
+
+@app.delete("/api/v1/ai/admin/logs")
+async def admin_clear_logs() -> dict[str, Any]:
+    """Clear the in-memory AI log ring buffer."""
+    cleared = system_monitor.clear_logs()
+    return {"cleared": cleared}
+
+
+@app.get("/api/v1/ai/admin/config")
+async def admin_get_config() -> dict[str, Any]:
+    """Return runtime AI/LLM/OCR/RAG settings (API keys masked)."""
+    return get_runtime_settings_view()
+
+
+@app.put("/api/v1/ai/admin/config")
+async def admin_update_config(payload: dict[str, Any]) -> dict[str, Any]:
+    """Persist and hot-reload runtime AI/LLM/OCR/RAG settings."""
+    updated = update_runtime_settings(payload)
+    logger.info("Admin updated AI runtime config: provider=%s", updated.get("provider"))
+    return updated
+
+
+@app.post("/api/v1/ai/admin/actions/reindex-rag")
+async def admin_reindex_rag() -> dict[str, Any]:
+    """Force rebuild of the ChromaDB RAG index from materials directory."""
+    chunks = _rag.ensure_indexed()
+    logger.info("Admin triggered RAG reindex: %d chunks", chunks)
+    return {"status": "OK", "chunks": chunks}
+
+
+@app.post("/api/v1/ai/admin/actions/clear-cache")
+async def admin_clear_cache() -> dict[str, Any]:
+    """Clear AI response cache and reset provider circuit breakers."""
+    _response_cache._store.clear() if hasattr(_response_cache, "_store") else None
+    if hasattr(default_circuit_breaker, "_failures"):
+        default_circuit_breaker._failures.clear()
+    if hasattr(default_circuit_breaker, "_open_until"):
+        default_circuit_breaker._open_until.clear()
+    logger.info("Admin cleared AI cache and reset circuit breakers")
+    return {"status": "OK", "cache": _response_cache.stats(), "circuitBreakers": default_circuit_breaker.snapshot()}
 
 
 DEBUG_IMPORT_DIR = Path("/data/debug_imports") if Path("/data").exists() else Path("./data/debug_imports")
@@ -474,7 +539,10 @@ async def chat_stream(request: ChatRequest, raw_request: Request) -> Any:
     cacheable = len(request.history) == 0
     cache_key = (
         ResponseCache.make_key(
-            request.courseId, request.message, request.selectedText, _rag.chunk_count
+            request.courseId,
+            f"[{request.subjectCode or ''}] {request.message}",
+            request.selectedText,
+            _rag.chunk_count,
         )
         if cacheable
         else None
@@ -505,7 +573,7 @@ async def chat_stream(request: ChatRequest, raw_request: Request) -> Any:
         )
 
     chunks = _rag.retrieve(
-        request.message, request.selectedText
+        request.message, request.selectedText, subject_code=request.subjectCode
     )
     if chunks:
         logger.info(
@@ -525,6 +593,7 @@ async def chat_stream(request: ChatRequest, raw_request: Request) -> Any:
 
         collected: list[str] = []
         last_beat = asyncio.get_event_loop().time()
+        token = current_subject_code.set(request.subjectCode)
         try:
             generator = stream_answer(
                 request.message, chunks, request.selectedText, request.history, chain
@@ -561,6 +630,8 @@ async def chat_stream(request: ChatRequest, raw_request: Request) -> Any:
         else:
             if cache_key and collected:
                 _response_cache.put(cache_key, "".join(collected), citations)
+        finally:
+            current_subject_code.reset(token)
 
         if citations:
             yield sse.sources(citations)

@@ -1,4 +1,4 @@
-import { CheckCircle2, Eye, Gauge, Loader2, Search, XCircle } from 'lucide-react';
+import { CheckCircle2, Download, Eye, Gauge, Loader2, Search, XCircle } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
 
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -122,12 +122,55 @@ export function TeacherGradingPage(): ReactElement {
     }
   };
 
+  const handleExportCsv = (): void => {
+    const header = ['Học sinh', 'Email', 'Môn học', 'Đề thi', 'Điểm đạt', 'Điểm tối đa', 'Tỉ lệ (%)', 'Chuyển tab', 'Thời gian nộp'];
+    const escapeCsv = (val: string | number): string => `"${String(val).replace(/"/g, '""')}"`;
+    const list = rows.filter((r) => {
+      if (subjectFilter !== 'ALL' && r.subjectCode !== subjectFilter) return false;
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+      return r.studentName.toLowerCase().includes(q) || r.examTitle.toLowerCase().includes(q);
+    });
+    const csvLines = [
+      header.map(escapeCsv).join(','),
+      ...list.map((r) =>
+        [
+          r.studentName,
+          r.studentEmail,
+          getSubjectLabel(r.subjectCode),
+          r.examTitle,
+          r.earnedPoints.toFixed(1),
+          r.maxPoints.toFixed(1),
+          r.scorePercent.toFixed(1),
+          r.tabSwitchCount,
+          r.submittedAt ? formatDate(r.submittedAt) : '',
+        ]
+          .map(escapeCsv)
+          .join(','),
+      ),
+    ];
+    // Prefix UTF-8 BOM so Microsoft Excel renders Vietnamese accents properly.
+    const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `bang-diem-${subjectFilter.toLowerCase()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Kết quả & Chấm điểm"
         description="Danh sách các bài thi của học sinh. Bấm vào từng bài nộp để xem chi tiết từng câu."
         icon={Gauge}
+        actions={
+          <Button variant="secondary" onClick={handleExportCsv} disabled={rows.length === 0}>
+            <Download className="size-4" aria-hidden="true" />
+            Xuất bảng điểm (.csv)
+          </Button>
+        }
       />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

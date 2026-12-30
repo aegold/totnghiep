@@ -1,4 +1,5 @@
-import { useEffect, type ReactElement } from 'react';
+import { AlertTriangle } from 'lucide-react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
 import { AppHeader } from '@/components/layout/AppHeader';
@@ -20,6 +21,24 @@ export function AppLayout(): ReactElement {
   const isMobileSidebarOpen = useUiStore((state) => state.isMobileSidebarOpen);
   const setMobileSidebarOpen = useUiStore((state) => state.setMobileSidebarOpen);
   const { pathname } = useLocation();
+  const [maintenanceNotice, setMaintenanceNotice] = useState<string>('');
+
+  useEffect(() => {
+    let active = true;
+    void fetch('/api/v1/public/platform-config')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body: { data?: { maintenanceNotice?: string } } | null) => {
+        if (active && body?.data?.maintenanceNotice) {
+          setMaintenanceNotice(body.data.maintenanceNotice.trim());
+        }
+      })
+      .catch(() => {
+        // Ignore if unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   /* Close the drawer whenever the route changes on small screens. */
   useEffect(() => {
@@ -85,6 +104,16 @@ export function AppLayout(): ReactElement {
       {/* Main column */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <AppHeader isDesktop={isDesktop} />
+
+        {maintenanceNotice && (
+          <div
+            role="status"
+            className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs font-medium text-amber-900 sm:px-6"
+          >
+            <AlertTriangle className="size-4 shrink-0 text-amber-600" aria-hidden="true" />
+            <span>{maintenanceNotice}</span>
+          </div>
+        )}
 
         <main
           id="main-content"

@@ -42,6 +42,7 @@ export type ChatStatus = 'idle' | 'streaming' | 'error';
 
 export interface UseSSEChatOptions {
   courseId: number;
+  subjectCode?: string | null;
   initialSelection?: MaterialSelection | null;
   onUnauthorized?: () => void;
   /** Injected in tests; defaults to the global `fetch`. */
@@ -72,7 +73,7 @@ const nextMessageId = (): string => {
 };
 
 export function useSSEChat(options: UseSSEChatOptions): UseSSEChatResult {
-  const { courseId, initialSelection = null, onUnauthorized } = options;
+  const { courseId, subjectCode = null, initialSelection = null, onUnauthorized } = options;
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [streamingContent, setStreamingContent] = useState<string>('');
@@ -271,6 +272,7 @@ export function useSSEChat(options: UseSSEChatOptions): UseSSEChatResult {
 
       const body: TutorChatRequest = {
         courseId,
+        subjectCode,
         message: trimmed,
         history: [...messages, userMessage].map((message: ChatMessage) => ({
           role: message.role,
@@ -397,6 +399,7 @@ export function useSSEChat(options: UseSSEChatOptions): UseSSEChatResult {
     },
     [
       courseId,
+      subjectCode,
       messages,
       status,
       activeSelection,

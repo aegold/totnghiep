@@ -52,6 +52,7 @@ export const ROUTES = {
     dashboard: '/admin/dashboard',
     users: '/admin/users',
     courses: '/admin/courses',
+    logs: '/admin/logs',
     settings: '/admin/settings',
   },
 } as const;

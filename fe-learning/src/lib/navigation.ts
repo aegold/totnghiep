@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   MessageSquare,
   Network,
+  ScrollText,
   Settings,
   ShieldCheck,
   UserCog,
@@ -48,6 +49,7 @@ const NAVIGATION_BY_ROLE: Readonly<Record<RoleType, readonly NavigationItem[]>> 
     { label: 'Tổng quan hệ thống', to: ROUTES.admin.dashboard, icon: LayoutDashboard, showInSidebar: true },
     { label: 'Quản lý người dùng', to: ROUTES.admin.users, icon: UserCog, showInSidebar: true },
     { label: 'Danh mục môn học', to: ROUTES.admin.courses, icon: GraduationCap, showInSidebar: true },
+    { label: 'Nhật ký & Log lỗi', to: ROUTES.admin.logs, icon: ScrollText, showInSidebar: true },
     { label: 'Cài đặt hệ thống', to: ROUTES.admin.settings, icon: Settings, showInSidebar: true },
   ],
 };

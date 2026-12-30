@@ -219,18 +219,11 @@ public class AnalyticsService {
     }
 
     /**
-     * Rejects a caller who neither authored the course nor is an admin.
-     *
-     * <p>Admins bypass by role rather than by being listed everywhere: a
-     * university auditor must be able to read any cohort without being added to
-     * each course.
+     * Shared public curriculum: any authenticated teacher or admin may view
+     * analytics across all courses and exams.
      */
     private static void assertOwnership(final Course course, final ActorContext actor) {
-        if (actor != null && actor.admin()) {
-            return;
-        }
-        final Long authorId = course.getTeacher() == null ? null : course.getTeacher().getUserId();
-        if (actor == null || authorId == null || !authorId.equals(actor.userId())) {
+        if (actor == null) {
             throw new AppException(
                     ErrorCode.FORBIDDEN,
                     "Bạn không có quyền xem thống kê của khóa học hoặc bài thi này.");

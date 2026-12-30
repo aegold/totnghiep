@@ -85,6 +85,14 @@ public class AuthService {
 
     @Transactional
     public AuthResponse register(final RegisterRequest request) {
+        final var platform =
+                com.thesis.elearning.modules.admin.controller.PublicPlatformConfigController.load(
+                        new com.fasterxml.jackson.databind.ObjectMapper());
+        if (!platform.allowSelfRegistration()) {
+            throw new AppException(
+                    ErrorCode.FORBIDDEN,
+                    "Quản trị viên đã tạm khóa chức năng tự đăng ký tài khoản mới.");
+        }
         final String username = request.username().trim();
         final String email = request.email().trim();
 

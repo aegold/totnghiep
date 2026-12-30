@@ -39,6 +39,9 @@ export const StudentAiTutorPage = lazy<ComponentType>(
 export const StudentProgressPage = lazy<ComponentType>(
   () => import('@/features/student/pages/StudentProgressPage'),
 );
+export const SkillTreePage = lazy<ComponentType>(
+  () => import('@/features/knowledge-graph/pages/SkillTreePage'),
+);
 export const TeacherDashboard = lazy<ComponentType>(
   () => import('@/features/teacher/pages/TeacherDashboard'),
 );
@@ -77,6 +80,9 @@ export const AdminCoursesPage = lazy<ComponentType>(
 );
 export const AdminSettingsPage = lazy<ComponentType>(
   () => import('@/features/admin/pages/AdminSettingsPage'),
+);
+export const AdminLogsPage = lazy<ComponentType>(
+  () => import('@/features/admin/pages/AdminLogsPage'),
 );
 
 export interface SubtreePage {
@@ -140,6 +146,15 @@ export const STUDENT_SUBTREE: SubtreeConfig = {
       render: () => (
         <Suspense fallback={<EnginePreviewSkeleton />}>
           <StudentAiTutorPage />
+        </Suspense>
+      ),
+    },
+    {
+      path: ROUTES.student.skills,
+      crumb: 'Lộ trình tri thức',
+      render: () => (
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <SkillTreePage />
         </Suspense>
       ),
     },
@@ -297,6 +312,15 @@ export const ADMIN_SUBTREE: SubtreeConfig = {
       render: () => (
         <Suspense fallback={<EnginePreviewSkeleton />}>
           <AdminCoursesPage />
+        </Suspense>
+      ),
+    },
+    {
+      path: ROUTES.admin.logs,
+      crumb: 'Nhật ký & Log lỗi',
+      render: () => (
+        <Suspense fallback={<EnginePreviewSkeleton />}>
+          <AdminLogsPage />
         </Suspense>
       ),
     },

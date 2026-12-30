@@ -35,12 +35,7 @@ public class TeacherOverviewController {
     }
 
     @GetMapping("/students")
-    public ApiResponse<List<TeacherStudentRow>> listStudents(final Authentication authentication) {
-        final Long teacherId = currentUserId(authentication);
-        final boolean isAdmin =
-                authentication.getAuthorities().stream()
-                        .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
-
+    public ApiResponse<List<TeacherStudentRow>> listStudents() {
         final String sql =
                 "SELECT u.user_id, u.username, u.full_name, u.email, "
                         + "COUNT(DISTINCT es.submission_id) AS submission_count, "
@@ -53,26 +48,15 @@ public class TeacherOverviewController {
                         + "LEFT JOIN exam_questions eq ON eq.exam_id = e.exam_id "
                         + "LEFT JOIN submission_answers sa ON sa.submission_id = es.submission_id AND sa.version_id = eq.version_id "
                         + "WHERE es.submitted_at IS NOT NULL AND c.is_deleted = 0 AND u.is_deleted = 0 "
-                        + (isAdmin ? "" : "AND c.teacher_id = ? ")
                         + "GROUP BY u.user_id, u.username, u.full_name, u.email "
                         + "ORDER BY u.full_name";
 
-        final List<TeacherStudentRow> rows =
-                isAdmin
-                        ? jdbc.query(sql, (rs, i) -> mapStudent(rs))
-                        : jdbc.query(sql, (rs, i) -> mapStudent(rs), teacherId);
-
+        final List<TeacherStudentRow> rows = jdbc.query(sql, (rs, i) -> mapStudent(rs));
         return ApiResponse.success(rows, "Lấy danh sách học sinh thành công");
     }
 
     @GetMapping("/grading")
-    public ApiResponse<List<TeacherSubmissionRow>> listSubmissions(
-            final Authentication authentication) {
-        final Long teacherId = currentUserId(authentication);
-        final boolean isAdmin =
-                authentication.getAuthorities().stream()
-                        .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
-
+    public ApiResponse<List<TeacherSubmissionRow>> listSubmissions() {
         final String sql =
                 "SELECT es.submission_id, e.exam_id, e.title AS exam_title, "
                         + "s.subject_code, u.full_name, u.email, "
@@ -87,26 +71,16 @@ public class TeacherOverviewController {
                         + "LEFT JOIN exam_questions eq ON eq.exam_id = e.exam_id "
                         + "LEFT JOIN submission_answers sa ON sa.submission_id = es.submission_id AND sa.version_id = eq.version_id "
                         + "WHERE es.submitted_at IS NOT NULL AND c.is_deleted = 0 AND u.is_deleted = 0 "
-                        + (isAdmin ? "" : "AND c.teacher_id = ? ")
                         + "GROUP BY es.submission_id, e.exam_id, e.title, s.subject_code, u.full_name, u.email, es.tab_switch_count, es.submitted_at "
-                        + "ORDER BY es.submitted_at DESC LIMIT 60";
+                        + "ORDER BY es.submitted_at DESC LIMIT 100";
 
-        final List<TeacherSubmissionRow> rows =
-                isAdmin
-                        ? jdbc.query(sql, (rs, i) -> mapSubmission(rs))
-                        : jdbc.query(sql, (rs, i) -> mapSubmission(rs), teacherId);
-
+        final List<TeacherSubmissionRow> rows = jdbc.query(sql, (rs, i) -> mapSubmission(rs));
         return ApiResponse.success(rows, "Lấy danh sách bài nộp thành công");
     }
 
     @GetMapping("/grading/{submissionId}")
     public ApiResponse<TeacherSubmissionDetail> getSubmissionDetail(
-            @PathVariable final Long submissionId, final Authentication authentication) {
-        final Long teacherId = currentUserId(authentication);
-        final boolean isAdmin =
-                authentication.getAuthorities().stream()
-                        .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
-
+            @PathVariable final Long submissionId) {
         final String headerSql =
                 "SELECT es.submission_id, e.exam_id, e.title AS exam_title, s.subject_code, "
                         + "u.full_name, u.email, es.tab_switch_count, es.submitted_at "
@@ -115,13 +89,10 @@ public class TeacherOverviewController {
                         + "JOIN courses c ON c.course_id = e.course_id "
                         + "JOIN subjects s ON s.subject_id = c.subject_id "
                         + "JOIN users u ON u.user_id = es.student_id "
-                        + "WHERE es.submission_id = ? "
-                        + (isAdmin ? "" : "AND c.teacher_id = ? ");
+                        + "WHERE es.submission_id = ? AND c.is_deleted = 0";
 
         final List<TeacherSubmissionDetailHeader> headers =
-                isAdmin
-                        ? jdbc.query(headerSql, (rs, i) -> mapHeader(rs), submissionId)
-                        : jdbc.query(headerSql, (rs, i) -> mapHeader(rs), submissionId, teacherId);
+                jdbc.query(headerSql, (rs, i) -> mapHeader(rs), submissionId);
 
         if (headers.isEmpty()) {
             throw new AppException(ErrorCode.RESOURCE_NOT_FOUND, "Không tìm thấy bài nộp.");
@@ -180,13 +151,7 @@ public class TeacherOverviewController {
     }
 
     @GetMapping("/questions")
-    public ApiResponse<List<TeacherQuestionSummaryRow>> listQuestions(
-            final Authentication authentication) {
-        final Long teacherId = currentUserId(authentication);
-        final boolean isAdmin =
-                authentication.getAuthorities().stream()
-                        .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
-
+    public ApiResponse<List<TeacherQuestionSummaryRow>> listQuestions() {
         final String sql =
                 "SELECT q.question_id, qv.version_id, q.node_id, kn.node_name, s.subject_code, "
                         + "q.difficulty_id, q.question_type, qv.content_payload, q.created_at "
@@ -195,13 +160,10 @@ public class TeacherOverviewController {
                         + "LEFT JOIN knowledge_nodes kn ON kn.node_id = q.node_id "
                         + "LEFT JOIN subjects s ON s.subject_id = kn.subject_id "
                         + "WHERE q.is_deleted = 0 "
-                        + (isAdmin ? "" : "AND q.author_id = ? ")
-                        + "ORDER BY q.question_id DESC LIMIT 100";
+                        + "ORDER BY q.question_id DESC LIMIT 600";
 
         final List<TeacherQuestionSummaryRow> rows =
-                isAdmin
-                        ? jdbc.query(sql, (rs, i) -> mapQuestionSummary(rs))
-                        : jdbc.query(sql, (rs, i) -> mapQuestionSummary(rs), teacherId);
+                jdbc.query(sql, (rs, i) -> mapQuestionSummary(rs));
 
         return ApiResponse.success(rows, "Lấy ngân hàng câu hỏi thành công");
     }

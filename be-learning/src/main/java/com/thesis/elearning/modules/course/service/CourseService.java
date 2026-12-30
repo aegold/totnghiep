@@ -105,8 +105,11 @@ public class CourseService {
     @Transactional
     @CacheEvict(cacheNames = CacheNames.COURSE_OUTLINE, key = "#courseId")
     public void softDelete(final Long courseId, final ActorContext actor) {
+        if (actor == null || !actor.admin()) {
+            throw new AppException(
+                    ErrorCode.FORBIDDEN, "Chỉ quản trị viên mới có quyền xóa môn học.");
+        }
         final Course course = requireCourse(courseId);
-        assertOwned(course, actor);
         courseRepository.delete(course);
     }
 
@@ -183,15 +186,32 @@ public class CourseService {
                 chapters);
     }
 
+    /**
+     * Shared public curriculum: any authenticated teacher or admin can access
+     * and manage courses (course deletion is restricted to ADMIN in {@link #softDelete}).
+     */
     public static void assertOwned(final Course course, final ActorContext actor) {
         if (actor == null) {
             throw AppException.forbidden();
         }
-        final Long ownerId = course.getTeacher() == null ? null : course.getTeacher().getUserId();
-        if (!actor.admin() && !Objects.equals(ownerId, actor.userId())) {
-            throw new AppException(
-                    ErrorCode.FORBIDDEN, "Bạn không có quyền truy cập hoặc chỉnh sửa môn học này.");
-        }
+    }
+
+    /** Summary list of all active courses for teachers/admins in the shared curriculum. */
+    @Transactional(readOnly = true)
+    public List<CourseOutlineDto> findAllForTeacher() {
+        return courseRepository.findAll().stream()
+                .map(
+                        course ->
+                                new CourseOutlineDto(
+                                        course.getCourseId(),
+                                        course.getSubject() == null
+                                                ? null
+                                                : course.getSubject().getSubjectCode(),
+                                        course.getTitle(),
+                                        null,
+                                        course.isPublished(),
+                                        List.of()))
+                .toList();
     }
 
     /** Summary list for an author; chapters are omitted to stay lightweight. */

@@ -228,17 +228,20 @@ class RagService:
         logger.info("Stored %d chunks in the vector store", len(raw))
 
     def retrieve(
-        self, query: str, selected_text: str | None = None, top_k: int | None = None
+        self,
+        query: str,
+        selected_text: str | None = None,
+        top_k: int | None = None,
+        subject_code: str | None = None,
     ) -> list[RetrievedChunk]:
-        """Return the best passages for `query`.
+        """Return the best passages for `query`, preferring chunks from `subject_code`.
 
         The learner's highlighted text is folded into the query: when they ask
         "giai thich them" with a phrase selected, that phrase is the strongest
         available signal about what they mean.
-
-        Returns fewer than `top_k` when the corpus is smaller than the request -
-        padding the list would fabricate provenance.
         """
+        from .subject_prompts import SUBJECT_FILE_PREFIXES, normalize_subject_code
+
         limit = top_k or self._settings.top_k
         search_text = query.strip()
         if selected_text and selected_text.strip():
@@ -246,11 +249,18 @@ class RagService:
         if not search_text:
             return []
 
-        candidates = self._store.query(embed(search_text), limit)
+        norm_subject = normalize_subject_code(subject_code)
+        prefixes = SUBJECT_FILE_PREFIXES.get(norm_subject or "", ())
+        # Fetch wider candidate pool when filtering by subject so we still get top_k matches.
+        fetch_k = max(limit * 6, 18) if prefixes else limit
+
+        candidates = self._store.query(embed(search_text), fetch_k)
         results: list[RetrievedChunk] = []
+        subject_matches: list[RetrievedChunk] = []
         for chunk_id, dense_score in candidates:
             document = self._store.document(chunk_id) or ""
             metadata = self._store.metadata(chunk_id) or {}
+            source_file = str(metadata.get("source_file", "tai-lieu"))
             try:
                 page = int(metadata.get("page_number", 1))
             except (TypeError, ValueError):
@@ -258,14 +268,20 @@ class RagService:
             combined = DENSE_WEIGHT * dense_score + LEXICAL_WEIGHT * lexical_overlap(
                 search_text, document
             )
-            results.append(
-                RetrievedChunk(
-                    source_id=chunk_id,
-                    text=document,
-                    source_file=str(metadata.get("source_file", "tai-lieu")),
-                    page_number=page,
-                    score=combined,
-                )
+            chunk = RetrievedChunk(
+                source_id=chunk_id,
+                text=document,
+                source_file=source_file,
+                page_number=page,
+                score=combined,
             )
+            results.append(chunk)
+            if prefixes and source_file.lower().startswith(prefixes):
+                subject_matches.append(chunk)
+
+        if prefixes and subject_matches:
+            subject_matches.sort(key=lambda c: c.score, reverse=True)
+            return subject_matches[:limit]
+
         results.sort(key=lambda chunk: chunk.score, reverse=True)
-        return results
+        return results[:limit]

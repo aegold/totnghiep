@@ -156,7 +156,10 @@ export function CourseWorkspacePage(): ReactElement {
     };
   }, [targetCourseId]);
 
-  const chat = useSSEChat({ courseId: course?.courseId ?? targetCourseId });
+  const chat = useSSEChat({
+    courseId: course?.courseId ?? targetCourseId,
+    subjectCode: course?.code ?? null,
+  });
 
   const activeMaterial: CourseMaterial | undefined = useMemo(
     () =>

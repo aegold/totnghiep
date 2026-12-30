@@ -1,8 +1,10 @@
 import { Eraser, Loader2, MessageSquare, Send, Square } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactElement } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { TutorMarkdown } from '@/components/markdown/TutorMarkdown';
 import { Button } from '@/components/ui/button';
+import { getSubjectTheme } from '@/features/knowledge-graph/utils/subjectTheme';
 import { useSSEChat } from '@/hooks/useSSEChat';
 import { http } from '@/lib/apiClient';
 import { getSubjectLabel } from '@/lib/i18n/labels';
@@ -68,10 +70,13 @@ const PROMPTS_BY_SUBJECT: Readonly<Record<string, readonly string[]>> = {
  * by the subject's RAG knowledge base.
  */
 export function StudentAiTutorPage(): ReactElement {
+  const [searchParams] = useSearchParams();
+  const initialCourseParam = Number(searchParams.get('courseId') ?? '0');
+  const initialPromptParam = searchParams.get('prompt') ?? '';
   const [courses, setCourses] = useState<CourseSummaryDto[]>([]);
-  const [selectedCourseId, setSelectedCourseId] = useState<number>(0);
+  const [selectedCourseId, setSelectedCourseId] = useState<number>(initialCourseParam || 0);
   const [loadingCourses, setLoadingCourses] = useState<boolean>(true);
-  const [input, setInput] = useState<string>('');
+  const [input, setInput] = useState<string>(initialPromptParam);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -81,8 +86,15 @@ export function StudentAiTutorPage(): ReactElement {
       .then((res) => {
         if (!active) return;
         const list = Array.isArray(res) ? res : [];
-        setCourses(list);
-        if (list[0]) setSelectedCourseId(list[0].courseId);
+        const sorted = [...list].sort(
+          (a, b) => getSubjectTheme(a.code).order - getSubjectTheme(b.code).order,
+        );
+        setCourses(sorted);
+        if (initialCourseParam && sorted.some((c) => c.courseId === initialCourseParam)) {
+          setSelectedCourseId(initialCourseParam);
+        } else if (sorted[0]) {
+          setSelectedCourseId(sorted[0].courseId);
+        }
       })
       .finally(() => {
         if (active) setLoadingCourses(false);
@@ -97,7 +109,10 @@ export function StudentAiTutorPage(): ReactElement {
     [courses, selectedCourseId],
   );
 
-  const chat = useSSEChat({ courseId: selectedCourse?.courseId ?? 0 });
+  const chat = useSSEChat({
+    courseId: selectedCourse?.courseId ?? 0,
+    subjectCode: selectedCourse?.code ?? null,
+  });
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -137,24 +152,33 @@ export function StudentAiTutorPage(): ReactElement {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {courses.map((course) => (
-            <button
-              key={course.courseId}
-              type="button"
-              onClick={() => {
-                setSelectedCourseId(course.courseId);
-                chat.clear();
-              }}
-              className={cn(
-                'rounded-[--radius-field] border px-2.5 py-1 text-xs font-medium transition-colors',
-                selectedCourse?.courseId === course.courseId
-                  ? 'border-brand-600 bg-brand-600 text-white'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
-              )}
-            >
-              {getSubjectLabel(course.code)}
-            </button>
-          ))}
+          {courses.map((course) => {
+            const theme = getSubjectTheme(course.code);
+            const active = selectedCourse?.courseId === course.courseId;
+            return (
+              <button
+                key={course.courseId}
+                type="button"
+                onClick={() => {
+                  setSelectedCourseId(course.courseId);
+                  chat.clear();
+                }}
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-[--radius-field] border px-2.5 py-1 text-xs font-medium transition-colors',
+                  active
+                    ? 'border-brand-600 bg-brand-600 text-white'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+                )}
+              >
+                <span
+                  className="size-1.5 rounded-full"
+                  style={{ backgroundColor: active ? '#ffffff' : theme.dot }}
+                  aria-hidden="true"
+                />
+                {getSubjectLabel(course.code)}
+              </button>
+            );
+          })}
           {chat.messages.length > 0 && (
             <Button
               type="button"

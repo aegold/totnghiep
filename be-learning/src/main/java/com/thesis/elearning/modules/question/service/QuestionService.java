@@ -322,16 +322,11 @@ public class QuestionService {
     }
 
     /**
-     * Only the author may revise or delete; an admin may do either.
-     *
-     * <p>Checked here rather than left to {@code @PreAuthorize}, because the role
-     * gate answers "is this a teacher at all", not "is this your question".
+     * Shared question bank: any authenticated teacher or admin may view,
+     * revise, or delete questions.
      */
     private static void assertMayModify(final Question question, final ActorContext actor) {
         if (actor == null) {
-            throw AppException.forbidden();
-        }
-        if (!actor.admin() && !Objects.equals(question.getAuthor().getUserId(), actor.userId())) {
             throw AppException.forbidden();
         }
     }

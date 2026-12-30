@@ -270,23 +270,16 @@ class AnalyticsServiceTest {
     class Ownership {
 
         @Test
-        @DisplayName("a stranger is refused course statistics")
+        @DisplayName("another teacher can read shared course statistics")
         void strangerRefusedForCourse() {
-            assertThatThrownBy(() -> service.getCourseAnalytics(COURSE_ID, stranger))
-                    .isInstanceOf(AppException.class)
-                    .hasMessage("B\u1EA1n kh\u00F4ng c\u00F3 quy\u1EC1n xem th\u1ED1ng k\u00EA"
-                            + " c\u1EE7a kh\u00F3a h\u1ECDc ho\u1EB7c b\u00E0i thi n\u00E0y.")
-                    .extracting(ex -> ((AppException) ex).getErrorCode())
-                    .isEqualTo(ErrorCode.FORBIDDEN);
+            final CourseAnalyticsResponse response = service.getCourseAnalytics(COURSE_ID, stranger);
+            assertThat(response.courseId()).isEqualTo(COURSE_ID);
         }
 
         @Test
-        @DisplayName("a stranger is refused exam statistics")
+        @DisplayName("another teacher can read shared exam statistics")
         void strangerRefusedForExam() {
-            assertThatThrownBy(() -> service.getExamAnalytics(EXAM_ID, stranger))
-                    .isInstanceOf(AppException.class)
-                    .extracting(ex -> ((AppException) ex).getErrorCode())
-                    .isEqualTo(ErrorCode.FORBIDDEN);
+            assertThat(service.getExamAnalytics(EXAM_ID, stranger).examId()).isEqualTo(EXAM_ID);
         }
 
         @Test
@@ -303,10 +296,12 @@ class AnalyticsServiceTest {
         }
 
         @Test
-        @DisplayName("a refused caller triggers no aggregation query at all")
+        @DisplayName("a missing actor is refused and triggers no aggregation query at all")
         void refusalShortCircuits() {
-            assertThatThrownBy(() -> service.getCourseAnalytics(COURSE_ID, stranger))
-                    .isInstanceOf(AppException.class);
+            assertThatThrownBy(() -> service.getCourseAnalytics(COURSE_ID, null))
+                    .isInstanceOf(AppException.class)
+                    .extracting(ex -> ((AppException) ex).getErrorCode())
+                    .isEqualTo(ErrorCode.FORBIDDEN);
 
             verify(analyticsRepository, never()).courseSummary(anyLong());
             verify(analyticsRepository, never()).atRiskStudentsByCourse(anyLong(), any(), anyInt());

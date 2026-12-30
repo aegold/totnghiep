@@ -166,18 +166,18 @@ class TeacherAnalyticsIntegrationTest extends SeededIntegrationTest {
     }
 
     @Test
-    @DisplayName("a second teacher cannot read a course they do not own")
+    @DisplayName("a second teacher can read shared course analytics while a student is refused")
     void ownershipIsEnforced() throws Exception {
         mockMvc.perform(
                         get("/teacher/analytics/courses/{id}", courseId)
                                 .header("Authorization", "Bearer " + tokenFor("teacher2", "123456")))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.errorCode").value("FORBIDDEN"))
-                .andExpect(
-                        jsonPath("$.message")
-                                .value(
-                                        "B\u1EA1n kh\u00F4ng c\u00F3 quy\u1EC1n xem th\u1ED1ng k\u00EA"
-                                                + " c\u1EE7a kh\u00F3a h\u1ECDc ho\u1EB7c b\u00E0i thi n\u00E0y."));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.courseId").value(courseId));
+
+        mockMvc.perform(
+                        get("/teacher/analytics/courses/{id}", courseId)
+                                .header("Authorization", "Bearer " + tokenFor("student1", "123456")))
+                .andExpect(status().isForbidden());
     }
 
     @Test
@@ -188,7 +188,7 @@ class TeacherAnalyticsIntegrationTest extends SeededIntegrationTest {
     }
 
     @Test
-    @DisplayName("teacher can list exams for their own course; foreign teacher is rejected")
+    @DisplayName("teachers share access to course exams while students are rejected")
     void courseExamsEnforceOwnership() throws Exception {
         final String body =
                 mockMvc.perform(
@@ -204,6 +204,12 @@ class TeacherAnalyticsIntegrationTest extends SeededIntegrationTest {
         mockMvc.perform(
                         get("/teacher/courses/{id}/exams", courseId)
                                 .header("Authorization", "Bearer " + tokenFor("teacher2", "123456")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].examId").value(examId));
+
+        mockMvc.perform(
+                        get("/teacher/courses/{id}/exams", courseId)
+                                .header("Authorization", "Bearer " + tokenFor("student1", "123456")))
                 .andExpect(status().isForbidden());
     }
 

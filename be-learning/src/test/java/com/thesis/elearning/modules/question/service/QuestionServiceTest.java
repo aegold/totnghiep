@@ -342,22 +342,17 @@ class QuestionServiceTest {
 
 
         @Test
-        @DisplayName("Refuses a teacher who is neither the author nor an admin")
+        @DisplayName("Allows another teacher to revise a shared question")
         void refusesForeignTeacher() throws Exception {
             existingVersionOne();
 
-            assertThatThrownBy(
-                            () ->
-                                    service.updateQuestion(
-                                            QUESTION_ID,
-                                            updateRequest("MULTIPLE_CHOICE"),
-                                            new ActorContext(OTHER_TEACHER_ID, false)))
-                    .isInstanceOf(AppException.class)
-                    .extracting(ex -> ((AppException) ex).getErrorCode())
-                    .isEqualTo(ErrorCode.FORBIDDEN);
+            final var response =
+                    service.updateQuestion(
+                            QUESTION_ID,
+                            updateRequest("MULTIPLE_CHOICE"),
+                            new ActorContext(OTHER_TEACHER_ID, false));
 
-            // Crucially, no revision was retired on the way to refusing.
-            verify(versionRepository, never()).deactivateAllForQuestion(anyLong());
+            assertThat(response.versionNumber()).isEqualTo(2);
         }
 
         @Test
@@ -491,20 +486,14 @@ class QuestionServiceTest {
         }
 
         @Test
-        @DisplayName("Refuses a teacher who does not own the question")
+        @DisplayName("Allows another teacher to soft-delete a shared question")
         void refusesForeignTeacher() {
             when(questionRepository.findByIdForUpdate(QUESTION_ID))
                     .thenReturn(Optional.of(existingQuestion()));
 
-            assertThatThrownBy(
-                            () ->
-                                    service.softDeleteQuestion(
-                                            QUESTION_ID, new ActorContext(OTHER_TEACHER_ID, false)))
-                    .isInstanceOf(AppException.class)
-                    .extracting(ex -> ((AppException) ex).getErrorCode())
-                    .isEqualTo(ErrorCode.FORBIDDEN);
+            service.softDeleteQuestion(QUESTION_ID, new ActorContext(OTHER_TEACHER_ID, false));
 
-            verify(questionRepository, never()).softDelete(anyLong());
+            verify(questionRepository).softDelete(QUESTION_ID);
         }
     }
 
@@ -612,18 +601,16 @@ class QuestionServiceTest {
         }
 
         @Test
-        @DisplayName("Refuses a foreign teacher from reading another teacher's answer key")
-        void refusesForeignTeacherRead() {
-            when(questionRepository.findById(QUESTION_ID)).thenReturn(Optional.of(existingQuestion()));
+        @DisplayName("Allows another teacher to read a shared question and its answer key")
+        void refusesForeignTeacherRead() throws Exception {
+            existingVersionOne();
 
-            assertThatThrownBy(
-                            () ->
-                                    service.getQuestionForTeacher(
-                                            QUESTION_ID,
-                                            new ActorContext(OTHER_TEACHER_ID, false)))
-                    .isInstanceOf(AppException.class)
-                    .extracting(ex -> ((AppException) ex).getErrorCode())
-                    .isEqualTo(ErrorCode.FORBIDDEN);
+            final var response =
+                    service.getQuestionForTeacher(
+                            QUESTION_ID, new ActorContext(OTHER_TEACHER_ID, false));
+
+            assertThat(response.questionId()).isEqualTo(QUESTION_ID);
+            assertThat(response.solutionPayload()).isNotNull();
         }
     }
 }

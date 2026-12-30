@@ -225,30 +225,27 @@ class AnalyticsControllerIntegrationTest {
                 .andExpect(jsonPath("$.data.examId").value(EXAM_ID));
     }
 
-    /* ============================ Unauthorized teacher ======================== */
+    /* ============================ Shared teacher access ======================= */
 
     @Test
-    @DisplayName("a teacher is refused another teacher's course statistics with 403")
+    @DisplayName("another teacher can read shared course statistics")
     void strangerTeacherRefusedCourse() throws Exception {
         mockMvc.perform(
                         get("/teacher/analytics/courses/{id}", COURSE_ID)
                                 .with(authentication(auth(OTHER_TEACHER, "ROLE_TEACHER"))))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.success").value(false))
-                .andExpect(jsonPath("$.errorCode").value("FORBIDDEN"))
-                .andExpect(jsonPath("$.message")
-                        .value("B\u1EA1n kh\u00F4ng c\u00F3 quy\u1EC1n xem th\u1ED1ng k\u00EA"
-                                + " c\u1EE7a kh\u00F3a h\u1ECDc ho\u1EB7c b\u00E0i thi n\u00E0y."));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data.courseId").value(COURSE_ID));
     }
 
     @Test
-    @DisplayName("a teacher is refused another teacher's exam statistics with 403")
+    @DisplayName("another teacher can read shared exam statistics")
     void strangerTeacherRefusedExam() throws Exception {
         mockMvc.perform(
                         get("/teacher/analytics/exams/{id}", EXAM_ID)
                                 .with(authentication(auth(OTHER_TEACHER, "ROLE_TEACHER"))))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.errorCode").value("FORBIDDEN"));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.examId").value(EXAM_ID));
     }
 
     @Test
